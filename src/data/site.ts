@@ -1,7 +1,7 @@
 export const site = {
   name: "EDD Hub",
   longName: "Emergency Delivery Driver Hub",
-  domain: "https://www.eddhub.co.uk",
+  domain: "https://eddhub.co.uk",
   appUrl: "https://eddhub.app",
   loginUrl: "https://eddhub.app/login",
   email: "info@eddhub.co.uk",

@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.eddhub.co.uk',
+  site: 'https://eddhub.co.uk',
   adapter: cloudflare({
     imageService: 'passthrough'
   }),
