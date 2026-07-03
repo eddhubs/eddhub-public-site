@@ -35,9 +35,9 @@ const stackedCards = [
 
 <BaseLayout title={seo.home.title} description={seo.home.description} path={seo.home.path}>
   <main>
-    <section class="site-grid-bg relative overflow-hidden bg-[#f8f7f4]">
+    <section class="premium-hero">
       <div class="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-        <div class="max-w-4xl">
+        <div class="relative z-10 max-w-4xl">
           <h1 class="max-w-4xl text-4xl font-extrabold leading-tight text-[#601d1d] sm:text-5xl lg:text-6xl">
             Extra delivery drivers when your takeaway needs them
           </h1>
@@ -54,14 +54,14 @@ const stackedCards = [
 
     <Section title="Built for two local audiences" tone="white">
       <div class="grid gap-4 md:grid-cols-2">
-        <article class="rounded-lg border border-[#a97c50]/18 bg-[#fffaf3] p-6 shadow-[0_12px_30px_rgba(96,29,29,0.06)]">
+        <article class="premium-card premium-hover rounded-lg p-6">
           <h2 class="text-2xl font-extrabold text-[#601d1d]">For takeaways</h2>
           <p class="mt-3 text-sm leading-6 text-[#5d4c43]">Request delivery backup when the rush is moving faster than your normal driver setup.</p>
           <Button href="/for-takeaways" variant="secondary" class="mt-5">Read more</Button>
         </article>
-        <article class="rounded-lg border border-[#2f8f5b]/20 bg-[#e7f4ec] p-6 shadow-[0_12px_30px_rgba(47,143,91,0.08)]">
-          <h2 class="text-2xl font-extrabold text-[#236b43]">For drivers</h2>
-          <p class="mt-3 text-sm leading-6 text-[#315f45]">Review local delivery runs, see the offered payment and choose whether the run works for you.</p>
+        <article class="premium-card premium-hover rounded-lg p-6">
+          <h2 class="text-2xl font-extrabold text-[#4a2635]">For drivers</h2>
+          <p class="mt-3 text-sm leading-6 text-[#5d4c43]">Review local delivery runs, see the offered payment and choose whether the run works for you.</p>
           <Button href="/for-drivers" variant="dark" class="mt-5">Read more</Button>
         </article>
       </div>
@@ -74,9 +74,9 @@ const stackedCards = [
     >
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <IconCard icon="clock" title="Driver gap on a busy night" text="When a regular driver is off, delayed or unavailable, request extra delivery support without rebuilding the shift." tone="gold" />
-        <IconCard icon="bundle" title="Orders backing up" text="Use a single or bundled run to clear pressure before food quality and customer patience suffer." tone="teal" />
-        <IconCard icon="route" title="Weekend rush support" text="Bring in EDD Hub for the pressure points, not as a replacement for your normal delivery setup." tone="blue" />
-        <IconCard icon="takeaway" title="Keep your customers" text="EDD Hub supports delivery capacity. It does not take customer orders, payments or the customer relationship." tone="green" />
+        <IconCard icon="bundle" title="Orders backing up" text="Use a single or bundled run to clear pressure before food quality and customer patience suffer." tone="copper" />
+        <IconCard icon="route" title="Weekend rush support" text="Bring in EDD Hub for the pressure points, not as a replacement for your normal delivery setup." tone="plum" />
+        <IconCard icon="takeaway" title="Keep your customers" text="EDD Hub supports delivery capacity. It does not take customer orders, payments or the customer relationship." tone="bronze" />
       </div>
     </Section>
 
@@ -87,10 +87,10 @@ const stackedCards = [
     >
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <IconCard icon="message" title="1. Create the run" text="The takeaway adds the delivery area, postcode, ready time, driver payment and slip photo." tone="brand" />
-        <IconCard icon="route" title="2. Send it out" text="The run is shown to available local drivers in the operating area." tone="teal" />
+        <IconCard icon="route" title="2. Send it out" text="The run is shown to available local drivers in the operating area." tone="copper" />
         <IconCard icon="clock" title="3. A driver accepts" text="The driver chooses 5 mins or 10 mins so the takeaway knows when to expect collection." tone="gold" />
-        <IconCard icon="handover" title="4. Confirm the handover" text="The driver shows the job reference before bags are handed over." tone="green" />
-        <IconCard icon="list" title="5. Follow progress" text="Both sides can follow job status, with a clear timeline if something needs review." tone="blue" />
+        <IconCard icon="handover" title="4. Confirm the handover" text="The driver shows the job reference before bags are handed over." tone="bronze" />
+        <IconCard icon="list" title="5. Follow progress" text="Both sides can follow job status, with a clear timeline if something needs review." tone="plum" />
       </div>
     </Section>
 
@@ -110,8 +110,8 @@ const stackedCards = [
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <IconCard icon="handover" title="Clear collection checks" text="Takeaways see accepted driver details and the job reference before handing over bags." tone="brand" />
         <IconCard icon="takeaway" title="No marketplace confusion" text="Customers stay with the takeaway. EDD Hub does not take food orders or customer payments." tone="gold" />
-        <IconCard icon="route" title="Progress without driver maps" text="Takeaways see useful job progress without nearby-driver lists or unnecessary clutter." tone="teal" />
-        <IconCard icon="list" title="Records when something goes wrong" text="Job references, timestamps and reports help EDD Hub review issues properly." tone="blue" />
+        <IconCard icon="route" title="Progress without driver maps" text="Takeaways see useful job progress without nearby-driver lists or unnecessary clutter." tone="copper" />
+        <IconCard icon="list" title="Records when something goes wrong" text="Job references, timestamps and reports help EDD Hub review issues properly." tone="plum" />
       </div>
     </Section>
 
@@ -122,7 +122,7 @@ const stackedCards = [
     >
       <div class="grid gap-4 md:grid-cols-3">
         {locations.map((location) => (
-          <a class="rounded-lg border border-[#a97c50]/18 bg-[#fffaf3] p-5 shadow-[0_12px_30px_rgba(96,29,29,0.06)] transition hover:-translate-y-1 hover:border-[#a97c50]/35 hover:bg-white" href={location.href}>
+          <a class="premium-card premium-hover block rounded-lg p-5" href={location.href}>
             <Badge tone={location.name === "Perth" ? "primary" : "waiting"}>{location.status}</Badge>
             <h3 class="mt-4 text-lg font-extrabold text-[#601d1d]">{location.name}</h3>
             <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{location.intro}</p>
@@ -133,14 +133,14 @@ const stackedCards = [
 
     <Section title="Choose your next step" intro="Takeaways and drivers need different information before registering interest." tone="white">
       <div class="grid gap-4 md:grid-cols-2">
-        <div class="rounded-lg border border-[#a97c50]/18 bg-[#fffaf3] p-6">
+        <div class="premium-card rounded-lg p-6">
           <h2 class="text-2xl font-extrabold text-[#601d1d]">For takeaways</h2>
           <p class="mt-3 text-sm leading-6 text-[#5d4c43]">See how overflow support fits around your existing delivery operation.</p>
           <Button href="/for-takeaways" variant="secondary" class="mt-5">Takeaway information</Button>
         </div>
-        <div class="rounded-lg border border-[#2f8f5b]/20 bg-[#e7f4ec] p-6">
-          <h2 class="text-2xl font-extrabold text-[#236b43]">For drivers</h2>
-          <p class="mt-3 text-sm leading-6 text-[#315f45]">Understand the independent driver flow and register interest locally.</p>
+        <div class="premium-card rounded-lg p-6">
+          <h2 class="text-2xl font-extrabold text-[#4a2635]">For drivers</h2>
+          <p class="mt-3 text-sm leading-6 text-[#5d4c43]">Understand the independent driver flow and register interest locally.</p>
           <Button href="/for-drivers" variant="dark" class="mt-5">Driver information</Button>
         </div>
       </div>

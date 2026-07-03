@@ -3,23 +3,25 @@ import { footerLinks } from "../data/nav";
 import { site } from "../data/site";
 ---
 
-<footer class="border-t border-[#a97c50]/18 bg-[#fffaf3]">
-  <div class="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">
+<footer class="border-t border-[#a97c50]/22 bg-[linear-gradient(180deg,#fffaf3_0%,#efe0cc_100%)]">
+  <div class="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
     <div>
       <img src="/images/brand/edd-logo-text.png" alt="EDD Hub" class="h-11 w-auto" />
       <p class="mt-4 max-w-md text-sm leading-6 text-[#5d4c43]">
         EDD Hub helps local takeaways access overflow delivery support from approved independent drivers.
       </p>
-      <div class="mt-5 grid gap-1 text-sm font-bold text-[#4a3731]">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        <span>{site.location}</span>
+      <div class="mt-5 grid max-w-sm gap-2 rounded-lg border border-[#a97c50]/20 bg-[#fffaf3]/70 p-4 text-sm font-bold text-[#4a3731] shadow-[0_14px_34px_rgba(48,29,20,0.08)] backdrop-blur">
+        <span>EDD HUB LTD</span>
+        <span>Company number: SC891642</span>
+        <span>Perth, Scotland</span>
+        <a class="text-[#601d1d] underline decoration-[#fbb040]/70 decoration-2 underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
     </div>
     <nav aria-label="Footer navigation" class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-      {footerLinks.map((link) => <a class="rounded-lg py-1.5 text-sm font-bold text-[#5d4c43] hover:text-[#601d1d]" href={link.href}>{link.label}</a>)}
+      {footerLinks.map((link) => <a class="rounded-lg px-2 py-1.5 text-sm font-bold text-[#5d4c43] transition hover:bg-[#fffaf3]/70 hover:text-[#601d1d]" href={link.href}>{link.label}</a>)}
     </nav>
   </div>
-  <div class="border-t border-[#a97c50]/18 px-4 py-4 text-center text-xs font-bold text-[#6e5a4f]">
+  <div class="border-t border-[#a97c50]/18 bg-[#3b1014] px-4 py-4 text-center text-xs font-bold text-[#f4d9b2]">
     &copy; {new Date().getFullYear()} EDD Hub. Overflow delivery support for local takeaways.
   </div>
 </footer>

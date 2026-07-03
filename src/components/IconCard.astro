@@ -3,7 +3,7 @@ interface Props {
   icon?: keyof typeof icons;
   title: string;
   text: string;
-  tone?: "brand" | "teal" | "gold" | "blue" | "green";
+  tone?: "brand" | "copper" | "gold" | "plum" | "bronze";
   href?: string;
 }
 
@@ -31,18 +31,18 @@ const {
 } = Astro.props;
 
 const toneClasses = {
-  brand: "bg-[#fff4ee] text-[#601d1d]",
-  teal: "bg-[#e6f2ef] text-[#145149]",
-  gold: "bg-[#fff6df] text-[#7a542d]",
-  blue: "bg-[#e8f1f6] text-[#24587f]",
-  green: "bg-[#e7f4ec] text-[#236b43]"
+  brand: "bg-[linear-gradient(135deg,#601d1d,#3b1014)] text-[#fffaf3] shadow-[0_12px_24px_rgba(96,29,29,0.22)]",
+  copper: "bg-[#efe0cc] text-[#301d14]",
+  gold: "bg-[#fff0cc] text-[#7a542d]",
+  plum: "bg-[#efe3ea] text-[#4a2635]",
+  bronze: "bg-[#f2e0ce] text-[#7a3d24]"
 };
 
 const Tag = href ? "a" : "article";
 const linkProps = href ? { href } : {};
 const cardClasses =
-  "block rounded-lg border border-[#a97c50]/18 bg-[#fffaf3] p-5 shadow-[0_12px_30px_rgba(96,29,29,0.06)]" +
-  (href ? " transition duration-200 hover:-translate-y-1 hover:border-[#a97c50]/35 hover:bg-white" : "");
+  "premium-card premium-hover block rounded-lg p-5" +
+  (href ? "" : "");
 ---
 
 <Tag class={cardClasses} {...linkProps}>

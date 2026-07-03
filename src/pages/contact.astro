@@ -59,7 +59,7 @@ const enquiryCards = [
     label: "Register driver interest",
     text: "For independent drivers who want to hear about local EDD Hub rollout and driver onboarding.",
     href: "#driver-enquiry",
-    tone: "green"
+    tone: "copper"
   },
   {
     id: "general-enquiry",
@@ -75,15 +75,15 @@ const enquiryCards = [
     label: "Partnership or media enquiry",
     text: "For partnerships, local press, insurance, councils, business support or other external enquiries.",
     href: "#partnership-enquiry",
-    tone: "blue"
+    tone: "plum"
   }
 ] as const;
 
 const toneClasses = {
-  brand: "border-[#a97c50]/18 bg-[#fffaf3]",
-  green: "border-[#2f8f5b]/22 bg-[#e7f4ec]",
-  gold: "border-[#fbb040]/45 bg-[#fff6df]",
-  blue: "border-[#2f6f9f]/20 bg-[#e8f1f6]"
+  brand: "from-[#fffaf3]/92 to-[#f6f1e8]/74",
+  copper: "from-[#fffaf3]/92 to-[#f2e0ce]/78",
+  gold: "from-[#fffaf3]/94 to-[#fff0cc]/78",
+  plum: "from-[#fffaf3]/92 to-[#efe3ea]/78"
 };
 ---
 
@@ -99,7 +99,7 @@ const toneClasses = {
         {enquiryCards.map((card) => (
           <a
             class:list={[
-              "enquiry-option rounded-lg border p-5 shadow-[0_12px_30px_rgba(96,29,29,0.06)] transition hover:-translate-y-1 hover:border-[#a97c50]/45 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2",
+              "enquiry-option rounded-lg border border-[#a97c50]/22 bg-gradient-to-br p-5 shadow-[0_16px_38px_rgba(48,29,20,0.09)] transition hover:-translate-y-1 hover:border-[#fbb040]/55 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2",
               toneClasses[card.tone]
             ]}
             href={card.href}
@@ -119,7 +119,7 @@ const toneClasses = {
     </Section>
 
     <Section id="contact-form-area" title="Selected enquiry" intro="Choose an option above to open the matching form." tone="warm">
-      <div data-contact-placeholder class="rounded-lg border border-[#a97c50]/18 bg-[#fffaf3] p-5 text-sm font-bold leading-6 text-[#5d4c43]">
+      <div data-contact-placeholder class="glass-card rounded-lg p-5 text-sm font-bold leading-6 text-[#5d4c43]">
         Choose an enquiry option above and the right form will open here.
       </div>
       <div class="grid gap-5">
@@ -131,7 +131,7 @@ const toneClasses = {
     </Section>
 
     <Section title="Direct contact" intro="You can also contact EDD Hub directly by email." tone="warm">
-      <div class="rounded-lg border border-[#a97c50]/18 bg-[#fffaf3] p-5 text-sm font-bold leading-6 text-[#4a3731]">
+      <div class="premium-card rounded-lg p-5 text-sm font-bold leading-6 text-[#4a3731]">
         <p>Email: <a class="text-[#601d1d] underline" href={`mailto:${site.email}`}>{site.email}</a></p>
         <p class="mt-2">Location: Perth, Scotland</p>
         <Button href={`mailto:${site.email}`} class="mt-5">Email EDD Hub</Button>
@@ -142,7 +142,7 @@ const toneClasses = {
   <style>
     .enquiry-option[aria-expanded="true"] {
       border-color: #601d1d;
-      background: #fffaf3;
+      background: linear-gradient(135deg, rgba(255, 250, 243, 0.96), rgba(255, 240, 204, 0.84));
       box-shadow: 0 18px 42px rgba(96, 29, 29, 0.14);
       transform: translateY(-2px);
     }
@@ -154,9 +154,9 @@ const toneClasses = {
     }
 
     [data-form-status][data-tone="success"] {
-      border-color: rgba(47, 143, 91, 0.2);
-      background: #e7f4ec;
-      color: #236b43;
+      border-color: rgba(169, 111, 64, 0.3);
+      background: #fff0cc;
+      color: #5b331c;
     }
 
     [data-form-status][data-tone="error"] {

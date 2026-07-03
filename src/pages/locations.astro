@@ -19,7 +19,7 @@ import { seo } from "../data/site";
     <Section title="Current location areas" intro="EDD Hub is starting with careful local interest before making any wider availability claims." tone="white">
       <div class="grid gap-4 md:grid-cols-3">
         {locations.map((location) => (
-          <a class="block rounded-lg border border-[#a97c50]/18 bg-[#fffaf3] p-5 shadow-[0_12px_30px_rgba(96,29,29,0.06)] transition duration-200 hover:-translate-y-1 hover:border-[#a97c50]/35 hover:bg-white" href={location.href}>
+          <a class="premium-card premium-hover block rounded-lg p-5" href={location.href}>
             <Badge tone={location.name === "Perth" ? "primary" : "waiting"}>{location.status}</Badge>
             <h2 class="mt-4 text-xl font-extrabold text-[#601d1d]">{location.name}</h2>
             <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{location.intro}</p>
