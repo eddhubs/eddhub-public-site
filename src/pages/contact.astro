@@ -99,7 +99,7 @@ const toneClasses = {
         {enquiryCards.map((card) => (
           <a
             class:list={[
-              "enquiry-option rounded-lg border border-[#a97c50]/22 bg-gradient-to-br p-5 shadow-[0_16px_38px_rgba(48,29,20,0.09)] transition hover:-translate-y-1 hover:border-[#fbb040]/55 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2",
+              "enquiry-option gold-edge lift-card rounded-lg border border-[#a97c50]/22 bg-gradient-to-br p-5 shadow-[0_16px_38px_rgba(48,29,20,0.09)] transition hover:border-[#fbb040]/55 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2",
               toneClasses[card.tone]
             ]}
             href={card.href}
@@ -110,7 +110,7 @@ const toneClasses = {
           >
             <h2 class="text-xl font-extrabold text-[#601d1d]">{card.title}</h2>
             <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{card.text}</p>
-            <span class="option-action mt-4 inline-flex rounded-[10px] border border-[#601d1d] bg-[#601d1d] px-4 py-2 text-sm font-extrabold text-[#fffaf3] transition">
+            <span class="option-action premium-button mt-4 min-h-10 border border-[#601d1d] bg-[#601d1d] px-4 py-2 text-sm text-[#fffaf3]">
               {card.label}
             </span>
           </a>
@@ -119,7 +119,7 @@ const toneClasses = {
     </Section>
 
     <Section id="contact-form-area" title="Selected enquiry" intro="Choose an option above to open the matching form." tone="warm">
-      <div data-contact-placeholder class="glass-card rounded-lg p-5 text-sm font-bold leading-6 text-[#5d4c43]">
+      <div data-contact-placeholder class="glass-panel gold-edge rounded-lg p-5 text-sm font-bold leading-6 text-[#5d4c43]">
         Choose an enquiry option above and the right form will open here.
       </div>
       <div class="grid gap-5">
@@ -131,7 +131,7 @@ const toneClasses = {
     </Section>
 
     <Section title="Direct contact" intro="You can also contact EDD Hub directly by email." tone="warm">
-      <div class="premium-card rounded-lg p-5 text-sm font-bold leading-6 text-[#4a3731]">
+      <div class="premium-card gold-edge rounded-lg p-5 text-sm font-bold leading-6 text-[#4a3731]">
         <p>Email: <a class="text-[#601d1d] underline" href={`mailto:${site.email}`}>{site.email}</a></p>
         <p class="mt-2">Location: Perth, Scotland</p>
         <Button href={`mailto:${site.email}`} class="mt-5">Email EDD Hub</Button>

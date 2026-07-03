@@ -3,14 +3,14 @@ import Button from "./Button.astro";
 import { navLinks } from "../data/nav";
 ---
 
-<header class="sticky top-0 z-50 border-b border-[#a97c50]/20 bg-[#fffaf3]/76 shadow-[0_14px_38px_rgba(48,29,20,0.08)] backdrop-blur-xl">
+<header class="glass-panel sticky top-0 z-50 border-x-0 border-t-0 bg-[#fffaf3]/76 shadow-[0_14px_38px_rgba(48,29,20,0.08)]">
   <div class="mx-auto flex min-h-18 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
     <a class="flex min-w-0 items-center gap-3" href="/" aria-label="EDD Hub home">
       <img src="/images/brand/edd-logo-text.png" alt="EDD Hub" class="h-10 w-auto max-w-[8.5rem]" />
     </a>
 
     <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
-      {navLinks.map((link) => <a class="rounded-lg px-3 py-2 text-sm font-bold text-[#4a3731] transition hover:bg-[#fffaf3]/80 hover:text-[#601d1d] hover:shadow-[inset_0_0_0_1px_rgba(169,124,80,0.18)]" href={link.href}>{link.label}</a>)}
+      {navLinks.map((link) => <a class="rounded-lg px-3 py-2 text-sm font-bold text-[#4a3731] transition hover:bg-[#fffaf3]/80 hover:text-[#601d1d] hover:shadow-[inset_0_0_0_1px_rgba(169,124,80,0.18),0_8px_18px_rgba(48,29,20,0.06)]" href={link.href}>{link.label}</a>)}
     </nav>
 
     <div class="hidden items-center gap-2 lg:flex">
@@ -24,7 +24,7 @@ import { navLinks } from "../data/nav";
         aria-controls="mobile-menu"
         aria-expanded="false"
         aria-label="Open navigation menu"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#a97c50]/25 bg-[#fffaf3]/78 text-[#601d1d] shadow-[0_10px_22px_rgba(48,29,20,0.08)] backdrop-blur transition hover:border-[#fbb040]/55"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#a97c50]/25 bg-[#fffaf3]/78 text-[#601d1d] shadow-[0_10px_22px_rgba(48,29,20,0.08),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur transition hover:border-[#fbb040]/55"
         type="button"
       >
         <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
@@ -36,7 +36,7 @@ import { navLinks } from "../data/nav";
     </div>
   </div>
 
-  <div id="mobile-menu" class="border-t border-[#a97c50]/18 bg-[#fffaf3]/95 px-4 py-4 shadow-[0_18px_38px_rgba(96,29,29,0.12)] backdrop-blur-xl lg:hidden" hidden>
+  <div id="mobile-menu" class="glass-panel border-x-0 border-b-0 px-4 py-4 shadow-[0_18px_38px_rgba(96,29,29,0.12)] lg:hidden" hidden>
     <nav aria-label="Mobile navigation" class="mx-auto grid max-w-6xl gap-2">
       {navLinks.map((link) => <a class="rounded-lg px-3 py-3 text-sm font-extrabold text-[#4a3731] transition hover:bg-[#f6f1e8] hover:text-[#601d1d]" href={link.href}>{link.label}</a>)}
     </nav>

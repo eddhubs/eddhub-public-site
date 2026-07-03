@@ -53,13 +53,13 @@ const stackedCards = [
     </section>
 
     <Section title="Built for two local audiences" tone="white">
-      <div class="grid gap-4 md:grid-cols-2">
-        <article class="premium-card premium-hover rounded-lg p-6">
+      <div class="grid gap-5 lg:grid-cols-[1.08fr_0.92fr]">
+        <article class="glow-card gold-edge lift-card rounded-lg p-6 sm:p-7">
           <h2 class="text-2xl font-extrabold text-[#601d1d]">For takeaways</h2>
           <p class="mt-3 text-sm leading-6 text-[#5d4c43]">Request delivery backup when the rush is moving faster than your normal driver setup.</p>
           <Button href="/for-takeaways" variant="secondary" class="mt-5">Read more</Button>
         </article>
-        <article class="premium-card premium-hover rounded-lg p-6">
+        <article class="premium-card gold-edge premium-hover rounded-lg p-6 sm:p-7">
           <h2 class="text-2xl font-extrabold text-[#4a2635]">For drivers</h2>
           <p class="mt-3 text-sm leading-6 text-[#5d4c43]">Review local delivery runs, see the offered payment and choose whether the run works for you.</p>
           <Button href="/for-drivers" variant="dark" class="mt-5">Read more</Button>
@@ -72,11 +72,11 @@ const stackedCards = [
       intro="Use EDD Hub where delivery pressure actually hurts: when food is ready, customers are waiting and your normal plan needs backup."
       tone="warm"
     >
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <IconCard icon="clock" title="Driver gap on a busy night" text="When a regular driver is off, delayed or unavailable, request extra delivery support without rebuilding the shift." tone="gold" />
-        <IconCard icon="bundle" title="Orders backing up" text="Use a single or bundled run to clear pressure before food quality and customer patience suffer." tone="copper" />
-        <IconCard icon="route" title="Weekend rush support" text="Bring in EDD Hub for the pressure points, not as a replacement for your normal delivery setup." tone="plum" />
-        <IconCard icon="takeaway" title="Keep your customers" text="EDD Hub supports delivery capacity. It does not take customer orders, payments or the customer relationship." tone="bronze" />
+      <div class="flow-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <IconCard class="flow-step gold-edge" icon="clock" title="Driver gap on a busy night" text="When a regular driver is off, delayed or unavailable, request extra delivery support without rebuilding the shift." tone="gold" />
+        <IconCard class="flow-step gold-edge" icon="bundle" title="Orders backing up" text="Use a single or bundled run to clear pressure before food quality and customer patience suffer." tone="copper" />
+        <IconCard class="flow-step gold-edge" icon="route" title="Weekend rush support" text="Bring in EDD Hub for the pressure points, not as a replacement for your normal delivery setup." tone="plum" />
+        <IconCard class="flow-step gold-edge" icon="takeaway" title="Keep your customers" text="EDD Hub supports delivery capacity. It does not take customer orders, payments or the customer relationship." tone="bronze" />
       </div>
     </Section>
 
@@ -85,12 +85,12 @@ const stackedCards = [
       intro="From kitchen pressure to a driver on the way, the flow stays simple."
       tone="white"
     >
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <IconCard icon="message" title="1. Create the run" text="The takeaway adds the delivery area, postcode, ready time, driver payment and slip photo." tone="brand" />
-        <IconCard icon="route" title="2. Send it out" text="The run is shown to available local drivers in the operating area." tone="copper" />
-        <IconCard icon="clock" title="3. A driver accepts" text="The driver chooses 5 mins or 10 mins so the takeaway knows when to expect collection." tone="gold" />
-        <IconCard icon="handover" title="4. Confirm the handover" text="The driver shows the job reference before bags are handed over." tone="bronze" />
-        <IconCard icon="list" title="5. Follow progress" text="Both sides can follow job status, with a clear timeline if something needs review." tone="plum" />
+      <div class="flow-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <IconCard class="flow-step gold-edge" icon="message" title="1. Create the run" text="The takeaway adds the delivery area, postcode, ready time, driver payment and slip photo." tone="brand" />
+        <IconCard class="flow-step gold-edge" icon="route" title="2. Send it out" text="The run is shown to available local drivers in the operating area." tone="copper" />
+        <IconCard class="flow-step gold-edge" icon="clock" title="3. A driver accepts" text="The driver chooses 5 mins or 10 mins so the takeaway knows when to expect collection." tone="gold" />
+        <IconCard class="flow-step gold-edge" icon="handover" title="4. Confirm the handover" text="The driver shows the job reference before bags are handed over." tone="bronze" />
+        <IconCard class="flow-step gold-edge" icon="list" title="5. Follow progress" text="Both sides can follow job status, with a clear timeline if something needs review." tone="plum" />
       </div>
     </Section>
 
@@ -105,13 +105,13 @@ const stackedCards = [
     <Section
       title="Built for clear handovers and fewer arguments"
       intro="The job flow is designed to give takeaways and drivers the details they need, without turning the service into a customer marketplace."
-      tone="white"
+      tone="dark"
     >
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <IconCard icon="handover" title="Clear collection checks" text="Takeaways see accepted driver details and the job reference before handing over bags." tone="brand" />
-        <IconCard icon="takeaway" title="No marketplace confusion" text="Customers stay with the takeaway. EDD Hub does not take food orders or customer payments." tone="gold" />
-        <IconCard icon="route" title="Progress without driver maps" text="Takeaways see useful job progress without nearby-driver lists or unnecessary clutter." tone="copper" />
-        <IconCard icon="list" title="Records when something goes wrong" text="Job references, timestamps and reports help EDD Hub review issues properly." tone="plum" />
+        <IconCard class="gold-edge" icon="handover" title="Clear collection checks" text="Takeaways see accepted driver details and the job reference before handing over bags." tone="brand" />
+        <IconCard class="gold-edge" icon="takeaway" title="No marketplace confusion" text="Customers stay with the takeaway. EDD Hub does not take food orders or customer payments." tone="gold" />
+        <IconCard class="gold-edge" icon="route" title="Progress without driver maps" text="Takeaways see useful job progress without nearby-driver lists or unnecessary clutter." tone="copper" />
+        <IconCard class="gold-edge" icon="list" title="Records when something goes wrong" text="Job references, timestamps and reports help EDD Hub review issues properly." tone="plum" />
       </div>
     </Section>
 
@@ -122,7 +122,7 @@ const stackedCards = [
     >
       <div class="grid gap-4 md:grid-cols-3">
         {locations.map((location) => (
-          <a class="premium-card premium-hover block rounded-lg p-5" href={location.href}>
+          <a class="premium-card gold-edge premium-hover block rounded-lg p-5" href={location.href}>
             <Badge tone={location.name === "Perth" ? "primary" : "waiting"}>{location.status}</Badge>
             <h3 class="mt-4 text-lg font-extrabold text-[#601d1d]">{location.name}</h3>
             <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{location.intro}</p>
@@ -133,12 +133,12 @@ const stackedCards = [
 
     <Section title="Choose your next step" intro="Takeaways and drivers need different information before registering interest." tone="white">
       <div class="grid gap-4 md:grid-cols-2">
-        <div class="premium-card rounded-lg p-6">
+        <div class="premium-card gold-edge rounded-lg p-6">
           <h2 class="text-2xl font-extrabold text-[#601d1d]">For takeaways</h2>
           <p class="mt-3 text-sm leading-6 text-[#5d4c43]">See how overflow support fits around your existing delivery operation.</p>
           <Button href="/for-takeaways" variant="secondary" class="mt-5">Takeaway information</Button>
         </div>
-        <div class="premium-card rounded-lg p-6">
+        <div class="premium-card gold-edge rounded-lg p-6">
           <h2 class="text-2xl font-extrabold text-[#4a2635]">For drivers</h2>
           <p class="mt-3 text-sm leading-6 text-[#5d4c43]">Understand the independent driver flow and register interest locally.</p>
           <Button href="/for-drivers" variant="dark" class="mt-5">Driver information</Button>

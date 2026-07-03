@@ -19,7 +19,7 @@ const contactHref = `mailto:${document.contactEmail}`;
 
 <Section title="Document summary" intro="This page provides a short public summary. The PDF is the controlled legal document." tone="white">
   <div class="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-    <article class="premium-card rounded-lg p-5 text-sm leading-6 text-[#4a3731]">
+    <article class="premium-card gold-edge rounded-lg p-5 text-sm leading-6 text-[#4a3731]">
       <h2 class="text-xl font-extrabold text-[#601d1d]">{document.title}</h2>
       <p class="mt-3">{document.summary}</p>
       <dl class="mt-5 grid gap-3 sm:grid-cols-2">
@@ -34,7 +34,7 @@ const contactHref = `mailto:${document.contactEmail}`;
       </dl>
     </article>
 
-    <aside class="glass-card rounded-lg p-5 text-sm leading-6 text-[#5d4c43]">
+    <aside class="glass-panel rounded-lg p-5 text-sm leading-6 text-[#5d4c43]">
       <h2 class="text-xl font-extrabold text-[#601d1d]">Questions</h2>
       <p class="mt-3">
         For questions about this document, contact <a class="font-extrabold underline" href={contactHref}>{document.contactEmail}</a>.

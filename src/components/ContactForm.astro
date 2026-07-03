@@ -25,7 +25,7 @@ const fallbackId = `${id}-fallback`;
 
 <form
   id={id}
-  class="glass-card scroll-mt-24 rounded-lg p-5"
+  class="glass-panel gold-edge scroll-mt-24 rounded-lg p-5"
   aria-describedby={`${noteId} ${fallbackId}`}
   aria-labelledby={headingId}
   data-enquiry-panel
@@ -62,15 +62,15 @@ const fallbackId = `${id}-fallback`;
     EDD Hub may contact you about your enquiry.
     <a class="font-extrabold text-[#601d1d] underline" href="/legal/privacy-notice"> Privacy Notice</a>
   </p>
-  <div class="contact-form-actions mt-6 rounded-lg border border-[#a97c50]/22 bg-[linear-gradient(135deg,rgba(255,250,243,0.86),rgba(255,240,204,0.64))] p-4 shadow-[0_16px_34px_rgba(96,29,29,0.12)] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-x-4">
+  <div class="contact-form-actions glow-card mt-6 rounded-lg p-4 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-x-4">
     <p id={noteId} class="rounded-lg border border-[#a97c50]/18 bg-[#fffaf3]/88 px-3 py-2 text-xs font-bold leading-5 text-[#5d4c43]" data-form-status role="status">
       Complete the form and send your enquiry to EDD Hub.
     </p>
     <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-0">
-      <button class="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] border border-[#7a2a25] bg-[linear-gradient(135deg,#7a2424,#601d1d_48%,#3b1014)] px-5 py-3 text-center text-sm font-extrabold text-[#fffaf3] shadow-[0_14px_28px_rgba(96,29,29,0.28),inset_0_1px_0_rgba(255,255,255,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_34px_rgba(96,29,29,0.34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto sm:min-w-36" data-submit-label="Send enquiry" type="submit">
+      <button class="premium-button min-h-12 w-full border border-[#7a2a25] bg-[linear-gradient(135deg,#7a2424,#601d1d_48%,#3b1014)] px-5 py-3 text-center text-sm text-[#fffaf3] shadow-[0_14px_28px_rgba(96,29,29,0.28),inset_0_1px_0_rgba(255,255,255,0.18)] hover:shadow-[0_18px_34px_rgba(96,29,29,0.34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto sm:min-w-36" data-submit-label="Send enquiry" type="submit">
         Send enquiry
       </button>
-      <a class="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] border border-[#601d1d]/20 bg-white/84 px-5 py-3 text-center text-sm font-extrabold text-[#601d1d] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] transition hover:border-[#601d1d]/45 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2 sm:w-auto" href="mailto:info@eddhub.co.uk">
+      <a class="premium-button min-h-12 w-full border border-[#601d1d]/20 bg-white/84 px-5 py-3 text-center text-sm text-[#601d1d] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] hover:border-[#601d1d]/45 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2 sm:w-auto" href="mailto:info@eddhub.co.uk">
         Email EDD Hub instead
       </a>
     </div>

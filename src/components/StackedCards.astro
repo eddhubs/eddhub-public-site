@@ -15,11 +15,11 @@ const { cards } = Astro.props;
   {
     cards.map((card, index) => (
       <article
-        class="stacked-card premium-card rounded-lg p-5 md:p-6"
+        class="stacked-card premium-card gold-edge rounded-lg p-5 md:p-6"
         style={`--stack-index: ${index}`}
       >
         <div class="flex items-start gap-4">
-          <span class="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#7a2424,#3b1014)] text-sm font-extrabold text-[#fffaf3] shadow-[0_12px_22px_rgba(96,29,29,0.24)]">
+          <span class="flow-number mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#7a2424,#3b1014)] text-sm font-extrabold text-[#fffaf3]">
             {index + 1}
           </span>
           <div>

@@ -5,6 +5,7 @@ interface Props {
   text: string;
   tone?: "brand" | "copper" | "gold" | "plum" | "bronze";
   href?: string;
+  class?: string;
 }
 
 const icons = {
@@ -27,7 +28,8 @@ const {
   title,
   text,
   tone = "brand",
-  href
+  href,
+  class: className = ""
 } = Astro.props;
 
 const toneClasses = {
@@ -41,12 +43,11 @@ const toneClasses = {
 const Tag = href ? "a" : "article";
 const linkProps = href ? { href } : {};
 const cardClasses =
-  "premium-card premium-hover block rounded-lg p-5" +
-  (href ? "" : "");
+  ["premium-card premium-hover block rounded-lg p-5", className].filter(Boolean).join(" ");
 ---
 
 <Tag class={cardClasses} {...linkProps}>
-  <div class:list={["mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg", toneClasses[tone]]}>
+  <div class:list={["flow-number mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg", toneClasses[tone]]}>
     <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
       {icons[icon].map((path) => <path d={path} />)}
     </svg>

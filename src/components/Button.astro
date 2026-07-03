@@ -21,15 +21,15 @@ const {
 
 const variants = {
   primary:
-    "border-[#7a2a25] bg-[linear-gradient(135deg,#7a2424_0%,#601d1d_45%,#3b1014_100%)] text-[#fffaf3] shadow-[0_16px_34px_rgba(96,29,29,0.24),inset_0_1px_0_rgba(255,255,255,0.18)] hover:-translate-y-0.5 hover:shadow-[0_20px_46px_rgba(96,29,29,0.32),inset_0_1px_0_rgba(255,255,255,0.24)]",
+    "border-[#7a2a25] bg-[linear-gradient(135deg,#7a2424_0%,#601d1d_45%,#3b1014_100%)] text-[#fffaf3] shadow-[0_16px_34px_rgba(96,29,29,0.24),0_0_0_1px_rgba(251,176,64,0.08),inset_0_1px_0_rgba(255,255,255,0.18)] hover:shadow-[0_22px_52px_rgba(96,29,29,0.34),0_0_0_1px_rgba(251,176,64,0.18),inset_0_1px_0_rgba(255,255,255,0.24)]",
   secondary:
-    "border-[#a97c50]/34 bg-[#fffaf3]/72 text-[#601d1d] shadow-[0_10px_26px_rgba(48,29,20,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur hover:-translate-y-0.5 hover:border-[#fbb040]/65 hover:bg-white",
+    "border-[#a97c50]/34 bg-[#fffaf3]/72 text-[#601d1d] shadow-[0_10px_26px_rgba(48,29,20,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur hover:border-[#fbb040]/65 hover:bg-white hover:shadow-[0_16px_34px_rgba(48,29,20,0.12),inset_0_1px_0_rgba(255,255,255,0.78)]",
   ghost: "border-transparent bg-transparent text-[#601d1d] hover:bg-[#fffaf3]/78 hover:shadow-[inset_0_0_0_1px_rgba(169,124,80,0.18)]",
-  dark: "border-[#3b1014] bg-[linear-gradient(135deg,#301d14,#171717)] text-[#fffaf3] shadow-[0_16px_34px_rgba(23,13,11,0.24)] hover:-translate-y-0.5 hover:border-[#fbb040]/45"
+  dark: "border-[#3b1014] bg-[linear-gradient(135deg,#301d14,#171717)] text-[#fffaf3] shadow-[0_16px_34px_rgba(23,13,11,0.24)] hover:border-[#fbb040]/45 hover:shadow-[0_22px_46px_rgba(23,13,11,0.3)]"
 };
 
 const classes = [
-  "inline-flex min-h-11 items-center justify-center rounded-[10px] border px-5 py-3 text-center text-sm font-extrabold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] sm:w-auto",
+  "premium-button min-h-11 border px-5 py-3 text-center text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7f4] sm:w-auto",
   variants[variant],
   className
 ]
