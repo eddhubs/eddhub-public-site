@@ -138,6 +138,81 @@ svg {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-copy {
+  max-width: 46rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-mascot {
+  align-items: center;
+  background:
+    radial-gradient(circle at 75% 18%, rgba(251, 176, 64, 0.3), transparent 10rem),
+    linear-gradient(145deg, rgba(255, 250, 243, 0.78), rgba(255, 240, 204, 0.36));
+  border: 1px solid rgba(251, 176, 64, 0.36);
+  border-radius: 1.65rem;
+  box-shadow:
+    0 24px 58px rgba(96, 29, 29, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  display: inline-flex;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  position: relative;
+}
+
+.hero-mascot::before,
+.hero-mascot::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+}
+
+.hero-mascot::before {
+  background:
+    linear-gradient(90deg, rgba(96, 29, 29, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(96, 29, 29, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  inset: 0;
+  mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.5), transparent 70%);
+}
+
+.hero-mascot::after {
+  background: radial-gradient(circle, rgba(251, 176, 64, 0.28), transparent 68%);
+  border-radius: 999px;
+  bottom: -34%;
+  height: 82%;
+  right: -22%;
+  width: 82%;
+}
+
+.hero-mascot img {
+  filter: drop-shadow(0 16px 22px rgba(96, 29, 29, 0.2));
+  height: auto;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.hero-mascot--mobile {
+  margin-bottom: 1rem;
+  padding: 0.45rem;
+  width: 5.35rem;
+}
+
+.hero-mascot--desktop {
+  display: none;
+}
+
+.hero-mascot--quiet {
+  opacity: 0.78;
+}
+
 .ambient-bg {
   position: relative;
   overflow: hidden;
@@ -392,6 +467,59 @@ svg {
     position: sticky;
     top: calc(5.5rem + (var(--stack-index) * 0.7rem));
     transform: translateY(calc(var(--stack-index) * 0.18rem));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-copy {
+    max-width: 42rem;
+  }
+
+  .hero-mascot--mobile {
+    display: none;
+  }
+
+  .hero-mascot--desktop {
+    display: inline-flex;
+    padding: 1rem;
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(-2deg);
+    width: clamp(12rem, 18vw, 15.75rem);
+    z-index: 1;
+  }
+
+  .hero-mascot--quiet.hero-mascot--desktop {
+    right: 3rem;
+    width: clamp(9rem, 14vw, 11.5rem);
+  }
+}
+
+@media (min-width: 1180px) {
+  .hero-copy {
+    max-width: 44rem;
+  }
+
+  .hero-mascot--desktop {
+    right: 1.25rem;
+    width: clamp(13rem, 19vw, 16.75rem);
+  }
+
+  .hero-mascot--quiet.hero-mascot--desktop {
+    right: 3rem;
+    width: clamp(9.5rem, 13vw, 12rem);
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-mascot--mobile {
+    margin-bottom: 0.75rem;
+    width: 4.8rem;
+  }
+
+  .hero-mascot--quiet.hero-mascot--mobile {
+    width: 4.25rem;
   }
 }
 

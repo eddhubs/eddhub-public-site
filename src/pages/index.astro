@@ -3,6 +3,7 @@ import Badge from "../components/Badge.astro";
 import Button from "../components/Button.astro";
 import CTASection from "../components/CTASection.astro";
 import IconCard from "../components/IconCard.astro";
+import PageHero from "../components/PageHero.astro";
 import Section from "../components/Section.astro";
 import StackedCards from "../components/StackedCards.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -35,22 +36,14 @@ const stackedCards = [
 
 <BaseLayout title={seo.home.title} description={seo.home.description} path={seo.home.path}>
   <main>
-    <section class="premium-hero">
-      <div class="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-        <div class="relative z-10 max-w-4xl">
-          <h1 class="max-w-4xl text-4xl font-extrabold leading-tight text-[#601d1d] sm:text-5xl lg:text-6xl">
-            Extra delivery drivers when your takeaway needs them
-          </h1>
-          <p class="mt-5 max-w-2xl text-base leading-7 text-[#5d4c43] sm:text-lg">
-            EDD Hub gives local takeaways a way to request extra delivery support on busy nights, without handing customer orders to another marketplace.
-          </p>
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button href="/contact">Register interest</Button>
-            <Button href="/how-it-works" variant="secondary">See how it works</Button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      title="Extra delivery drivers when your takeaway needs them"
+      intro="EDD Hub gives local takeaways a way to request extra delivery support on busy nights, without handing customer orders to another marketplace."
+      primaryHref="/contact"
+      primaryLabel="Register interest"
+      secondaryHref="/how-it-works"
+      secondaryLabel="See how it works"
+    />
 
     <Section title="Built for two local audiences" tone="white">
       <div class="grid gap-5 lg:grid-cols-[1.08fr_0.92fr]">

@@ -9,6 +9,8 @@ interface Props {
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  showMascot?: boolean;
+  mascotTone?: "default" | "quiet";
 }
 
 const {
@@ -18,15 +20,25 @@ const {
   primaryLabel,
   primaryHref,
   secondaryLabel,
-  secondaryHref
+  secondaryHref,
+  showMascot = true,
+  mascotTone = "default"
 } = Astro.props;
 
 const hasActions = Boolean((primaryLabel && primaryHref) || (secondaryLabel && secondaryHref));
+const mascotClasses = ["hero-mascot", mascotTone === "quiet" ? "hero-mascot--quiet" : ""];
 ---
 
 <section class="premium-hero">
-  <div class="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
-    <div class="relative z-10 max-w-3xl">
+  <div class="hero-inner mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+    {
+      showMascot ? (
+        <div class:list={[...mascotClasses, "hero-mascot--mobile"]} aria-hidden="true">
+          <img alt="" decoding="async" height="434" src="/images/brand/edd-mascot.png" width="434" />
+        </div>
+      ) : null
+    }
+    <div class="hero-copy">
       {eyebrow ? <p class="mt-5 text-sm font-extrabold uppercase tracking-[0.12em] text-[#a96f40]">{eyebrow}</p> : null}
       <h1 class="mt-4 max-w-4xl text-[2.35rem] font-extrabold leading-[1.08] text-[#601d1d] sm:text-5xl lg:text-6xl">
         {title}
@@ -43,5 +55,12 @@ const hasActions = Boolean((primaryLabel && primaryHref) || (secondaryLabel && s
         ) : null
       }
     </div>
+    {
+      showMascot ? (
+        <div class:list={[...mascotClasses, "hero-mascot--desktop"]} aria-hidden="true">
+          <img alt="" decoding="async" height="434" src="/images/brand/edd-mascot.png" width="434" />
+        </div>
+      ) : null
+    }
   </div>
 </section>
