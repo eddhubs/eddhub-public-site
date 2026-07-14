@@ -1,65 +1,307 @@
 ---
+import Button from "../components/Button.astro";
 import CTASection from "../components/CTASection.astro";
-import IconCard from "../components/IconCard.astro";
 import PageHero from "../components/PageHero.astro";
 import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { seo } from "../data/site";
+
+const normalDeliveryItems = [
+  "Regular drivers",
+  "Usual customers",
+  "Direct orders",
+  "Normal delivery rhythm"
+];
+
+const overflowItems = [
+  "Busy-night backup",
+  "Awkward or distant runs",
+  "Two-to-four-drop bundles",
+  "Temporary capacity when needed"
+];
+
+const protectionCards = [
+  {
+    title: "Direct orders",
+    text:
+      "Keep customers ordering through your own channels instead of switching off delivery or pushing them toward a marketplace."
+  },
+  {
+    title: "Food quality",
+    text:
+      "Clear ready orders faster during peak periods so food spends less time waiting on the counter."
+  },
+  {
+    title: "Driver rhythm",
+    text:
+      "Use EDD Hub for awkward, distant or extra runs without pulling your regular driver away from the main cycle."
+  },
+  {
+    title: "Customer experience",
+    text:
+      "Control the delivery decision, driver offer and customer communication instead of handing the relationship away."
+  }
+];
+
+const costCards = [
+  {
+    title: "No waiting driver cost",
+    text:
+      "Use extra capacity for one run, one busy hour or one emergency instead of adding another regular driver before demand is proven."
+  },
+  {
+    title: "Fixed fees by run type",
+    text:
+      "EDD Hub platform fees are based on the request type rather than taking a percentage of the food order value."
+  },
+  {
+    title: "Single or bundled runs",
+    text:
+      "Send one delivery or bundle up to four drops when the route and timing make operational sense."
+  }
+];
+
+const pressureScenarios = [
+  {
+    title: "Friday night rush",
+    text: "Keep ready orders moving when demand lands faster than your usual delivery rhythm."
+  },
+  {
+    title: "Driver calls off",
+    text: "Keep delivery moving while you decide how to cover the rest of the night."
+  },
+  {
+    title: "Vehicle breakdown",
+    text: "Create a backup option while your normal setup is temporarily out of action."
+  },
+  {
+    title: "Several orders ready together",
+    text: "Bundle two, three or four drops into one request when it makes sense."
+  },
+  {
+    title: "Long run pulls driver away",
+    text: "Avoid sending your only driver away from the main area at the wrong time."
+  },
+  {
+    title: "New delivery area test",
+    text: "Trial selected nights, new menus or brands before committing staff, drivers or marketing spend."
+  }
+];
+
+const visibilityItems = [
+  "One request to local drivers",
+  "Collection estimate after a driver accepts",
+  "Driver name, photo and vehicle details",
+  "Job ID and run reference",
+  "Contact the driver about the active run",
+  "Resend or adjust the request if nobody accepts",
+  "Local admin review if something goes wrong"
+];
+
+const doesItems = [
+  "Helps with overflow delivery capacity",
+  "Records job progress",
+  "Supports driver handover and admin review"
+];
+
+const doesNotItems = [
+  "Take customer orders",
+  "Own the customer relationship",
+  "Display your competitors beside your menu",
+  "Run customer tracking accounts",
+  "Handle driver payouts at launch"
+];
+
+const bestFitItems = [
+  "Friday or Saturday peak period",
+  "Driver sickness, no-show or vehicle breakdown",
+  "Several orders ready at the same time",
+  "Distant run that disrupts the regular cycle",
+  "Two-to-four-drop bundle",
+  "Shared kitchen or multi-brand pickup"
+];
 ---
 
 <BaseLayout title={seo.takeaways.title} description={seo.takeaways.description} path={seo.takeaways.path}>
   <main>
     <PageHero
-      title="Delivery backup for busy takeaway nights"
-      intro="EDD Hub helps takeaways request extra local delivery support when orders are ready but normal driver capacity is stretched."
+      title="Extra delivery capacity without replacing your regular drivers"
+      intro="EDD Hub helps local takeaways request extra drivers when regular delivery capacity is stretched, while keeping customers, orders and payments under the takeaway's control."
+      note="Keep your regular drivers. Use EDD Hub when demand exceeds their capacity."
       primaryHref="/contact#takeaway-enquiry"
-      primaryLabel="Register interest"
-      secondaryHref="/how-it-works"
-      secondaryLabel="See the flow"
+      primaryLabel="Register takeaway interest"
+      secondaryHref="/pricing"
+      secondaryLabel="See pricing"
     />
 
-    <Section title="Use EDD Hub around your existing operation" intro="The platform is designed to support your delivery pressure, not replace how your takeaway receives orders." tone="white">
-      <div class="flow-grid grid gap-4 md:grid-cols-3">
-        <IconCard class="flow-step gold-edge" icon="clock" title="Busy-service backup" text="Register interest for support when order volume rises beyond your usual driver capacity." tone="gold" />
-        <IconCard class="flow-step gold-edge" icon="bundle" title="Single or bundled runs" text="Coordinate straightforward local runs without turning EDD Hub into a customer app." tone="copper" />
-        <IconCard class="flow-step gold-edge" icon="handover" title="Cleaner handover details" text="Operational job references and collection details stay where staff and drivers can follow them." tone="plum" />
+    <Section title="Keep your regular drivers. Add backup when pressure hits." intro="Most takeaways already have a normal delivery setup. EDD Hub sits beside it for the moments when orders build up, a driver is off, or one awkward run would disrupt the shift." tone="white">
+      <div class="glass-panel gold-edge overflow-hidden rounded-lg">
+        <div class="grid gap-0 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
+          <div class="border-b border-[#eadfce] p-6 sm:p-7 lg:border-b-0 lg:border-r">
+            <p class="text-sm font-extrabold text-[#a96f40]">The simple idea</p>
+            <h2 class="mt-2 text-2xl font-extrabold leading-tight text-[#601d1d]">
+              Send an overflow request when the shift starts to stretch.
+            </h2>
+            <p class="mt-4 leading-7 text-[#5d4c43]">
+              Staff keep taking direct orders and running the kitchen. When extra delivery pressure hits, the takeaway can send one overflow request to available local drivers instead of ringing around while food waits.
+            </p>
+            <Button href="/how-it-works" variant="secondary" class="mt-5">How it works</Button>
+          </div>
+
+          <div class="grid gap-0 sm:grid-cols-2">
+            <div class="border-b border-[#eadfce] p-6 sm:border-b-0 sm:border-r sm:p-7">
+              <h3 class="text-lg font-extrabold text-[#601d1d]">Normal delivery</h3>
+              <ul class="mt-4 grid gap-3 text-sm font-bold leading-6 text-[#4a3731]">
+                {normalDeliveryItems.map((item) => <li class="border-l-4 border-[#a96f40]/45 pl-3">{item}</li>)}
+              </ul>
+            </div>
+            <div class="p-6 sm:p-7">
+              <h3 class="text-lg font-extrabold text-[#601d1d]">EDD Hub overflow</h3>
+              <ul class="mt-4 grid gap-3 text-sm font-bold leading-6 text-[#4a3731]">
+                {overflowItems.map((item) => <li class="border-l-4 border-[#fbb040] pl-3">{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </Section>
 
-    <Section title="What EDD Hub is not" intro="Clear boundaries help takeaways understand where EDD Hub fits." tone="warm">
-      <div class="grid gap-4 md:grid-cols-2">
-        <IconCard class="gold-edge" icon="check" title="Not a customer marketplace" text="Customers do not browse restaurants, place orders or track deliveries through EDD Hub." tone="brand" />
-        <IconCard class="gold-edge" icon="shield" title="No guaranteed availability" text="EDD Hub helps coordinate support, but does not guarantee drivers or delivery times." tone="bronze" />
+    <Section title="Protect the parts of the shift that make money" intro="Overflow delivery support is most useful when it protects direct orders, keeps food moving and stops one awkward run from throwing the whole cycle out." tone="warm">
+      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {
+          protectionCards.map((card) => (
+            <article class="premium-card gold-edge lift-card rounded-lg p-5">
+              <h2 class="text-lg font-extrabold text-[#601d1d]">{card.title}</h2>
+              <p class="mt-3 text-sm leading-6 text-[#5d4c43]">{card.text}</p>
+            </article>
+          ))
+        }
       </div>
     </Section>
 
-    <Section title="Good fit for" intro="EDD Hub is most useful when you already have the orders and need a clean way to move them." tone="white">
-      <div class="grid gap-4 md:grid-cols-2">
-        <article class="premium-card gold-edge rounded-lg p-5">
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Weekend pressure</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">When Friday or Saturday orders build faster than your regular drivers can clear them.</p>
+    <Section title="Pay for backup when you actually need it" intro="EDD Hub is designed for selective use. It can help a takeaway add extra delivery capacity without overcommitting before demand is proven." tone="white">
+      <div class="grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <article class="glow-card gold-edge rounded-lg p-6">
+          <p class="text-sm font-extrabold text-[#a96f40]">Cost control</p>
+          <h2 class="mt-2 text-2xl font-extrabold leading-tight text-[#601d1d]">
+            Use it for the runs where the numbers and the pressure make sense.
+          </h2>
+          <p class="mt-4 text-sm leading-6 text-[#5d4c43]">
+            EDD Hub should not be treated as automatically cheaper. Exact value depends on the run, the driver offer, platform fee and how often the takeaway uses it.
+          </p>
+          <p class="mt-3 text-sm leading-6 text-[#5d4c43]">
+            The takeaway sets the driver payment for each run and pays the driver directly at launch.
+          </p>
+          <Button href="/pricing" class="mt-5">View pricing</Button>
         </article>
-        <article class="premium-card gold-edge rounded-lg p-5">
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Driver absence</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">When someone calls off, runs late or cannot cover the full shift.</p>
+
+        <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-1">
+          {
+            costCards.map((card) => (
+              <article class="premium-card gold-edge rounded-lg p-5">
+                <h3 class="text-lg font-extrabold text-[#601d1d]">{card.title}</h3>
+                <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{card.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </Section>
+
+    <Section title="Built for the moments that break a shift" intro="Have a backup option ready before the shift falls apart, from sickness and no-shows to holidays, recruitment gaps and vehicle trouble." tone="dark">
+      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {
+          pressureScenarios.map((scenario) => (
+            <article class="dark-glass-panel gold-edge rounded-lg p-5">
+              <h2 class="text-lg font-extrabold text-[#fffaf3]">{scenario.title}</h2>
+              <p class="mt-2 text-sm leading-6 text-[#f4d9b2]">{scenario.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="mt-6 max-w-3xl rounded-lg border border-[#fbb040]/24 bg-[#fffaf3]/10 px-5 py-4 text-sm font-extrabold leading-6 text-[#fff0cc] backdrop-blur">
+        Use EDD Hub selectively where the run makes operational and financial sense.
+      </p>
+    </Section>
+
+    <Section title="One request. Clear handover. Logged timeline." intro="Instead of calling several people, the takeaway sends one request. EDD Hub does not guarantee acceptance, but it gives staff a clearer process when backup delivery is needed." tone="white">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          visibilityItems.map((item, index) => (
+            <article class="premium-card gold-edge rounded-lg p-5">
+              <span class="flow-number inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#601d1d] text-sm font-extrabold text-[#fffaf3]">
+                {index + 1}
+              </span>
+              <h2 class="mt-4 text-lg font-extrabold text-[#601d1d]">{item}</h2>
+            </article>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section title="Your customers stay yours" intro="EDD Hub is not a customer ordering marketplace. Customers keep ordering from the takeaway as normal, and the takeaway keeps control of the customer relationship." tone="warm">
+      <div class="grid gap-5 lg:grid-cols-2">
+        <article class="glow-card gold-edge rounded-lg p-6">
+          <p class="text-sm font-extrabold text-[#a96f40]">EDD Hub does</p>
+          <h2 class="mt-2 text-2xl font-extrabold text-[#601d1d]">Support the delivery pressure behind your own orders</h2>
+          <ul class="mt-5 grid gap-3 text-sm font-bold leading-6 text-[#4a3731]">
+            {doesItems.map((item) => <li class="border-l-4 border-[#fbb040] pl-3">{item}</li>)}
+          </ul>
         </article>
-        <article class="premium-card gold-edge rounded-lg p-5">
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Bundle runs</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">When two, three or four drops can be cleared in one run instead of waiting around.</p>
-        </article>
-        <article class="premium-card gold-edge rounded-lg p-5">
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Temporary backup</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">When you need extra capacity for one pressure point, not another permanent driver on every shift.</p>
+
+        <article class="premium-card gold-edge rounded-lg p-6">
+          <p class="text-sm font-extrabold text-[#a96f40]">EDD Hub does not</p>
+          <h2 class="mt-2 text-2xl font-extrabold text-[#601d1d]">Become the customer channel</h2>
+          <ul class="mt-5 grid gap-3 text-sm font-bold leading-6 text-[#4a3731]">
+            {doesNotItems.map((item) => <li class="border-l-4 border-[#601d1d]/55 pl-3">{item}</li>)}
+          </ul>
         </article>
       </div>
+    </Section>
+
+    <Section title="Make ready orders move together" intro="Bundles can reduce peak pressure when several orders are ready from the same pickup point." tone="white">
+      <div class="grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <article class="premium-card gold-edge rounded-lg p-6">
+          <h2 class="text-2xl font-extrabold leading-tight text-[#601d1d]">Two, three or four drops can go into one request when the run fits.</h2>
+          <p class="mt-4 leading-7 text-[#5d4c43]">
+            A bundle can help clear ready orders faster and improve the net cost per drop where several customer delivery charges are involved.
+          </p>
+          <p class="mt-3 text-sm font-bold leading-6 text-[#5d4c43]">
+            It will not always be the right call. Use bundles when the timing, route and customer expectations make sense.
+          </p>
+        </article>
+
+        <article class="glow-panel gold-edge rounded-lg p-6 text-[#fffaf3]">
+          <p class="text-sm font-extrabold text-[#fbb040]">Shared kitchen support</p>
+          <h2 class="mt-2 text-2xl font-extrabold leading-tight">Approved brands, same pickup point</h2>
+          <p class="mt-4 text-sm leading-6 text-[#f4d9b2]">
+            For shared kitchens or multi-brand operations, orders from approved brands at the same pickup point can be combined into one run where the platform supports it.
+          </p>
+        </article>
+      </div>
+    </Section>
+
+    <Section title="Where EDD Hub makes the most sense" intro="EDD Hub works best as a practical pressure valve, not as the default for every delivery." tone="warm">
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {
+          bestFitItems.map((item) => (
+            <article class="premium-card gold-edge lift-card rounded-lg p-5">
+              <h2 class="text-lg font-extrabold text-[#601d1d]">{item}</h2>
+            </article>
+          ))
+        }
+      </div>
+      <p class="mt-6 max-w-3xl rounded-lg border border-[#a97c50]/18 bg-[#fffaf3]/82 px-5 py-4 text-sm font-extrabold leading-6 text-[#5d4c43]">
+        EDD Hub works best when used selectively for the runs that create the most operational pressure or the best financial outcome.
+      </p>
     </Section>
 
     <CTASection
       title="Tell EDD Hub about your takeaway"
-      text="Register interest and share your city, business name and the delivery pressure you want help with."
-      primaryLabel="Register interest"
+      text="Register your interest and we'll explain availability, onboarding, launch pricing and whether EDD Hub fits your delivery setup."
+      primaryLabel="Register takeaway interest"
       primaryHref="/contact#takeaway-enquiry"
-      secondaryLabel="Pricing"
+      secondaryLabel="View pricing"
       secondaryHref="/pricing"
     />
   </main>

@@ -5,6 +5,7 @@ interface Props {
   eyebrow?: string;
   title: string;
   intro: string;
+  note?: string;
   primaryLabel?: string;
   primaryHref?: string;
   secondaryLabel?: string;
@@ -17,6 +18,7 @@ const {
   eyebrow,
   title,
   intro,
+  note,
   primaryLabel,
   primaryHref,
   secondaryLabel,
@@ -52,6 +54,13 @@ const mascotClasses = ["hero-mascot", mascotTone === "quiet" ? "hero-mascot--qui
             {primaryLabel && primaryHref ? <Button href={primaryHref}>{primaryLabel}</Button> : null}
             {secondaryLabel && secondaryHref ? <Button href={secondaryHref} variant="secondary">{secondaryLabel}</Button> : null}
           </div>
+        ) : null
+      }
+      {
+        note ? (
+          <p class="mt-6 max-w-2xl rounded-lg border border-[#fbb040]/34 bg-[#fffaf3]/76 px-4 py-3 text-sm font-extrabold leading-6 text-[#601d1d] shadow-[0_14px_32px_rgba(48,29,20,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur">
+            {note}
+          </p>
         ) : null
       }
     </div>
