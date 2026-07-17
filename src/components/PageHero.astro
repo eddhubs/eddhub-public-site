@@ -1,6 +1,9 @@
 ---
 import Button from "./Button.astro";
 
+type MascotKey = "driver" | "takeaway";
+type HeroMascot = "none" | MascotKey | "both";
+
 interface Props {
   eyebrow?: string;
   title: string;
@@ -10,8 +13,7 @@ interface Props {
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
-  showMascot?: boolean;
-  mascotTone?: "default" | "quiet";
+  mascot?: HeroMascot;
 }
 
 const {
@@ -23,20 +25,60 @@ const {
   primaryHref,
   secondaryLabel,
   secondaryHref,
-  showMascot = true,
-  mascotTone = "default"
+  mascot = "none"
 } = Astro.props;
 
 const hasActions = Boolean((primaryLabel && primaryHref) || (secondaryLabel && secondaryHref));
-const mascotClasses = ["hero-mascot", mascotTone === "quiet" ? "hero-mascot--quiet" : ""];
+const mascotAssets: Record<MascotKey, { height: number; src: string; width: number }> = {
+  driver: {
+    height: 867,
+    src: "/images/brand/edd-mascot-driver.png",
+    width: 867
+  },
+  takeaway: {
+    height: 905,
+    src: "/images/brand/edd-mascot-takeaway.png",
+    width: 905
+  }
+};
+const selectedMascots: MascotKey[] =
+  mascot === "both" ? ["takeaway", "driver"] : mascot === "none" ? [] : [mascot];
+const hasMascot = selectedMascots.length > 0;
+const mascotClasses = [
+  "hero-mascot",
+  selectedMascots.length > 1 ? "hero-mascot--pair" : selectedMascots[0] ? `hero-mascot--${selectedMascots[0]}` : ""
+];
 ---
 
 <section class="premium-hero">
-  <div class="hero-inner mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+  <div
+    class:list={[
+      "hero-inner mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8",
+      {
+        "hero-inner--with-mascot": hasMascot,
+        "hero-inner--with-pair": selectedMascots.length > 1
+      }
+    ]}
+  >
     {
-      showMascot ? (
+      hasMascot ? (
         <div class:list={[...mascotClasses, "hero-mascot--mobile"]} aria-hidden="true">
-          <img alt="" decoding="async" height="434" src="/images/brand/edd-mascot.png" width="434" />
+          {
+            selectedMascots.map((mascotKey) => {
+              const asset = mascotAssets[mascotKey];
+              return (
+                <img
+                  alt=""
+                  class:list={["hero-mascot__image", `hero-mascot__image--${mascotKey}`]}
+                  decoding="async"
+                  height={asset.height}
+                  loading="eager"
+                  src={asset.src}
+                  width={asset.width}
+                />
+              );
+            })
+          }
         </div>
       ) : null
     }
@@ -65,9 +107,24 @@ const mascotClasses = ["hero-mascot", mascotTone === "quiet" ? "hero-mascot--qui
       }
     </div>
     {
-      showMascot ? (
+      hasMascot ? (
         <div class:list={[...mascotClasses, "hero-mascot--desktop"]} aria-hidden="true">
-          <img alt="" decoding="async" height="434" src="/images/brand/edd-mascot.png" width="434" />
+          {
+            selectedMascots.map((mascotKey) => {
+              const asset = mascotAssets[mascotKey];
+              return (
+                <img
+                  alt=""
+                  class:list={["hero-mascot__image", `hero-mascot__image--${mascotKey}`]}
+                  decoding="async"
+                  height={asset.height}
+                  loading="eager"
+                  src={asset.src}
+                  width={asset.width}
+                />
+              );
+            })
+          }
         </div>
       ) : null
     }

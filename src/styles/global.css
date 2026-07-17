@@ -149,6 +149,10 @@ svg {
   z-index: 2;
 }
 
+.hero-inner--with-pair .hero-copy {
+  max-width: 43rem;
+}
+
 .hero-mascot {
   align-items: center;
   background:
@@ -164,6 +168,10 @@ svg {
   overflow: hidden;
   pointer-events: none;
   position: relative;
+}
+
+.hero-mascot--pair {
+  gap: 0;
 }
 
 .hero-mascot::before,
@@ -191,12 +199,26 @@ svg {
   width: 82%;
 }
 
-.hero-mascot img {
+.hero-mascot__image {
   filter: drop-shadow(0 16px 22px rgba(96, 29, 29, 0.2));
   height: auto;
   position: relative;
   width: 100%;
   z-index: 1;
+}
+
+.hero-mascot--pair .hero-mascot__image {
+  flex: 0 0 auto;
+  width: 67%;
+}
+
+.hero-mascot--pair .hero-mascot__image--takeaway {
+  transform: translate(8%, -3%) rotate(-2deg);
+}
+
+.hero-mascot--pair .hero-mascot__image--driver {
+  margin-left: -34%;
+  transform: translate(-2%, 9%) rotate(2deg);
 }
 
 .hero-mascot--mobile {
@@ -205,12 +227,13 @@ svg {
   width: 5.35rem;
 }
 
-.hero-mascot--desktop {
-  display: none;
+.hero-mascot--pair.hero-mascot--mobile {
+  padding: 0.45rem 0.35rem 0.35rem;
+  width: 8rem;
 }
 
-.hero-mascot--quiet {
-  opacity: 0.78;
+.hero-mascot--desktop {
+  display: none;
 }
 
 .ambient-bg {
@@ -475,6 +498,10 @@ svg {
     max-width: 42rem;
   }
 
+  .hero-inner--with-pair .hero-copy {
+    max-width: 39rem;
+  }
+
   .hero-mascot--mobile {
     display: none;
   }
@@ -490,9 +517,11 @@ svg {
     z-index: 1;
   }
 
-  .hero-mascot--quiet.hero-mascot--desktop {
-    right: 3rem;
-    width: clamp(9rem, 14vw, 11.5rem);
+  .hero-mascot--pair.hero-mascot--desktop {
+    padding: 1rem 0.8rem 0.9rem;
+    right: 1rem;
+    transform: translateY(-50%) rotate(-1deg);
+    width: clamp(17rem, 26vw, 22.75rem);
   }
 }
 
@@ -501,14 +530,18 @@ svg {
     max-width: 44rem;
   }
 
+  .hero-inner--with-pair .hero-copy {
+    max-width: 40rem;
+  }
+
   .hero-mascot--desktop {
     right: 1.25rem;
     width: clamp(13rem, 19vw, 16.75rem);
   }
 
-  .hero-mascot--quiet.hero-mascot--desktop {
-    right: 3rem;
-    width: clamp(9.5rem, 13vw, 12rem);
+  .hero-mascot--pair.hero-mascot--desktop {
+    right: 0.5rem;
+    width: clamp(18rem, 27vw, 24rem);
   }
 }
 
@@ -518,8 +551,8 @@ svg {
     width: 4.8rem;
   }
 
-  .hero-mascot--quiet.hero-mascot--mobile {
-    width: 4.25rem;
+  .hero-mascot--pair.hero-mascot--mobile {
+    width: 7.25rem;
   }
 }
 
