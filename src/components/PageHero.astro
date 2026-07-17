@@ -31,9 +31,9 @@ const {
 const hasActions = Boolean((primaryLabel && primaryHref) || (secondaryLabel && secondaryHref));
 const mascotAssets: Record<MascotKey, { height: number; src: string; width: number }> = {
   driver: {
-    height: 867,
+    height: 354,
     src: "/images/brand/edd-mascot-driver.png",
-    width: 867
+    width: 406
   },
   takeaway: {
     height: 905,
@@ -44,10 +44,8 @@ const mascotAssets: Record<MascotKey, { height: number; src: string; width: numb
 const selectedMascots: MascotKey[] =
   mascot === "both" ? ["takeaway", "driver"] : mascot === "none" ? [] : [mascot];
 const hasMascot = selectedMascots.length > 0;
-const mascotClasses = [
-  "hero-mascot",
-  selectedMascots.length > 1 ? "hero-mascot--pair" : selectedMascots[0] ? `hero-mascot--${selectedMascots[0]}` : ""
-];
+const isMascotPair = selectedMascots.length > 1;
+const singleMascot = selectedMascots[0];
 ---
 
 <section class="premium-hero">
@@ -62,24 +60,47 @@ const mascotClasses = [
   >
     {
       hasMascot ? (
-        <div class:list={[...mascotClasses, "hero-mascot--mobile"]} aria-hidden="true">
-          {
-            selectedMascots.map((mascotKey) => {
-              const asset = mascotAssets[mascotKey];
-              return (
-                <img
-                  alt=""
-                  class:list={["hero-mascot__image", `hero-mascot__image--${mascotKey}`]}
-                  decoding="async"
-                  height={asset.height}
-                  loading="eager"
-                  src={asset.src}
-                  width={asset.width}
-                />
-              );
-            })
-          }
-        </div>
+        isMascotPair ? (
+          <div class="hero-mascot-pair hero-mascot-pair--mobile" aria-hidden="true">
+            {
+              selectedMascots.map((mascotKey) => {
+                const asset = mascotAssets[mascotKey];
+                return (
+                  <div class:list={["hero-mascot", `hero-mascot--${mascotKey}`]}>
+                    <img
+                      alt=""
+                      class:list={["hero-mascot__image", `hero-mascot__image--${mascotKey}`]}
+                      decoding="async"
+                      height={asset.height}
+                      loading="eager"
+                      src={asset.src}
+                      width={asset.width}
+                    />
+                  </div>
+                );
+              })
+            }
+          </div>
+        ) : (
+          <div class:list={["hero-mascot", singleMascot ? `hero-mascot--${singleMascot}` : "", "hero-mascot--mobile"]} aria-hidden="true">
+            {
+              selectedMascots.map((mascotKey) => {
+                const asset = mascotAssets[mascotKey];
+                return (
+                  <img
+                    alt=""
+                    class:list={["hero-mascot__image", `hero-mascot__image--${mascotKey}`]}
+                    decoding="async"
+                    height={asset.height}
+                    loading="eager"
+                    src={asset.src}
+                    width={asset.width}
+                  />
+                );
+              })
+            }
+          </div>
+        )
       ) : null
     }
     <div class="hero-copy">
@@ -108,24 +129,47 @@ const mascotClasses = [
     </div>
     {
       hasMascot ? (
-        <div class:list={[...mascotClasses, "hero-mascot--desktop"]} aria-hidden="true">
-          {
-            selectedMascots.map((mascotKey) => {
-              const asset = mascotAssets[mascotKey];
-              return (
-                <img
-                  alt=""
-                  class:list={["hero-mascot__image", `hero-mascot__image--${mascotKey}`]}
-                  decoding="async"
-                  height={asset.height}
-                  loading="eager"
-                  src={asset.src}
-                  width={asset.width}
-                />
-              );
-            })
-          }
-        </div>
+        isMascotPair ? (
+          <div class="hero-mascot-pair hero-mascot-pair--desktop" aria-hidden="true">
+            {
+              selectedMascots.map((mascotKey) => {
+                const asset = mascotAssets[mascotKey];
+                return (
+                  <div class:list={["hero-mascot", `hero-mascot--${mascotKey}`]}>
+                    <img
+                      alt=""
+                      class:list={["hero-mascot__image", `hero-mascot__image--${mascotKey}`]}
+                      decoding="async"
+                      height={asset.height}
+                      loading="eager"
+                      src={asset.src}
+                      width={asset.width}
+                    />
+                  </div>
+                );
+              })
+            }
+          </div>
+        ) : (
+          <div class:list={["hero-mascot", singleMascot ? `hero-mascot--${singleMascot}` : "", "hero-mascot--desktop"]} aria-hidden="true">
+            {
+              selectedMascots.map((mascotKey) => {
+                const asset = mascotAssets[mascotKey];
+                return (
+                  <img
+                    alt=""
+                    class:list={["hero-mascot__image", `hero-mascot__image--${mascotKey}`]}
+                    decoding="async"
+                    height={asset.height}
+                    loading="eager"
+                    src={asset.src}
+                    width={asset.width}
+                  />
+                );
+              })
+            }
+          </div>
+        )
       ) : null
     }
   </div>

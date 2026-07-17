@@ -155,11 +155,13 @@ svg {
 
 .hero-mascot {
   align-items: center;
+  aspect-ratio: 1;
   background:
     radial-gradient(circle at 75% 18%, rgba(251, 176, 64, 0.3), transparent 10rem),
     linear-gradient(145deg, rgba(255, 250, 243, 0.78), rgba(255, 240, 204, 0.36));
   border: 1px solid rgba(251, 176, 64, 0.36);
   border-radius: 1.65rem;
+  box-sizing: border-box;
   box-shadow:
     0 24px 58px rgba(96, 29, 29, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.62);
@@ -168,10 +170,6 @@ svg {
   overflow: hidden;
   pointer-events: none;
   position: relative;
-}
-
-.hero-mascot--pair {
-  gap: 0;
 }
 
 .hero-mascot::before,
@@ -207,32 +205,44 @@ svg {
   z-index: 1;
 }
 
-.hero-mascot--pair .hero-mascot__image {
-  flex: 0 0 auto;
-  width: 67%;
-}
-
-.hero-mascot--pair .hero-mascot__image--takeaway {
-  transform: translate(8%, -3%) rotate(-2deg);
-}
-
-.hero-mascot--pair .hero-mascot__image--driver {
-  margin-left: -34%;
-  transform: translate(-2%, 9%) rotate(2deg);
-}
-
 .hero-mascot--mobile {
   margin-bottom: 1rem;
   padding: 0.45rem;
   width: 5.35rem;
 }
 
-.hero-mascot--pair.hero-mascot--mobile {
-  padding: 0.45rem 0.35rem 0.35rem;
-  width: 8rem;
+.hero-mascot--desktop {
+  display: none;
 }
 
-.hero-mascot--desktop {
+.hero-mascot-pair {
+  align-items: center;
+  display: inline-flex;
+  gap: 0;
+  margin-bottom: 1rem;
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-mascot-pair .hero-mascot {
+  flex: 0 0 auto;
+  padding: 0.42rem;
+  width: 4.55rem;
+}
+
+.hero-mascot-pair .hero-mascot--takeaway {
+  transform: rotate(-4deg);
+  z-index: 2;
+}
+
+.hero-mascot-pair .hero-mascot--driver {
+  margin-left: -0.15rem;
+  transform: translateY(0.45rem) rotate(4deg);
+  z-index: 1;
+}
+
+.hero-mascot-pair--desktop {
   display: none;
 }
 
@@ -517,11 +527,31 @@ svg {
     z-index: 1;
   }
 
-  .hero-mascot--pair.hero-mascot--desktop {
-    padding: 1rem 0.8rem 0.9rem;
+  .hero-mascot-pair--mobile {
+    display: none;
+  }
+
+  .hero-mascot-pair--desktop {
+    display: inline-flex;
+    margin-bottom: 0;
+    position: absolute;
     right: 1rem;
-    transform: translateY(-50%) rotate(-1deg);
-    width: clamp(17rem, 26vw, 22.75rem);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .hero-mascot-pair--desktop .hero-mascot {
+    padding: 0.85rem;
+    width: clamp(9rem, 12vw, 10.5rem);
+  }
+
+  .hero-mascot-pair--desktop .hero-mascot--takeaway {
+    transform: translateY(-0.45rem) rotate(-5deg);
+  }
+
+  .hero-mascot-pair--desktop .hero-mascot--driver {
+    margin-left: -0.25rem;
+    transform: translateY(1.15rem) rotate(5deg);
   }
 }
 
@@ -539,9 +569,12 @@ svg {
     width: clamp(13rem, 19vw, 16.75rem);
   }
 
-  .hero-mascot--pair.hero-mascot--desktop {
+  .hero-mascot-pair--desktop {
     right: 0.5rem;
-    width: clamp(18rem, 27vw, 24rem);
+  }
+
+  .hero-mascot-pair--desktop .hero-mascot {
+    width: clamp(9.75rem, 12.5vw, 11rem);
   }
 }
 
@@ -551,8 +584,13 @@ svg {
     width: 4.8rem;
   }
 
-  .hero-mascot--pair.hero-mascot--mobile {
-    width: 7.25rem;
+  .hero-mascot-pair {
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-mascot-pair .hero-mascot {
+    padding: 0.36rem;
+    width: 4.05rem;
   }
 }
 
