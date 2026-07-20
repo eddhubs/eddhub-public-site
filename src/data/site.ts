@@ -1,11 +1,19 @@
 export const site = {
   name: "EDD Hub",
   longName: "Emergency Delivery Driver Hub",
+  legalName: "EDD HUB LTD",
+  companyNumber: "SC891642",
   domain: "https://eddhub.co.uk",
   appUrl: "https://eddhub.app",
   loginUrl: "https://eddhub.app/login",
   email: "info@eddhub.co.uk",
   location: "Perth, Scotland",
+  address: {
+    street: "1D Cross Street",
+    city: "Perth",
+    postcode: "PH2 8JQ",
+    singleLine: "1D Cross Street, Perth, PH2 8JQ"
+  },
   description:
     "EDD Hub helps local takeaways access overflow delivery support from approved independent drivers."
 };

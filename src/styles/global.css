@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -81,6 +80,36 @@ svg {
 ::selection {
   background: rgba(251, 176, 64, 0.34);
   color: #301d14;
+}
+
+.skip-link {
+  background: #fffaf3;
+  border: 2px solid #fbb040;
+  border-radius: 0.65rem;
+  box-shadow: 0 16px 34px rgba(48, 29, 20, 0.18);
+  color: #601d1d;
+  font-weight: 800;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  position: fixed;
+  top: 1rem;
+  transform: translateY(-180%);
+  transition: transform 160ms ease;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  outline: none;
+  transform: translateY(0);
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid rgba(251, 176, 64, 0.95);
+  outline-offset: 3px;
 }
 
 .site-grid-bg {
@@ -205,14 +234,10 @@ svg {
   z-index: 1;
 }
 
-.hero-mascot--mobile {
+.hero-mascot--single {
   margin-bottom: 1rem;
   padding: 0.45rem;
   width: 5.35rem;
-}
-
-.hero-mascot--desktop {
-  display: none;
 }
 
 .hero-mascot-pair {
@@ -242,9 +267,6 @@ svg {
   z-index: 1;
 }
 
-.hero-mascot-pair--desktop {
-  display: none;
-}
 
 .ambient-bg {
   position: relative;
@@ -512,11 +534,7 @@ svg {
     max-width: 39rem;
   }
 
-  .hero-mascot--mobile {
-    display: none;
-  }
-
-  .hero-mascot--desktop {
+  .hero-mascot--single {
     display: inline-flex;
     padding: 1rem;
     position: absolute;
@@ -527,11 +545,7 @@ svg {
     z-index: 1;
   }
 
-  .hero-mascot-pair--mobile {
-    display: none;
-  }
-
-  .hero-mascot-pair--desktop {
+  .hero-mascot-pair {
     display: inline-flex;
     margin-bottom: 0;
     position: absolute;
@@ -540,16 +554,16 @@ svg {
     transform: translateY(-50%);
   }
 
-  .hero-mascot-pair--desktop .hero-mascot {
+  .hero-mascot-pair .hero-mascot {
     padding: 0.85rem;
     width: clamp(9rem, 12vw, 10.5rem);
   }
 
-  .hero-mascot-pair--desktop .hero-mascot--takeaway {
+  .hero-mascot-pair .hero-mascot--takeaway {
     transform: translateY(-0.45rem) rotate(-5deg);
   }
 
-  .hero-mascot-pair--desktop .hero-mascot--driver {
+  .hero-mascot-pair .hero-mascot--driver {
     margin-left: -0.25rem;
     transform: translateY(1.15rem) rotate(5deg);
   }
@@ -564,22 +578,22 @@ svg {
     max-width: 40rem;
   }
 
-  .hero-mascot--desktop {
+  .hero-mascot--single {
     right: 1.25rem;
     width: clamp(13rem, 19vw, 16.75rem);
   }
 
-  .hero-mascot-pair--desktop {
+  .hero-mascot-pair {
     right: 0.5rem;
   }
 
-  .hero-mascot-pair--desktop .hero-mascot {
+  .hero-mascot-pair .hero-mascot {
     width: clamp(9.75rem, 12.5vw, 11rem);
   }
 }
 
 @media (max-width: 479px) {
-  .hero-mascot--mobile {
+  .hero-mascot--single {
     margin-bottom: 0.75rem;
     width: 4.8rem;
   }

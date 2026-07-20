@@ -10,6 +10,7 @@ export const navLinks = [
 
 export const footerLinks = [
   ...navLinks,
+  { href: "/about", label: "About" },
   { href: "/faqs", label: "FAQs" },
   { href: "/legal", label: "Legal" },
   { href: "/legal/privacy-notice", label: "Privacy notice" },

@@ -154,21 +154,23 @@ const faqs = [
     </Section>
 
     <Section title="Platform fee comparison" intro="The driver payment is not included in this table. The takeaway sets and pays the driver payment separately." tone="white">
-      <div class="glass-panel overflow-x-auto rounded-lg">
+      <p class="mb-3 text-sm font-bold text-[#6e5a4f] md:hidden">Swipe or scroll sideways to compare every fee.</p>
+      <div class="glass-panel overflow-x-auto rounded-lg focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2" role="region" aria-label="Platform fee comparison table" tabindex="0">
         <table class="w-full min-w-[720px] border-collapse text-left text-sm">
+          <caption class="sr-only">Subscribed and no-subscription platform fees by request type</caption>
           <thead class="bg-[linear-gradient(135deg,#601d1d,#3b1014)] text-[#fffaf3]">
             <tr>
-              <th class="px-4 py-4 font-extrabold">Request type</th>
-              <th class="px-4 py-4 font-extrabold">Subscribed platform fee</th>
-              <th class="px-4 py-4 font-extrabold">No-subscription platform fee</th>
-              <th class="px-4 py-4 font-extrabold">Difference</th>
+              <th class="px-4 py-4 font-extrabold" scope="col">Request type</th>
+              <th class="px-4 py-4 font-extrabold" scope="col">Subscribed platform fee</th>
+              <th class="px-4 py-4 font-extrabold" scope="col">No-subscription platform fee</th>
+              <th class="px-4 py-4 font-extrabold" scope="col">Difference</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#eadfce]">
             {
               pricingComparison.map((row) => (
                 <tr class="text-[#4a3731]">
-                  <td class="px-4 py-4 font-extrabold text-[#601d1d]">{row.requestType}</td>
+                  <th class="px-4 py-4 font-extrabold text-[#601d1d]" scope="row">{row.requestType}</th>
                   <td class="px-4 py-4 font-bold">{row.subscribedFee}</td>
                   <td class="px-4 py-4 font-bold">{row.noSubscriptionFee}</td>
                   <td class="px-4 py-4 font-bold">{row.difference}</td>
