@@ -6,9 +6,11 @@ import type { LegalDocument } from "../data/legalDocuments";
 
 interface Props {
   document: LegalDocument;
+  documentCode: string;
+  contents: readonly (readonly [string, string])[];
 }
 
-const { document } = Astro.props;
+const { document, documentCode, contents } = Astro.props;
 const contactHref = `mailto:${document.contactEmail}`;
 ---
 
@@ -17,7 +19,7 @@ const contactHref = `mailto:${document.contactEmail}`;
   intro={document.summary}
 />
 
-<Section title="Document summary" intro="This page provides a short public summary. The PDF is the controlled legal document." tone="white">
+<Section title="Document summary" intro="Key details from this document." tone="white">
   <div class="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
     <article class="premium-card gold-edge rounded-lg p-5 text-sm leading-6 text-[#4a3731]">
       <h2 class="text-xl font-extrabold text-[#601d1d]">{document.title}</h2>
@@ -40,9 +42,165 @@ const contactHref = `mailto:${document.contactEmail}`;
         For questions about this document, contact <a class="font-extrabold underline" href={contactHref}>{document.contactEmail}</a>.
       </p>
       <div class="mt-5 flex flex-col gap-3">
-        <Button href={document.pdfPath}>Read document</Button>
+        <Button href="#document-details-heading">Read full document</Button>
         <a class="text-sm font-extrabold text-[#601d1d] underline decoration-[#fbb040]/70 decoration-2 underline-offset-4" href="/legal">Back to Legal hub</a>
       </div>
     </aside>
   </div>
 </Section>
+
+<Section tone="white" class="legal-document-section is-visible">
+  <div class="grid items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <aside class="glass-panel rounded-lg p-5 lg:sticky lg:top-24" aria-label={`${document.title} contents`}>
+      <h2 class="text-lg font-extrabold text-[#601d1d]">On this page</h2>
+      <ol class="mt-4 grid gap-2 text-sm leading-5 text-[#5d4c43]">
+        {contents.map(([id, label]) => (
+          <li>
+            <a class="font-bold underline decoration-[#fbb040]/70 decoration-2 underline-offset-4 hover:text-[#601d1d]" href={`#${id}`}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </aside>
+
+    <article class="legal-prose is-visible min-w-0 rounded-lg border border-[#a97c50]/20 bg-[#fffaf3]/92 p-5 shadow-soft sm:p-8 lg:p-10">
+      <section aria-labelledby="document-details-heading" class="scroll-mt-24">
+        <h2 id="document-details-heading">Controlled document details</h2>
+        <dl class="mt-4 grid overflow-hidden rounded-lg border border-[#a97c50]/28 text-sm sm:grid-cols-[12rem_1fr]">
+          <dt>Document</dt><dd>{document.title}</dd>
+          <dt>Document code</dt><dd>{documentCode}</dd>
+          <dt>Version</dt><dd>{document.version.replace("Version ", "")}</dd>
+          <dt>Effective date</dt><dd>{document.effectiveDate}</dd>
+          <dt>Company</dt><dd>EDD HUB LTD (company number SC891642)</dd>
+          <dt>Registered office</dt><dd>1D Cross Street, Perth, PH2 8JQ</dd>
+          <dt>Website</dt><dd><a href="https://www.eddhub.co.uk">www.eddhub.co.uk</a></dd>
+          <dt>App / platform</dt><dd><a href="https://www.eddhub.app">www.eddhub.app</a></dd>
+          <dt>Support / complaints</dt><dd><a href="mailto:support@eddhub.co.uk">support@eddhub.co.uk</a></dd>
+          <dt>Privacy contact</dt><dd><a href="mailto:privacy@eddhub.co.uk">privacy@eddhub.co.uk</a></dd>
+          <dt>Billing contact</dt><dd><a href="mailto:billing@eddhub.co.uk">billing@eddhub.co.uk</a></dd>
+          <dt>Classification</dt><dd>{document.classification}</dd>
+        </dl>
+      </section>
+
+      <slot />
+
+      <footer class="mt-10 border-t border-[#a97c50]/25 pt-6">
+        <p class="text-sm font-extrabold text-[#601d1d]">EDD HUB LTD | {document.title} | {document.version} | {document.classification}</p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <Button href="/legal/" variant="ghost">Back to Legal hub</Button>
+        </div>
+      </footer>
+    </article>
+  </div>
+</Section>
+
+<style>
+  .legal-prose :global(section:not(:first-child)) {
+    margin-top: 2.25rem;
+  }
+
+  .legal-prose :global(h2) {
+    color: #601d1d;
+    font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .legal-prose :global(h3) {
+    color: #601d1d;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-top: 1.25rem;
+  }
+
+  .legal-prose :global(p),
+  .legal-prose :global(address) {
+    color: #4a3731;
+    line-height: 1.75;
+    margin-top: 0.75rem;
+  }
+
+  .legal-prose :global(ul) {
+    color: #4a3731;
+    display: grid;
+    gap: 0.3rem;
+    line-height: 1.65;
+    list-style: disc;
+    margin-top: 0.75rem;
+    padding-left: 1.35rem;
+  }
+
+  .legal-prose :global(a:not(.premium-button)) {
+    color: #601d1d;
+    font-weight: 700;
+    text-decoration-color: rgba(251, 176, 64, 0.8);
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2rem;
+  }
+
+  .legal-prose :global(dt),
+  .legal-prose :global(dd) {
+    border-bottom: 1px solid rgba(169, 124, 80, 0.2);
+    padding: 0.7rem 0.85rem;
+  }
+
+  .legal-prose :global(dt) {
+    background: rgba(255, 240, 204, 0.55);
+    color: #601d1d;
+    font-weight: 800;
+  }
+
+  .legal-prose :global(dd) {
+    color: #4a3731;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-prose :global(table) {
+    border-collapse: collapse;
+    min-width: 40rem;
+    width: 100%;
+  }
+
+  .legal-prose :global(caption) {
+    color: #601d1d;
+    font-weight: 800;
+    padding: 0.85rem;
+    text-align: left;
+  }
+
+  .legal-prose :global(th),
+  .legal-prose :global(td) {
+    border-top: 1px solid rgba(169, 124, 80, 0.22);
+    color: #4a3731;
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .legal-prose :global(thead th) {
+    background: #fbb040;
+    color: #3b1014;
+    font-weight: 800;
+  }
+
+  .legal-prose :global(tbody th) {
+    font-weight: 700;
+    width: 42%;
+  }
+
+  @media (min-width: 700px) {
+    .legal-prose :global(.columns-list) {
+      column-gap: 2.5rem;
+      display: block;
+      columns: 2;
+    }
+
+    .legal-prose :global(.columns-list li) {
+      break-inside: avoid;
+      margin-bottom: 0.3rem;
+    }
+  }
+</style>

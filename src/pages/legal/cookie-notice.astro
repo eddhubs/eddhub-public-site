@@ -4,10 +4,89 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getLegalDocument } from "../../data/legalDocuments";
 
 const document = getLegalDocument("cookie-notice");
+
+const contents = [
+  ["introduction", "1. Introduction"],
+  ["what-they-are", "2. What cookies and local storage are"],
+  ["uses", "3. What EDD Hub uses them for"],
+  ["essential", "4. Essential technologies"],
+  ["analytics", "5. Analytics"],
+  ["marketing", "6. Marketing cookies"],
+  ["third-parties", "7. Third-party services"],
+  ["managing", "8. Managing cookies"],
+  ["changes", "9. Changes to this Cookie Notice"],
+  ["contact", "10. Contact"]
+] as const;
 ---
 
-<BaseLayout title={`${document.title} | EDD Hub`} description={document.summary} path="/legal/cookie-notice">
+<BaseLayout title={`${document.title} | EDD Hub`} description={document.summary} path="/legal/cookie-notice/">
   <main>
-    <LegalDocumentPage document={document} />
+    <LegalDocumentPage document={document} documentCode="EDD-LEGAL-04" contents={contents}>
+      <section id="introduction" class="scroll-mt-24">
+        <h2>1. Introduction</h2>
+        <p>This Cookie Notice explains how EDD Hub uses cookies, local storage and similar technologies on its website and app.</p>
+        <p>EDD Hub is operated by EDD HUB LTD (company number SC891642), registered office 1D Cross Street, Perth, PH2 8JQ.</p>
+        <p>Website: <a href="https://www.eddhub.co.uk">www.eddhub.co.uk</a></p>
+        <p>App/platform: <a href="https://www.eddhub.app">www.eddhub.app</a></p>
+        <p>Privacy contact: <a href="mailto:privacy@eddhub.co.uk">privacy@eddhub.co.uk</a></p>
+      </section>
+
+      <section id="what-they-are" class="scroll-mt-24">
+        <h2>2. What cookies and local storage are</h2>
+        <p>Cookies are small files stored on your device by a website or app. Local storage and similar technologies are ways of storing small amounts of information in your browser or device.</p>
+        <p>These technologies can help a website or app remember that you are logged in, keep security settings, prevent fraud, remember preferences or understand whether the service is working properly.</p>
+      </section>
+
+      <section id="uses" class="scroll-mt-24">
+        <h2>3. What EDD Hub uses them for</h2>
+        <p>EDD Hub may use cookies, local storage or similar technologies for:</p>
+        <ul><li>login and session management</li><li>authentication</li><li>keeping users signed in where permitted</li><li>role-based access</li><li>app security</li><li>fraud and misuse prevention</li><li>remembering settings</li><li>maintaining app state</li><li>preventing duplicate submissions</li><li>improving reliability</li><li>basic analytics where enabled</li></ul>
+      </section>
+
+      <section id="essential" class="scroll-mt-24">
+        <h2>4. Essential technologies</h2>
+        <p>Essential cookies and local storage are needed for the website or app to work properly.</p>
+        <p>They may be used for:</p>
+        <ul><li>login/session control</li><li>account security</li><li>routing users to the correct driver, takeaway or admin area</li><li>preventing unauthorised access</li><li>remembering consent or notice preferences</li><li>preventing duplicate request submission</li><li>keeping the app stable during normal use</li></ul>
+        <p>Because these are needed to provide the service, they cannot usually be switched off through the EDD Hub app. You can block them through your browser, but parts of the service may stop working.</p>
+      </section>
+
+      <section id="analytics" class="scroll-mt-24">
+        <h2>5. Analytics</h2>
+        <p>EDD Hub may use basic analytics if enabled to understand how the website or app is used, improve reliability and identify issues.</p>
+        <p>EDD Hub does not currently operate a marketing cookie, advertising pixel or behavioural advertising system.</p>
+        <p>EDD Hub should not enable non-essential analytics cookies unless the website/app provides the required notice or consent mechanism where required by law.</p>
+      </section>
+
+      <section id="marketing" class="scroll-mt-24">
+        <h2>6. Marketing cookies</h2>
+        <p>EDD Hub does not currently use marketing cookies, advertising pixels, retargeting cookies or behavioural advertising cookies.</p>
+        <p>If EDD Hub introduces marketing cookies later, this Cookie Notice will be updated and users will be given appropriate information and choices where required.</p>
+      </section>
+
+      <section id="third-parties" class="scroll-mt-24">
+        <h2>7. Third-party services</h2>
+        <p>EDD Hub may use trusted service providers for hosting, authentication, database storage, file storage, notifications, security, analytics where enabled and support.</p>
+        <p>These providers may set or use cookies or similar technologies where necessary to provide their services to EDD Hub.</p>
+      </section>
+
+      <section id="managing" class="scroll-mt-24">
+        <h2>8. Managing cookies</h2>
+        <p>You can usually manage cookies through your browser settings.</p>
+        <p>You can block or delete cookies, but if you block essential cookies or local storage, you may not be able to log in, create requests, receive jobs, accept jobs, view active jobs or use the platform properly.</p>
+      </section>
+
+      <section id="changes" class="scroll-mt-24">
+        <h2>9. Changes to this Cookie Notice</h2>
+        <p>EDD Hub may update this Cookie Notice if the website, app or technology setup changes.</p>
+        <p>The latest version will apply from the effective date shown above.</p>
+      </section>
+
+      <section id="contact" class="scroll-mt-24">
+        <h2>10. Contact</h2>
+        <p>For privacy or cookie questions, contact <a href="mailto:privacy@eddhub.co.uk">privacy@eddhub.co.uk</a>.</p>
+        <p>For support questions, contact <a href="mailto:support@eddhub.co.uk">support@eddhub.co.uk</a>.</p>
+      </section>
+    </LegalDocumentPage>
   </main>
 </BaseLayout>

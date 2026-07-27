@@ -58,27 +58,25 @@ Set `SUPABASE_SERVICE_ROLE_KEY` as an encrypted Cloudflare secret. Do not use a 
 
 ## Legal Documents
 
-- Public legal PDFs are stored in `public/legal/`.
-- The public website currently exposes only the four core public legal PDFs:
+- The public website exposes the four approved core legal documents as complete accessible HTML:
   - Driver Terms and Conditions
   - Takeaway / Restaurant Terms and Conditions
   - Privacy Notice
   - Cookie Notice
 - The wider legal pack remains stored separately and should only be added to the public website if explicitly approved.
-- The Privacy Notice is complete accessible HTML, with the controlled PDF retained as an optional download.
+- Public PDF and DOCX downloads are not offered.
 - The public Account deletion page provides a standalone request route for EDD Hub Driver and EDD Hub Takeaway users.
-- Other legal pages summarise each public website document and link to the controlled PDF.
-- DOCX files are not used on the public website.
+- Each legal document page keeps its short summary above the complete document.
 - Legal documents must be reviewed and replaced when new versions are issued.
-- The public site is not legal advice; the PDF versions control the documents.
+- The public site is not legal advice; its HTML must remain faithful to the approved legal documents.
 
 ## Legal Document Update Process
 
-1. Replace PDFs in `public/legal/`.
-2. Update legal data/page metadata if filename, version or effective date changes.
+1. Update the complete HTML from the newly approved legal source.
+2. Update legal data/page metadata if the title, version or effective date changes.
 3. Run `npm.cmd run check`.
 4. Run `npm.cmd run build`.
-5. Review `/legal`, `/legal/privacy-notice` and `/legal/account-deletion` as well as the linked documents.
+5. Review `/legal` and every linked legal document page.
 6. Commit changes.
 
 ## Cloudflare Pages Target
@@ -93,7 +91,7 @@ Intended Cloudflare Pages settings:
 
 ## Current First-Pass TODOs
 
-- Replace legal PDFs and metadata when new approved versions are issued.
+- Replace legal HTML and metadata when new approved versions are issued.
 - Confirm final public pricing wording.
 - Confirm Perth, Dundee and Fife rollout status before launch.
 - Confirm any approved app registration URLs.

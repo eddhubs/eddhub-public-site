@@ -3,16 +3,14 @@ import Button from "../../components/Button.astro";
 import PageHero from "../../components/PageHero.astro";
 import Section from "../../components/Section.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getLegalDocument } from "../../data/legalDocuments";
 
-const privacyDocument = getLegalDocument("privacy-notice");
 const deletionRequestHref =
   "mailto:privacy@eddhub.co.uk?subject=EDD%20Hub%20account%20deletion%20request";
 ---
 
 <BaseLayout
   title="Request account deletion | EDD Hub Driver and Takeaway"
-  description="Request deletion of an EDD Hub Driver or EDD Hub Takeaway account and its associated personal data without signing in or installing an app."
+  description="Request deletion of an EDD Hub Driver or EDD Hub Takeaway account and its associated personal data."
   path="/legal/account-deletion/"
 >
   <main>
@@ -20,7 +18,6 @@ const deletionRequestHref =
       eyebrow="Account and data rights"
       title="Request account deletion"
       intro="Ask EDD HUB LTD to delete your EDD Hub Driver or EDD Hub Takeaway account and its associated personal data."
-      note="This public request route works without signing in or installing either app."
       primaryLabel="Email a deletion request"
       primaryHref={deletionRequestHref}
       secondaryLabel="Read the privacy notice"
@@ -30,14 +27,7 @@ const deletionRequestHref =
     <Section title="How to request deletion" intro="Use the email action below to start a request for EDD Hub Driver or EDD Hub Takeaway." tone="white">
       <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <article class="legal-request-card premium-card gold-edge rounded-lg p-5 sm:p-8">
-          <div class="rounded-lg border border-[#fbb040]/40 bg-[#fff0cc]/45 p-5">
-            <p class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#7a542d]">Apps covered</p>
-            <p class="mt-2 font-bold leading-7 text-[#4a3731]">
-              EDD Hub Driver (<span class="break-words">app.eddhub.driver</span>) and EDD Hub Takeaway (<span class="break-words">app.eddhub.takeaway</span>).
-            </p>
-          </div>
-
-          <ol class="mt-7 grid gap-5">
+          <ol class="grid gap-5">
             <li class="grid grid-cols-[2.25rem_1fr] gap-3">
               <span aria-hidden="true" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#601d1d] font-extrabold text-[#fffaf3]">1</span>
               <div>
@@ -68,16 +58,13 @@ const deletionRequestHref =
 
           <div class="mt-7">
             <Button href={deletionRequestHref} class="w-full sm:w-auto">Email a deletion request</Button>
-            <p class="mt-3 text-sm leading-6 text-[#5d4c43]">The email link uses a generic subject only. It does not prefill credentials, account identifiers or personal data.</p>
           </div>
         </article>
 
         <aside class="glass-panel rounded-lg p-5 lg:sticky lg:top-24">
           <h2 class="text-xl font-extrabold text-[#601d1d]">Privacy resources</h2>
-          <p class="mt-3 text-sm leading-6 text-[#5d4c43]">Read the wider data, security, retention and rights context in the full HTML notice.</p>
           <div class="mt-5 flex flex-col gap-3">
-            <Button href="/legal/privacy-notice/" variant="secondary">Full HTML privacy notice</Button>
-            <Button href={privacyDocument.pdfPath} variant="ghost">Download the controlled PDF</Button>
+            <Button href="/legal/privacy-notice/" variant="secondary">Privacy notice</Button>
             <Button href="/legal/" variant="ghost">Back to Legal hub</Button>
           </div>
         </aside>
@@ -100,7 +87,7 @@ const deletionRequestHref =
       </div>
     </Section>
 
-    <Section title="Information that may be retained" intro="The approved retention schedule distinguishes account deletion from records that must remain for a defined period or legitimate reason." tone="white">
+    <Section title="Information that may be retained" tone="white">
       <div class="overflow-x-auto rounded-lg border border-[#a97c50]/28 bg-[#fffaf3] shadow-soft">
         <table class="min-w-[42rem] w-full border-collapse text-left text-sm leading-6 text-[#4a3731]">
           <caption class="px-4 py-3 text-left font-extrabold text-[#601d1d]">Approved retention schedule</caption>

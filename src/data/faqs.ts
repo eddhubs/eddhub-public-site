@@ -32,7 +32,7 @@ export const faqs = [
   {
     question: "How does pricing work?",
     answer:
-      "Final launch pricing will be confirmed before takeaways go live. Driver payment is separate from EDD Hub platform fees, and customers do not order or pay through EDD Hub."
+      "Current subscription and no-subscription fees are shown on the Pricing page. Driver payment is separate from EDD Hub platform fees, and customers do not order or pay through EDD Hub."
   },
   {
     question: "Where is EDD Hub available?",

@@ -32,7 +32,6 @@ const documentsByGroup = legalGroups
                 <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{document.summary}</p>
                 <div class="mt-5 flex flex-col gap-3 sm:flex-row">
                   <Button href={`/legal/${document.slug}`} variant="secondary">Open page</Button>
-                  {document.pdfPath ? <Button href={document.pdfPath} variant="ghost">Controlled PDF</Button> : null}
                 </div>
               </article>
             ))}

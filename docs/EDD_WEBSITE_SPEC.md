@@ -86,7 +86,7 @@ Consent text: "By submitting this form, you agree that EDD Hub may contact you a
 
 ## Legal
 
-The Privacy Notice is published as complete accessible HTML, with the controlled PDF available as an optional download. The public account-deletion page provides a standalone request route for EDD Hub Driver and EDD Hub Takeaway users.
+The four approved public legal documents are published as complete accessible HTML. The public account-deletion page provides a standalone request route for EDD Hub Driver and EDD Hub Takeaway users. Public PDF downloads are not offered.
 
 Create placeholder pages only where final legal content or approved PDFs have not been supplied.
 

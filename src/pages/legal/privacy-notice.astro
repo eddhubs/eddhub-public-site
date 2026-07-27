@@ -3,9 +3,7 @@ import Button from "../../components/Button.astro";
 import PageHero from "../../components/PageHero.astro";
 import Section from "../../components/Section.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getLegalDocument } from "../../data/legalDocuments";
 
-const document = getLegalDocument("privacy-notice");
 const privacyRequestHref =
   "mailto:privacy@eddhub.co.uk?subject=EDD%20Hub%20privacy%20request";
 
@@ -51,8 +49,8 @@ const contents = [
       intro="How EDD Hub collects, uses, stores and shares personal data."
       primaryLabel="Request account deletion"
       primaryHref="/legal/account-deletion/"
-      secondaryLabel="Download the controlled PDF"
-      secondaryHref={document.pdfPath}
+      secondaryLabel="Back to Legal hub"
+      secondaryHref="/legal/"
     />
 
     <Section tone="white" class="legal-document-section is-visible">
@@ -71,14 +69,7 @@ const contents = [
         </aside>
 
         <article class="legal-prose is-visible min-w-0 rounded-lg border border-[#a97c50]/20 bg-[#fffaf3]/92 p-5 shadow-soft sm:p-8 lg:p-10">
-          <div class="rounded-lg border border-[#fbb040]/40 bg-[#fff0cc]/45 p-5">
-            <p class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#7a542d]">Coverage</p>
-            <p class="mt-2 font-bold leading-7 text-[#4a3731]">
-              This privacy notice covers EDD Hub Driver (<span class="break-words">app.eddhub.driver</span>) and EDD Hub Takeaway (<span class="break-words">app.eddhub.takeaway</span>), both provided by EDD HUB LTD.
-            </p>
-          </div>
-
-          <section aria-labelledby="document-details-heading" class="mt-8 scroll-mt-24">
+          <section aria-labelledby="document-details-heading" class="scroll-mt-24">
             <h2 id="document-details-heading">Controlled document details</h2>
             <dl class="mt-4 grid overflow-hidden rounded-lg border border-[#a97c50]/28 text-sm sm:grid-cols-[12rem_1fr]">
               <dt>Document</dt><dd>EDD Hub privacy notice</dd>
@@ -94,9 +85,6 @@ const contents = [
               <dt>Billing contact</dt><dd><a href="mailto:billing@eddhub.co.uk">billing@eddhub.co.uk</a></dd>
               <dt>Classification</dt><dd>PUBLIC</dd>
             </dl>
-            <p class="mt-4">
-              This document is prepared for publication/use with the EDD Hub website and app. It is written for the current MVP operating model and should be reviewed if the product, payments, jurisdictions, data processing, or delivery model changes.
-            </p>
           </section>
 
           <section id="introduction" class="scroll-mt-24">
@@ -377,7 +365,6 @@ const contents = [
           <footer class="mt-10 border-t border-[#a97c50]/25 pt-6">
             <p class="text-sm font-extrabold text-[#601d1d]">EDD HUB LTD | EDD Hub privacy notice | Version 1.1 | PUBLIC</p>
             <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-              <Button href={document.pdfPath} variant="secondary">Download the controlled PDF</Button>
               <Button href="/legal/" variant="ghost">Back to Legal hub</Button>
             </div>
           </footer>

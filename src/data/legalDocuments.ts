@@ -7,7 +7,6 @@ export const legalDocuments = [
       "Terms applying to approved independent drivers using EDD Hub.",
     version: "Version 1.1",
     effectiveDate: "29 June 2026",
-    pdfPath: "/legal/01_EDD_Hub_Driver_Terms_and_Conditions.pdf",
     contactEmail: "support@eddhub.co.uk",
     classification: "PUBLIC"
   },
@@ -19,7 +18,6 @@ export const legalDocuments = [
       "Terms applying to approved takeaway and restaurant accounts using EDD Hub.",
     version: "Version 1.2",
     effectiveDate: "29 June 2026",
-    pdfPath: "/legal/02_EDD_Hub_Takeaway_Restaurant_Terms_and_Conditions.pdf",
     contactEmail: "support@eddhub.co.uk",
     classification: "PUBLIC"
   },
@@ -31,7 +29,6 @@ export const legalDocuments = [
       "How EDD Hub collects, uses, stores and shares personal data.",
     version: "Version 1.1",
     effectiveDate: "29 June 2026",
-    pdfPath: "/legal/03_EDD_Hub_Privacy_Notice.pdf",
     contactEmail: "privacy@eddhub.co.uk",
     classification: "PUBLIC"
   },
@@ -43,7 +40,6 @@ export const legalDocuments = [
       "Cookies, local storage and similar technologies used by EDD Hub.",
     version: "Version 1.1",
     effectiveDate: "29 June 2026",
-    pdfPath: "/legal/04_EDD_Hub_Cookie_Notice.pdf",
     contactEmail: "privacy@eddhub.co.uk",
     classification: "PUBLIC"
   }
@@ -57,7 +53,6 @@ export const accountDeletionResource = {
     "How EDD Hub Driver and EDD Hub Takeaway users can request account and associated personal data deletion.",
   version: "Policy version 1.0",
   effectiveDate: "8 June 2026",
-  pdfPath: null,
   contactEmail: "privacy@eddhub.co.uk",
   classification: "PUBLIC"
 } as const;
