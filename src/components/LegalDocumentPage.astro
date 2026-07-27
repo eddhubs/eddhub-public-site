@@ -11,43 +11,12 @@ interface Props {
 }
 
 const { document, documentCode, contents } = Astro.props;
-const contactHref = `mailto:${document.contactEmail}`;
 ---
 
 <PageHero
   title={document.title}
   intro={document.summary}
 />
-
-<Section title="Document summary" intro="Key details from this document." tone="white">
-  <div class="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-    <article class="premium-card gold-edge rounded-lg p-5 text-sm leading-6 text-[#4a3731]">
-      <h2 class="text-xl font-extrabold text-[#601d1d]">{document.title}</h2>
-      <p class="mt-3">{document.summary}</p>
-      <dl class="mt-5 grid gap-3 sm:grid-cols-2">
-        <div>
-          <dt class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#7a542d]">Version</dt>
-          <dd class="mt-1 font-bold">{document.version}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#7a542d]">Effective date</dt>
-          <dd class="mt-1 font-bold">{document.effectiveDate}</dd>
-        </div>
-      </dl>
-    </article>
-
-    <aside class="glass-panel rounded-lg p-5 text-sm leading-6 text-[#5d4c43]">
-      <h2 class="text-xl font-extrabold text-[#601d1d]">Questions</h2>
-      <p class="mt-3">
-        For questions about this document, contact <a class="font-extrabold underline" href={contactHref}>{document.contactEmail}</a>.
-      </p>
-      <div class="mt-5 flex flex-col gap-3">
-        <Button href="#document-details-heading">Read full document</Button>
-        <a class="text-sm font-extrabold text-[#601d1d] underline decoration-[#fbb040]/70 decoration-2 underline-offset-4" href="/legal">Back to Legal hub</a>
-      </div>
-    </aside>
-  </div>
-</Section>
 
 <Section tone="white" class="legal-document-section is-visible">
   <div class="grid items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
