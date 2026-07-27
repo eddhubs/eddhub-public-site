@@ -44,6 +44,7 @@ Do not add React, a CMS, backend, payment systems, authentication, dashboards, o
 - `/contact`
 - `/legal`
 - `/legal/privacy-notice`
+- `/legal/account-deletion`
 - `/legal/cookie-notice`
 - `/legal/driver-terms`
 - `/legal/takeaway-terms`
@@ -85,7 +86,9 @@ Consent text: "By submitting this form, you agree that EDD Hub may contact you a
 
 ## Legal
 
-Create placeholder pages only unless final legal content or approved PDFs are supplied.
+The Privacy Notice is published as complete accessible HTML, with the controlled PDF available as an optional download. The public account-deletion page provides a standalone request route for EDD Hub Driver and EDD Hub Takeaway users.
+
+Create placeholder pages only where final legal content or approved PDFs have not been supplied.
 
 Placeholder wording: "This document will be added before public launch. For questions, contact info@eddhub.co.uk."
 

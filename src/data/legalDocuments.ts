@@ -49,6 +49,24 @@ export const legalDocuments = [
   }
 ] as const;
 
+export const accountDeletionResource = {
+  title: "Account deletion",
+  slug: "account-deletion",
+  category: "privacy-data",
+  summary:
+    "How EDD Hub Driver and EDD Hub Takeaway users can request account and associated personal data deletion.",
+  version: "Policy version 1.0",
+  effectiveDate: "8 June 2026",
+  pdfPath: null,
+  contactEmail: "privacy@eddhub.co.uk",
+  classification: "PUBLIC"
+} as const;
+
+export const publicLegalResources = [
+  ...legalDocuments,
+  accountDeletionResource
+] as const;
+
 export const legalGroups = [
   {
     id: "core-terms",

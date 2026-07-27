@@ -65,7 +65,9 @@ Set `SUPABASE_SERVICE_ROLE_KEY` as an encrypted Cloudflare secret. Do not use a 
   - Privacy Notice
   - Cookie Notice
 - The wider legal pack remains stored separately and should only be added to the public website if explicitly approved.
-- Legal pages summarise each public website document and link to the controlled PDF.
+- The Privacy Notice is complete accessible HTML, with the controlled PDF retained as an optional download.
+- The public Account deletion page provides a standalone request route for EDD Hub Driver and EDD Hub Takeaway users.
+- Other legal pages summarise each public website document and link to the controlled PDF.
 - DOCX files are not used on the public website.
 - Legal documents must be reviewed and replaced when new versions are issued.
 - The public site is not legal advice; the PDF versions control the documents.
@@ -76,7 +78,7 @@ Set `SUPABASE_SERVICE_ROLE_KEY` as an encrypted Cloudflare secret. Do not use a 
 2. Update legal data/page metadata if filename, version or effective date changes.
 3. Run `npm.cmd run check`.
 4. Run `npm.cmd run build`.
-5. Review `/legal` and the linked pages.
+5. Review `/legal`, `/legal/privacy-notice` and `/legal/account-deletion` as well as the linked documents.
 6. Commit changes.
 
 ## Cloudflare Pages Target

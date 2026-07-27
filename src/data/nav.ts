@@ -14,6 +14,7 @@ export const footerLinks = [
   { href: "/faqs", label: "FAQs" },
   { href: "/legal", label: "Legal" },
   { href: "/legal/privacy-notice", label: "Privacy notice" },
+  { href: "/legal/account-deletion", label: "Account deletion" },
   { href: "/legal/cookie-notice", label: "Cookie notice" },
   { href: "/legal/driver-terms", label: "Driver terms" },
   { href: "/legal/takeaway-terms", label: "Takeaway terms" }

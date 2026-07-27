@@ -1,13 +1,498 @@
 ---
-import LegalDocumentPage from "../../components/LegalDocumentPage.astro";
+import Button from "../../components/Button.astro";
+import PageHero from "../../components/PageHero.astro";
+import Section from "../../components/Section.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getLegalDocument } from "../../data/legalDocuments";
 
 const document = getLegalDocument("privacy-notice");
+const privacyRequestHref =
+  "mailto:privacy@eddhub.co.uk?subject=EDD%20Hub%20privacy%20request";
+
+const contents = [
+  ["introduction", "1. Introduction"],
+  ["controller", "2. Who controls your personal data"],
+  ["driver-data", "3. Driver data we collect"],
+  ["takeaway-data", "4. Takeaway data we collect"],
+  ["customer-order-data", "5. Customer and order data from slip photos"],
+  ["job-platform-data", "6. Job and platform data we collect"],
+  ["purposes", "7. Why we use personal data"],
+  ["lawful-bases", "8. Lawful basis for using personal data"],
+  ["sensitive-information", "9. Special category or sensitive information"],
+  ["driver-documents", "10. Driver documents"],
+  ["driver-profile-photos", "11. Driver profile photos"],
+  ["slip-photo-visibility", "12. Slip photo visibility"],
+  ["sharing", "13. Who we share personal data with"],
+  ["payments", "14. Payment and billing data"],
+  ["platform-logs", "15. Platform logs"],
+  ["retention", "16. How long we keep personal data"],
+  ["slip-photo-deletion", "17. Uploaded slip photos"],
+  ["security", "18. Security"],
+  ["international-transfers", "19. International transfers"],
+  ["rights", "20. Your rights"],
+  ["privacy-request", "21. How to make a privacy request"],
+  ["complaints", "22. Complaints"],
+  ["messages", "23. Service messages and marketing"],
+  ["cookies", "24. Cookies and app technologies"],
+  ["children", "25. Children"],
+  ["changes", "26. Changes to this Privacy Notice"]
+] as const;
 ---
 
-<BaseLayout title={`${document.title} | EDD Hub`} description={document.summary} path="/legal/privacy-notice">
+<BaseLayout
+  title="Privacy notice | EDD Hub Driver and Takeaway"
+  description="The full EDD Hub privacy notice for EDD Hub Driver and EDD Hub Takeaway, including data collection, use, sharing, security, retention, deletion and rights."
+  path="/legal/privacy-notice/"
+>
   <main>
-    <LegalDocumentPage document={document} />
+    <PageHero
+      eyebrow="Privacy policy"
+      title="EDD Hub privacy notice"
+      intro="How EDD Hub collects, uses, stores and shares personal data."
+      primaryLabel="Request account deletion"
+      primaryHref="/legal/account-deletion/"
+      secondaryLabel="Download the controlled PDF"
+      secondaryHref={document.pdfPath}
+    />
+
+    <Section tone="white" class="legal-document-section is-visible">
+      <div class="grid items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <aside class="glass-panel rounded-lg p-5 lg:sticky lg:top-24" aria-label="Privacy notice contents">
+          <h2 class="text-lg font-extrabold text-[#601d1d]">On this page</h2>
+          <ol class="mt-4 grid gap-2 text-sm leading-5 text-[#5d4c43]">
+            {contents.map(([id, label]) => (
+              <li>
+                <a class="font-bold underline decoration-[#fbb040]/70 decoration-2 underline-offset-4 hover:text-[#601d1d]" href={`#${id}`}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+
+        <article class="legal-prose is-visible min-w-0 rounded-lg border border-[#a97c50]/20 bg-[#fffaf3]/92 p-5 shadow-soft sm:p-8 lg:p-10">
+          <div class="rounded-lg border border-[#fbb040]/40 bg-[#fff0cc]/45 p-5">
+            <p class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#7a542d]">Coverage</p>
+            <p class="mt-2 font-bold leading-7 text-[#4a3731]">
+              This privacy notice covers EDD Hub Driver (<span class="break-words">app.eddhub.driver</span>) and EDD Hub Takeaway (<span class="break-words">app.eddhub.takeaway</span>), both provided by EDD HUB LTD.
+            </p>
+          </div>
+
+          <section aria-labelledby="document-details-heading" class="mt-8 scroll-mt-24">
+            <h2 id="document-details-heading">Controlled document details</h2>
+            <dl class="mt-4 grid overflow-hidden rounded-lg border border-[#a97c50]/28 text-sm sm:grid-cols-[12rem_1fr]">
+              <dt>Document</dt><dd>EDD Hub privacy notice</dd>
+              <dt>Document code</dt><dd>EDD-LEGAL-03</dd>
+              <dt>Version</dt><dd>1.1</dd>
+              <dt>Effective date</dt><dd>29 June 2026</dd>
+              <dt>Company</dt><dd>EDD HUB LTD (company number SC891642)</dd>
+              <dt>Registered office</dt><dd>1D Cross Street, Perth, PH2 8JQ</dd>
+              <dt>Website</dt><dd><a href="https://www.eddhub.co.uk">www.eddhub.co.uk</a></dd>
+              <dt>App / platform</dt><dd><a href="https://www.eddhub.app">www.eddhub.app</a></dd>
+              <dt>Support / complaints</dt><dd><a href="mailto:support@eddhub.co.uk">support@eddhub.co.uk</a></dd>
+              <dt>Privacy contact</dt><dd><a href="mailto:privacy@eddhub.co.uk">privacy@eddhub.co.uk</a></dd>
+              <dt>Billing contact</dt><dd><a href="mailto:billing@eddhub.co.uk">billing@eddhub.co.uk</a></dd>
+              <dt>Classification</dt><dd>PUBLIC</dd>
+            </dl>
+            <p class="mt-4">
+              This document is prepared for publication/use with the EDD Hub website and app. It is written for the current MVP operating model and should be reviewed if the product, payments, jurisdictions, data processing, or delivery model changes.
+            </p>
+          </section>
+
+          <section id="introduction" class="scroll-mt-24">
+            <h2>1. Introduction</h2>
+            <p>This Privacy Notice explains how EDD Hub collects, uses, stores, shares and protects personal data.</p>
+            <p>It applies to:</p>
+            <ul>
+              <li>drivers</li>
+              <li>takeaway owners and business contacts</li>
+              <li>takeaway staff using the account</li>
+              <li>customers whose information appears on delivery slips or order records</li>
+              <li>people who contact EDD Hub</li>
+              <li>people involved in disputes, support requests, reports or investigations</li>
+            </ul>
+            <p>EDD Hub is a B2B and B2Driver overflow delivery coordination platform. It helps approved takeaways send overflow delivery requests to approved independent drivers.</p>
+            <p>EDD Hub is not a customer food ordering app. Customers do not create EDD Hub accounts and do not use EDD Hub directly.</p>
+          </section>
+
+          <section id="controller" class="scroll-mt-24">
+            <h2>2. Who controls your personal data</h2>
+            <p>For the purposes of UK data protection law, the data controller is:</p>
+            <address class="not-italic">
+              <strong>EDD HUB LTD</strong><br />
+              Company number: SC891642<br />
+              Registered office: 1D Cross Street, Perth, PH2 8JQ<br />
+              Trading as: EDD Hub / Emergency Delivery Driver Hub<br />
+              Website: <a href="https://www.eddhub.co.uk">www.eddhub.co.uk</a><br />
+              App/platform: <a href="https://www.eddhub.app">www.eddhub.app</a><br />
+              Privacy email: <a href="mailto:privacy@eddhub.co.uk">privacy@eddhub.co.uk</a>
+            </address>
+            <p>This means we decide how and why personal data is used for the EDD Hub platform.</p>
+            <p>For some customer/order information, the takeaway may also be an independent controller because the takeaway owns the customer relationship and decides what customer/order information is placed on the delivery slip.</p>
+          </section>
+
+          <section id="driver-data" class="scroll-mt-24">
+            <h2>3. Driver data we collect</h2>
+            <p>For drivers, we may collect:</p>
+            <ul class="columns-list">
+              <li>full name</li><li>phone number</li><li>email address</li><li>account login details</li><li>driver profile photo</li><li>driving licence evidence</li><li>vehicle registration</li><li>vehicle make, model and colour</li><li>MOT evidence where applicable</li><li>insurance document</li><li>insurance expiry date</li><li>right-to-work evidence</li><li>DBS/background check information if later required</li><li>city or cities the driver can work in</li><li>approval status</li><li>suspension/restriction status</li><li>job history</li><li>accepted jobs</li><li>declined jobs</li><li>cancellations</li><li>no-show reports</li><li>issue reports</li><li>notes added by driver</li><li>optional delivery proof photos</li><li>optional GPS/location data where available and needed</li><li>timestamps of app actions</li><li>device, browser and IP information where available</li><li>terms acceptance records</li>
+            </ul>
+            <p>We use this information to manage your account, review eligibility, approve or reject access, help takeaways identify you at collection, operate delivery requests, maintain records, protect the platform and review disputes or safety issues.</p>
+          </section>
+
+          <section id="takeaway-data" class="scroll-mt-24">
+            <h2>4. Takeaway data we collect</h2>
+            <p>For takeaways, restaurants and business users, we may collect:</p>
+            <ul class="columns-list">
+              <li>business name</li><li>trading name if different</li><li>contact person name</li><li>phone/contact number where used in the app</li><li>email address</li><li>account login details</li><li>pickup address</li><li>city</li><li>pickup area where used</li><li>destination areas used</li><li>billing email</li><li>payment method status</li><li>billing status</li><li>approval status</li><li>restriction status</li><li>request history</li><li>job history</li><li>brand/account switching information</li><li>multi-brand bundle information</li><li>issue reports</li><li>notes added by the takeaway</li><li>terms acceptance records</li><li>invoice records</li><li>payment failure records</li><li>admin action records</li><li>device, browser and IP information where available</li>
+            </ul>
+            <p>We use this information to manage your account, approve your business, operate delivery requests, handle billing, generate invoices, maintain operational records and review disputes or payment issues.</p>
+          </section>
+
+          <section id="customer-order-data" class="scroll-mt-24">
+            <h2>5. Customer and order data from slip photos</h2>
+            <p>EDD Hub does not create customer accounts.</p>
+            <p>However, customer or order details may appear in uploaded delivery slip photos or order information created by the takeaway. This may include:</p>
+            <ul>
+              <li>customer name</li><li>customer phone number</li><li>delivery address or partial address</li><li>postcode</li><li>destination area</li><li>order reference</li><li>delivery notes</li><li>order details shown on the slip</li><li>handwritten or printed delivery instructions</li>
+            </ul>
+            <p>We use this information only where needed to operate the delivery request, support collection/delivery confirmation, maintain job records and handle disputes.</p>
+            <p>Takeaways should only upload information needed for the delivery request.</p>
+          </section>
+
+          <section id="job-platform-data" class="scroll-mt-24">
+            <h2>6. Job and platform data we collect</h2>
+            <p>For each job, we may collect:</p>
+            <ul class="columns-list">
+              <li>job ID</li><li>run reference</li><li>request type: single or bundle</li><li>takeaway account</li><li>billing takeaway account</li><li>brand account where relevant</li><li>pickup address</li><li>city</li><li>pickup area where used</li><li>destination area</li><li>postcode</li><li>order reference</li><li>driver payment shown</li><li>platform fee</li><li>ready status</li><li>assigned driver</li><li>accepted ETA</li><li>request opened time</li><li>request expiry time</li><li>driver arrival time</li><li>pickup time</li><li>delivery/completion time</li><li>cancellation time</li><li>cancellation reason</li><li>status timeline</li><li>issue reports</li><li>admin actions</li><li>billing events</li><li>invoice records</li>
+            </ul>
+          </section>
+
+          <section id="purposes" class="scroll-mt-24">
+            <h2>7. Why we use personal data</h2>
+            <p>We use personal data to:</p>
+            <ul class="columns-list">
+              <li>create and manage driver accounts</li><li>create and manage takeaway accounts</li><li>review and approve drivers</li><li>review and approve takeaways</li><li>verify driver identity/profile photo</li><li>check driving licence, insurance, MOT and right-to-work documents</li><li>run DBS/background checks if later introduced</li><li>assign users to cities</li><li>allow takeaways to create delivery requests</li><li>broadcast requests to approved online drivers in the same city</li><li>allow drivers to accept, decline, collect and complete jobs</li><li>show accepted driver details to the takeaway</li><li>show job details to the accepted driver</li><li>provide call buttons between driver and takeaway</li><li>generate job IDs and run references</li><li>prevent duplicate job creation</li><li>prevent duplicate job acceptance</li><li>maintain job timelines</li><li>handle cancellations, no-shows and reports</li><li>investigate disputes</li><li>generate billing records and invoices</li><li>collect platform fees</li><li>restrict accounts with failed or unpaid invoices</li><li>protect the platform from fraud, misuse and unsafe behaviour</li><li>comply with legal, accounting, tax and regulatory obligations</li><li>improve platform reliability and safety</li>
+            </ul>
+          </section>
+
+          <section id="lawful-bases" class="scroll-mt-24">
+            <h2>8. Lawful basis for using personal data</h2>
+            <p>Under UK data protection law, we need a lawful basis to use personal data. The main lawful bases we rely on are:</p>
+            <h3>Contract</h3>
+            <p>We use personal data where necessary to provide EDD Hub under our Driver Terms or Takeaway Terms.</p>
+            <p>Examples include account creation, managing login, broadcasting jobs, assigning drivers, maintaining job status, generating invoices and processing platform fees.</p>
+            <h3>Legitimate interests</h3>
+            <p>We use personal data where necessary for legitimate business and operational interests, provided those interests are not overridden by the rights and freedoms of the person.</p>
+            <p>Examples include fraud prevention, platform safety, account review, document checks, dispute handling, cancellation/no-show review, admin logs, duplicate request protection and platform security.</p>
+            <h3>Legal obligation</h3>
+            <p>We may use or keep personal data where needed to comply with legal, tax, accounting, regulatory, insurance, law enforcement or court obligations.</p>
+            <p>Examples include invoice retention, accounting records, responding to lawful requests and keeping evidence needed for legal claims or disputes.</p>
+            <h3>Consent</h3>
+            <p>We may rely on consent for specific optional features where required.</p>
+            <p>EDD Hub does not currently operate a marketing opt-in/opt-out system. Until that changes, EDD Hub sends operational/service messages only.</p>
+            <p>Where we rely on consent, you can withdraw it.</p>
+          </section>
+
+          <section id="sensitive-information" class="scroll-mt-24">
+            <h2>9. Special category or sensitive information</h2>
+            <p>EDD Hub does not ask users to upload special category data unless it becomes necessary for a specific lawful reason.</p>
+            <p>However, some documents or slip photos may accidentally contain sensitive information. You should not upload unnecessary sensitive information.</p>
+            <p>Takeaways should avoid uploading slips that contain excessive personal details beyond what is needed for delivery coordination. Drivers should not upload documents that contain more information than requested unless necessary.</p>
+          </section>
+
+          <section id="driver-documents" class="scroll-mt-24">
+            <h2>10. Driver documents</h2>
+            <p>For drivers, we may collect right-to-work evidence, driving licence evidence, MOT evidence where applicable and insurance documents.</p>
+            <p>We use this information to:</p>
+            <ul>
+              <li>review driver eligibility</li><li>approve or reject driver accounts</li><li>prevent uninsured or unauthorised platform use</li><li>protect takeaways, customers, drivers and EDD Hub</li><li>maintain operational records</li><li>investigate disputes or misuse</li>
+            </ul>
+            <p>Drivers must keep documents accurate and up to date.</p>
+            <p>If required documents are missing, invalid, expired, unclear or suspicious, we may reject, restrict or suspend the driver account.</p>
+          </section>
+
+          <section id="driver-profile-photos" class="scroll-mt-24">
+            <h2>11. Driver profile photos</h2>
+            <p>Driver profile photos are used so takeaways can check who is collecting the order.</p>
+            <p>After a driver accepts a job, the takeaway may see:</p>
+            <ul>
+              <li>driver name</li><li>driver profile photo</li><li>vehicle information</li><li>phone button</li><li>job ID</li><li>run reference</li><li>collection ETA</li>
+            </ul>
+            <p>This helps reduce wrong handovers and improves safety for takeaways and drivers.</p>
+          </section>
+
+          <section id="slip-photo-visibility" class="scroll-mt-24">
+            <h2>12. Slip photo visibility</h2>
+            <p>Slip photos are not shown to drivers before they accept a job.</p>
+            <p>Before acceptance, drivers see limited request information such as takeaway name, pickup address, city, destination area, postcode, order reference, driver payment, ready status and expiry countdown.</p>
+            <p>After acceptance, the slip photo may be shown in the active job or collection flow so the driver can match the correct order or bag.</p>
+          </section>
+
+          <section id="sharing" class="scroll-mt-24">
+            <h2>13. Who we share personal data with</h2>
+            <p>We may share personal data with the following parties where needed.</p>
+            <h3>Drivers</h3>
+            <p>Drivers may receive job information needed to decide whether to accept a request and complete the delivery. Before acceptance, this is limited. After acceptance, the driver may see more order/slip information.</p>
+            <h3>Takeaways</h3>
+            <p>Takeaways may see the accepted driver's name, profile photo, vehicle information, phone button, job ID, run reference, collection estimate and job status.</p>
+            <h3>EDD Hub admin users</h3>
+            <p>Admin users may view user accounts, job timelines, uploaded documents, slip photos, issue reports, billing records, logs and admin action records where needed to operate and protect the platform.</p>
+            <h3>Service providers</h3>
+            <p>We may use service providers for hosting, authentication, database storage, file storage, payment processing, invoicing, email delivery, notifications, analytics/security tooling and support tools.</p>
+            <p>They may process personal data only as needed to provide services to EDD Hub.</p>
+            <h3>Legal, regulatory or safety bodies</h3>
+            <p>We may share information where required or appropriate with courts, regulators, law enforcement, insurers, professional advisers, tax/accounting advisers, payment providers or emergency services where safety requires it.</p>
+          </section>
+
+          <section id="payments" class="scroll-mt-24">
+            <h2>14. Payment and billing data</h2>
+            <p>EDD Hub may use payment processors or banking information to manage takeaway platform fee collection.</p>
+            <p>We do not store full card details ourselves if using a payment provider.</p>
+            <p>We may store:</p>
+            <ul>
+              <li>payment method status</li><li>billing status</li><li>failed payment status</li><li>invoice records</li><li>invoice items</li><li>platform fees</li><li>cancellation fees</li><li>payment resolution status</li>
+            </ul>
+            <p>This information is used to manage invoices, collect fees, handle failed payments and keep accounting records.</p>
+          </section>
+
+          <section id="platform-logs" class="scroll-mt-24">
+            <h2>15. Platform logs</h2>
+            <p>EDD Hub keeps platform logs to operate the service, protect users, prevent misuse and resolve disputes.</p>
+            <p>Logs may include account actions, job actions, status changes, reports, cancellations, payment events, admin actions and invoice events.</p>
+            <p>These logs help us understand what happened if there is a dispute, failed delivery, payment issue or safety concern.</p>
+          </section>
+
+          <section id="retention" class="scroll-mt-24">
+            <h2>16. How long we keep personal data</h2>
+            <p>We keep personal data only for as long as needed for the reason it was collected, unless we need to keep it longer for legal, accounting, tax, fraud prevention, dispute, safety or platform integrity reasons.</p>
+            <div class="mt-5 overflow-x-auto rounded-lg border border-[#a97c50]/28">
+              <table>
+                <caption>Personal data retention periods</caption>
+                <thead><tr><th scope="col">Data type</th><th scope="col">Retention period</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Job records</th><td>12 months</td></tr>
+                  <tr><th scope="row">Billing records</th><td>6 years</td></tr>
+                  <tr><th scope="row">Invoice records</th><td>6 years</td></tr>
+                  <tr><th scope="row">User accounts</th><td>Until deleted, closed or suspended, subject to legal/accounting needs</td></tr>
+                  <tr><th scope="row">Issue/dispute logs</th><td>24 months</td></tr>
+                  <tr><th scope="row">Uploaded order/slip images</th><td>30 days unless attached to a dispute</td></tr>
+                  <tr><th scope="row">Insurance documents</th><td>While the driver is active and for a reasonable period after account closure</td></tr>
+                  <tr><th scope="row">Driving licence evidence</th><td>While the driver is active and for a reasonable period after account closure</td></tr>
+                  <tr><th scope="row">MOT evidence</th><td>While the driver is active and for a reasonable period after account closure</td></tr>
+                  <tr><th scope="row">Right-to-work evidence</th><td>While the driver is active and for a reasonable period after account closure</td></tr>
+                  <tr><th scope="row">DBS/background check evidence, if later required</th><td>While the driver is active and for a reasonable period after account closure</td></tr>
+                  <tr><th scope="row">Driver profile photos</th><td>While the driver account is active, then deleted after account closure subject to legal/admin needs</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Some information may be kept longer where necessary for legal claims, investigations, accounting, tax, fraud prevention, safety, insurance or regulatory reasons.</p>
+          </section>
+
+          <section id="slip-photo-deletion" class="scroll-mt-24">
+            <h2>17. Uploaded slip photos</h2>
+            <p>Uploaded slip photos are normally deleted after 30 days.</p>
+            <p>If a slip photo is attached to a dispute, issue report, safety report, payment issue or investigation, we may keep it for longer as part of the relevant record.</p>
+            <p>Takeaways should avoid uploading unnecessary information. Drivers must not save, copy, share or misuse slip photos or customer/order information.</p>
+          </section>
+
+          <section id="security" class="scroll-mt-24">
+            <h2>18. Security</h2>
+            <p>We take reasonable steps to protect personal data. This may include:</p>
+            <ul>
+              <li>account authentication</li><li>role-based access</li><li>admin access controls</li><li>storage access controls</li><li>file access restrictions</li><li>database security</li><li>audit logs</li><li>limiting slip photo visibility before driver acceptance</li><li>restricting access to driver documents</li><li>using secure third-party providers where appropriate</li>
+            </ul>
+            <p>No system is completely risk-free. Users must keep their login details secure and tell us if they believe their account has been accessed without permission.</p>
+          </section>
+
+          <section id="international-transfers" class="scroll-mt-24">
+            <h2>19. International transfers</h2>
+            <p>Some service providers may process data outside the UK.</p>
+            <p>Where this happens, we will use appropriate safeguards where required by law. This may include UK-approved contractual safeguards or using providers with appropriate data protection measures.</p>
+          </section>
+
+          <section id="rights" class="scroll-mt-24">
+            <h2>20. Your rights</h2>
+            <p>Depending on the situation, you may have rights under data protection law, including the right to:</p>
+            <ul>
+              <li>access your personal data</li><li>correct inaccurate data</li><li>request deletion</li><li>restrict processing</li><li>object to processing</li><li>request data portability</li><li>withdraw consent where processing is based on consent</li><li>complain to the Information Commissioner's Office</li>
+            </ul>
+            <p>Some rights may be limited where we need to keep data for legal, accounting, fraud prevention, dispute, safety or platform integrity reasons.</p>
+          </section>
+
+          <section id="privacy-request" class="scroll-mt-24">
+            <h2>21. How to make a privacy request</h2>
+            <p>To make a privacy request, contact:</p>
+            <p><a class="font-extrabold" href={privacyRequestHref}>privacy@eddhub.co.uk</a></p>
+            <p>Please include:</p>
+            <ul>
+              <li>your name</li><li>your account email or phone number</li><li>whether you are a driver, takeaway, customer or other person</li><li>what you are asking for</li><li>enough information for us to identify the relevant records</li>
+            </ul>
+            <p>We may need to verify your identity before responding.</p>
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+              <Button href={privacyRequestHref}>Email the privacy team</Button>
+              <Button href="/legal/account-deletion/" variant="secondary">Request account deletion</Button>
+            </div>
+          </section>
+
+          <section id="complaints" class="scroll-mt-24">
+            <h2>22. Complaints</h2>
+            <p>If you are unhappy with how we use your personal data, contact us first:</p>
+            <p><a class="font-extrabold" href="mailto:privacy@eddhub.co.uk">privacy@eddhub.co.uk</a></p>
+            <p>You also have the right to complain to the Information Commissioner's Office.</p>
+          </section>
+
+          <section id="messages" class="scroll-mt-24">
+            <h2>23. Service messages and marketing</h2>
+            <p>EDD Hub may send service messages needed to operate your account, such as:</p>
+            <ul>
+              <li>account approval updates</li><li>job notifications</li><li>billing notices</li><li>invoice notices</li><li>payment failure notices</li><li>security messages</li><li>terms updates</li><li>support messages</li>
+            </ul>
+            <p>These are operational messages, not marketing.</p>
+            <p>EDD Hub does not currently operate a marketing email or opt-in/opt-out system. Marketing communications may be introduced later only with appropriate controls.</p>
+          </section>
+
+          <section id="cookies" class="scroll-mt-24">
+            <h2>24. Cookies and app technologies</h2>
+            <p>EDD Hub may use cookies, local storage or similar technologies for:</p>
+            <ul>
+              <li>login/session management</li><li>app security</li><li>remembering settings</li><li>preventing fraud</li><li>improving reliability</li><li>basic analytics where enabled</li>
+            </ul>
+            <p>A separate <a href="/legal/cookie-notice/">Cookie Notice</a> is provided.</p>
+          </section>
+
+          <section id="children" class="scroll-mt-24">
+            <h2>25. Children</h2>
+            <p>EDD Hub is not intended for children.</p>
+            <p>Drivers must be at least 18. Takeaway account users must be authorised business users.</p>
+          </section>
+
+          <section id="changes" class="scroll-mt-24">
+            <h2>26. Changes to this Privacy Notice</h2>
+            <p>We may update this Privacy Notice from time to time.</p>
+            <p>If changes are important, we may notify users in the app, by email, or by requiring users to accept updated terms before continuing.</p>
+            <p>The latest version will apply from the effective date shown above.</p>
+          </section>
+
+          <footer class="mt-10 border-t border-[#a97c50]/25 pt-6">
+            <p class="text-sm font-extrabold text-[#601d1d]">EDD HUB LTD | EDD Hub privacy notice | Version 1.1 | PUBLIC</p>
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+              <Button href={document.pdfPath} variant="secondary">Download the controlled PDF</Button>
+              <Button href="/legal/" variant="ghost">Back to Legal hub</Button>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </Section>
   </main>
 </BaseLayout>
+
+<style>
+  .legal-prose :global(section:not(:first-child)) {
+    margin-top: 2.25rem;
+  }
+
+  .legal-prose :global(h2) {
+    color: #601d1d;
+    font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .legal-prose :global(h3) {
+    color: #601d1d;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-top: 1.25rem;
+  }
+
+  .legal-prose :global(p),
+  .legal-prose :global(address) {
+    color: #4a3731;
+    line-height: 1.75;
+    margin-top: 0.75rem;
+  }
+
+  .legal-prose :global(ul) {
+    color: #4a3731;
+    display: grid;
+    gap: 0.3rem;
+    line-height: 1.65;
+    list-style: disc;
+    margin-top: 0.75rem;
+    padding-left: 1.35rem;
+  }
+
+  .legal-prose :global(a:not(.premium-button)) {
+    color: #601d1d;
+    font-weight: 700;
+    text-decoration-color: rgba(251, 176, 64, 0.8);
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2rem;
+  }
+
+  .legal-prose :global(dt),
+  .legal-prose :global(dd) {
+    border-bottom: 1px solid rgba(169, 124, 80, 0.2);
+    padding: 0.7rem 0.85rem;
+  }
+
+  .legal-prose :global(dt) {
+    background: rgba(255, 240, 204, 0.55);
+    color: #601d1d;
+    font-weight: 800;
+  }
+
+  .legal-prose :global(dd) {
+    color: #4a3731;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-prose :global(table) {
+    border-collapse: collapse;
+    min-width: 40rem;
+    width: 100%;
+  }
+
+  .legal-prose :global(caption) {
+    color: #601d1d;
+    font-weight: 800;
+    padding: 0.85rem;
+    text-align: left;
+  }
+
+  .legal-prose :global(th),
+  .legal-prose :global(td) {
+    border-top: 1px solid rgba(169, 124, 80, 0.22);
+    color: #4a3731;
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .legal-prose :global(thead th) {
+    background: #fbb040;
+    color: #3b1014;
+    font-weight: 800;
+  }
+
+  .legal-prose :global(tbody th) {
+    font-weight: 700;
+    width: 42%;
+  }
+
+  @media (min-width: 700px) {
+    .legal-prose :global(.columns-list) {
+      column-gap: 2.5rem;
+      display: block;
+      columns: 2;
+    }
+
+    .legal-prose :global(.columns-list li) {
+      break-inside: avoid;
+      margin-bottom: 0.3rem;
+    }
+  }
+</style>

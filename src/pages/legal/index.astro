@@ -3,13 +3,13 @@ import Button from "../../components/Button.astro";
 import PageHero from "../../components/PageHero.astro";
 import Section from "../../components/Section.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { legalDocuments, legalGroups } from "../../data/legalDocuments";
+import { legalGroups, publicLegalResources } from "../../data/legalDocuments";
 import { seo } from "../../data/site";
 
 const documentsByGroup = legalGroups
   .map((group) => ({
     ...group,
-    documents: legalDocuments.filter((document) => document.category === group.id)
+    documents: publicLegalResources.filter((document) => document.category === group.id)
   }))
   .filter((group) => group.documents.length > 0);
 ---
@@ -32,7 +32,7 @@ const documentsByGroup = legalGroups
                 <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{document.summary}</p>
                 <div class="mt-5 flex flex-col gap-3 sm:flex-row">
                   <Button href={`/legal/${document.slug}`} variant="secondary">Open page</Button>
-                  <Button href={document.pdfPath} variant="ghost">Read document</Button>
+                  {document.pdfPath ? <Button href={document.pdfPath} variant="ghost">Controlled PDF</Button> : null}
                 </div>
               </article>
             ))}
