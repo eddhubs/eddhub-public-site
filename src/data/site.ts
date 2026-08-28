@@ -85,6 +85,18 @@ export const seo = {
       "Learn how EDD Hub supports clearer delivery coordination with driver review, job references, status timelines, and issue reporting.",
     path: "/safety-and-trust"
   },
+  perthDriverLaunchBonus: {
+    title: "£50 Perth Driver Launch Bonus | EDD Hub",
+    description:
+      "Join the EDD Hub Perth pilot, complete your first 10 eligible EDD Hub runs and qualify for a £50 launch bonus.",
+    path: "/perth-driver-launch-bonus"
+  },
+  perthDriverLaunchBonusTerms: {
+    title: "Perth Driver Launch Bonus Terms | EDD Hub",
+    description:
+      "The terms for the EDD Hub Perth Driver Launch Bonus promotion and qualifying eligible runs.",
+    path: "/perth-driver-launch-bonus/terms"
+  },
   faqs: {
     title: "FAQs | EDD Hub",
     description:
