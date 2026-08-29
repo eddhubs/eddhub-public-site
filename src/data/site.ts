@@ -88,7 +88,7 @@ export const seo = {
   perthDriverLaunchBonus: {
     title: "£50 Perth Driver Launch Bonus | EDD Hub",
     description:
-      "Join the EDD Hub Perth pilot, complete your first 10 eligible EDD Hub runs and qualify for a £50 launch bonus.",
+      "Join the EDD Hub Perth driver pilot. Complete your first 10 eligible EDD Hub runs and qualify for a £50 launch bonus. Available to the first 20 qualifying drivers. T&Cs apply.",
     path: "/perth-driver-launch-bonus"
   },
   perthDriverLaunchBonusTerms: {
