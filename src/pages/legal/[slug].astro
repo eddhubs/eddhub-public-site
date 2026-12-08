@@ -9,20 +9,29 @@ export function getStaticPaths() {
 }
 const { doc } = Astro.props;
 const document = getLegalDocument(doc.slug);
+const hasReadingUpdate = ["privacy-notice", "order-slips"].includes(doc.slug);
+const sections = doc.sections.map(section => {
+  if (doc.slug !== "privacy-notice" || section.heading !== "Image reading and human review") return section;
+  return { ...section, body: [
+    "When you enable Document reading, EDD Hub may send your selected document or attached order slip to OpenAI to suggest entries. A Driver document may include your name, address, licence number, vehicle details and expiry dates. A Takeaway slip may include the customer’s address, telephone number, order reference and delivery notes. Only share material you are authorised to use. Remove unrelated information such as payment details or other customers’ orders.",
+    "You can complete registration with reading off and enter details manually. Apps with this setting remember the choice for your role and account. Open Account, then Password & privacy, then Document reading to stop future assisted reads or enable them again. You can also contact Support. For earlier versions, follow the controls shown when uploading.",
+    "Check and correct suggested entries before submitting. Support decides application eligibility. An image-quality or inconsistency flag does not establish fraud. You may ask Support for human review or correction. The retention rules below also apply to evidence and delivery records already held."
+  ] };
+});
 const contents = doc.sections.map((section,i) => [`s${i+1}`, section.heading] as const);
 ---
 <BaseLayout title={doc.title + " | EDD Hub"} description={doc.summary} path={`/legal/${doc.slug}/`}>
   <main>
     <LegalDocumentPage document={document} documentCode={`EDD-LEGAL-${doc.id}`} contents={contents}>
-      {["privacy-notice", "order-slips"].includes(doc.slug) && (
+      {hasReadingUpdate && (
         <aside aria-label="Privacy update">
           <h2>Optional document reading</h2>
           <p>In apps with the Document reading setting, you can make one choice at registration and change it later in Account. This supplement explains what EDD Hub sends to OpenAI when the setting is on, how to enter details manually and how to withdraw permission for future scans.</p>
           <p><a href="/legal-updates/2026-12-08/document-reading.html">Read the 8 December 2026 supplement</a> · <a href="/legal-updates/2026-12-08/document-reading.pdf">Download the supplement (PDF)</a></p>
         </aside>
       )}
-      <p><a href={`/legal-editions/${edition.version}/${doc.slug}.pdf`}>Download this edition as a PDF</a></p>
-      {doc.sections.map((section,i) => (
+      <p><a href={`/legal-editions/${edition.version}/${doc.slug}.pdf`}>{hasReadingUpdate ? "Download the original edition 2.0 (PDF)" : "Download this edition as a PDF"}</a></p>
+      {sections.map((section,i) => (
         <section id={`s${i+1}`} class="scroll-mt-24">
           <h2>{i+1}. {section.heading}</h2>
           {section.body.map(part => typeof part === "string" ? <p>{part}</p> :
