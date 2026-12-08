@@ -14,6 +14,13 @@ const contents = doc.sections.map((section,i) => [`s${i+1}`, section.heading] as
 <BaseLayout title={doc.title + " | EDD Hub"} description={doc.summary} path={`/legal/${doc.slug}/`}>
   <main>
     <LegalDocumentPage document={document} documentCode={`EDD-LEGAL-${doc.id}`} contents={contents}>
+      {["privacy-notice", "order-slips"].includes(doc.slug) && (
+        <aside aria-label="Privacy update">
+          <h2>Optional document reading</h2>
+          <p>In apps with the Document reading setting, you can make one choice at registration and change it later in Account. This supplement explains what EDD Hub sends to OpenAI when the setting is on, how to enter details manually and how to withdraw permission for future scans.</p>
+          <p><a href="/legal-updates/2026-12-08/document-reading.html">Read the 8 December 2026 supplement</a> · <a href="/legal-updates/2026-12-08/document-reading.pdf">Download the supplement (PDF)</a></p>
+        </aside>
+      )}
       <p><a href={`/legal-editions/${edition.version}/${doc.slug}.pdf`}>Download this edition as a PDF</a></p>
       {doc.sections.map((section,i) => (
         <section id={`s${i+1}`} class="scroll-mt-24">
