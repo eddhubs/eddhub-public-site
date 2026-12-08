@@ -1,0 +1,821 @@
+{
+  "version": "2.0",
+  "editionDate": "8 December 2026",
+  "company": "EDD HUB LTD",
+  "companyNumber": "SC891642",
+  "registeredOffice": "1D Cross Street, Perth PH2 8JQ",
+  "applicability": "For applicants shown this edition. Existing agreements and completed runs retain their applicable terms. Weekly collection requires separate enrolment and card authority.",
+  "documents": [
+    {
+      "id": "01",
+      "slug": "driver-terms",
+      "type": "driver_terms",
+      "quickSummary": [
+        {
+          "section": 3,
+          "text": "Keep your right-to-work and applicable vehicle evidence current."
+        },
+        {
+          "section": 6,
+          "text": "Choose your pickup estimate to accept the displayed pay. Wait for assignment before collecting."
+        },
+        {
+          "section": 11,
+          "text": "Weekly-settlement earnings close on Monday at 06:00 UK time. Payouts are submitted the following Friday."
+        },
+        {
+          "section": 13,
+          "text": "You can ask Support to review an eligibility or account decision."
+        }
+      ],
+      "shortTitle": "Driver Terms",
+      "summary": "Terms for drivers using the Perth delivery marketplace.",
+      "filename": "01_EDD_Hub_Driver_Terms_and_Conditions.pdf",
+      "title": "Driver terms and conditions",
+      "sections": [
+        {
+          "heading": "Parties and scope",
+          "body": [
+            "EDD HUB LTD, registered in Scotland under SC891642 at 1D Cross Street, Perth PH2 8JQ, operates the marketplace. These terms govern your use of it. The takeaway offers to engage you for the collection and delivery described in its run. You and the takeaway enter into that delivery agreement when the service confirms assignment. EDD Hub provides matching, record keeping and, for enrolled runs, payment administration. EDD Hub remains answerable for its own services. See the Payment and Billing policy for the applicable payment arrangement."
+          ]
+        },
+        {
+          "heading": "Eligibility and evidence",
+          "body": [
+            "You must be at least 18, approved for the city and vehicle you use, and entitled to carry out this work. Provide complete, accurate evidence. Check every field suggested by our AI, including your identity, registration and expiry dates. A member of Support decides approval and may require clearer or further evidence. Before undertaking further work, tell Support of any change affecting eligibility."
+          ]
+        },
+        {
+          "heading": "Right to work and vehicle cover",
+          "body": [
+            "Provide evidence for the prescribed right-to-work route and participate in any identity or follow-up check. A car driver must supply both sides of the licence, hold valid cover for paid food delivery on this platform and have a valid MOT where required. Confirm any date returned from DVSA or shown on a certificate. A database match alone does not establish insurance cover. The pilot does not accept pay-as-you-go insurance. Do not use a vehicle excluded by your policy.",
+            "A nationality declaration or an upload alone cannot complete the right-to-work check. Support will explain which evidence is acceptable. British and Irish citizens may use an accepted passport or another prescribed document combination. Other applicants may be able to provide a right-to-work share code and date of birth for the official Home Office check. If a restriction or expiry applies, work must be within that permission."
+          ]
+        },
+        {
+          "heading": "Cycle applicants",
+          "body": [
+            "Register a bicycle or qualifying electrically assisted pedal cycle under the correct category. An e-bike rider must confirm that the cycle meets the applicable EAPC rules. Motor requirements apply if the vehicle legally falls into a motor category. Report a change of vehicle before using it. A general background check is not a routine pilot requirement.",
+            "In Great Britain a qualifying EAPC has working pedals, a maximum continuous rated motor power of 250 W and motor assistance that cuts out at 15.5 mph. A cycle that falls outside the legal definition cannot be registered under the ordinary e-bike category. Seek review before using a modified vehicle."
+          ]
+        },
+        {
+          "heading": "Choice of work",
+          "body": [
+            "You decide when to make yourself available and which requests to accept. EDD Hub makes no promise of runs or earnings. Each party remains responsible for the obligations imposed on it by law. You may work elsewhere, subject to completing any run you have accepted safely and on the agreed terms. The description of the relationship in these terms cannot displace employment, tax or other statutory rights arising from how the work is performed."
+          ]
+        },
+        {
+          "heading": "Accepting an offer",
+          "body": [
+            "Review the pickup, drop count, offered pay and pickup estimate while safely parked. The offer may show destination streets and estimated distance from the takeaway through the drops in order. The first acceptance confirmed by the service assigns the run at the posted price. You may decline or allow the offer to expire. An attempted or offline acceptance does not reserve it.",
+            "Selecting a collection time on an offer such as ‘5 mins’ or ‘10 mins’ accepts the displayed pay and supplies your estimated arrival. Wait for assignment in the app before setting out. The recorded run reference identifies the job if a price or assignment is disputed."
+          ]
+        },
+        {
+          "heading": "Countering a price",
+          "body": [
+            "Where the feature is enabled, you may submit a proposed total and pickup estimate, withdraw it or accept the original price while open. Preset increments apply to the original price. A custom figure is the total you propose. The takeaway may select a counter after the original offer expires unaccepted. You remain free to decline. A run at the revised price is agreed only when you confirm and the service records the assignment. You must be available at that point. If another driver secures the original offer, no counter for that run can be assigned. The selection and confirmation windows shown in the apps govern how long an offer remains available."
+          ]
+        },
+        {
+          "heading": "Collection and handover",
+          "body": [
+            "Mark arrival only when physically at the agreed pickup. Match the run reference and check the number of orders or bags. You may use Show run ID to present your reference, photograph, name and vehicle. Take sufficient clean, closable insulated capacity for the order. Separate hot and cold items. Mark collection only after the correct goods have been handed to you."
+          ]
+        },
+        {
+          "heading": "Customer information",
+          "body": [
+            "Use the address, slip, order reference, contact route and instructions solely to complete the assigned delivery. A telephone relay code connects the call to the customer. A gate code permits entry at the address. Keep each confidential. Do not keep photographs, export details or use them for private contact. Report a wrongly disclosed slip promptly."
+          ]
+        },
+        {
+          "heading": "Completion and exceptions",
+          "body": [
+            "Mark a drop delivered only after handover or authorised delivery to the stated location. If an address is unsafe, the customer cannot be reached, the order is unready or the run cannot be completed, use the appropriate issue control. Record the facts, safeguard the goods and seek instructions. For a bundle, record each outcome separately."
+          ]
+        },
+        {
+          "heading": "Remuneration and cancellation",
+          "body": [
+            "For direct-payment runs the takeaway pays you the agreed amount. For eligible runs in weekly settlement, Stripe sends payment to your verified payout account under the Payment and Billing policy. Add that account after driver approval, through Profile → Payout bank account. The earnings week runs from Monday 06:00 to the following Monday 06:00, UK time. We submit eligible payouts on the Friday after close. Your bank may credit you later. A qualifying cancellation by the takeaway after genuine arrival and before pickup earns the run’s cancellation amount once, normally £3. Never collect cash for an amount already included in weekly settlement."
+          ]
+        },
+        {
+          "heading": "Availability and account security",
+          "body": [
+            "Keep your account credentials private. Check the current assignment after a loss of signal. Sounds and lock-screen offers depend on the device, permissions and connection. An offer may expire before an alert is seen. Do not use a handheld phone whilst driving. Never allow another person to carry out a run under your credentials."
+          ]
+        },
+        {
+          "heading": "Restriction and review",
+          "body": [
+            "EDD Hub may restrict access where evidence has expired, a credible safety concern requires action, or there is suspected fraud, misuse or material breach. We will explain the basis and how to seek review, unless doing so would be unlawful or prejudice an investigation. Submit corrected evidence or representations to Support. Repeated no-shows and knowingly false status updates may result in suspension."
+          ]
+        },
+        {
+          "heading": "Changes and termination",
+          "body": [
+            "You may cease taking work and request closure through Account or Support. Material changes apply prospectively after notice and any agreement required. Closure does not extinguish sums already earned, outstanding liabilities, confidentiality duties or lawful retention. The privacy and complaints procedures explain how to exercise your rights."
+          ]
+        },
+        {
+          "heading": "Liability and law",
+          "body": [
+            "Each party remains answerable for loss for which it is legally responsible. Nothing excludes liability for fraud, fraudulent misrepresentation, death or personal injury caused by negligence, or liability which the law prohibits either party from limiting. Invalid provisions are severable. Delay in enforcement does not waive a right. These terms are governed by Scots law and subject to the jurisdiction of the Scottish courts, subject to any mandatory rights. Contact Support through the app."
+          ]
+        },
+        {
+          "heading": "Evidence of agreement and a challenge",
+          "body": [
+            "Registration records your acceptance of the Driver Terms and acknowledgement of the Privacy Notice. For a run, the assignment record identifies the driver, run, time and collection estimate. EDD Hub keeps an agreed-price record for enrolled runs. Ask Support for a copy or correction using the run reference. A change of terms applies prospectively and does not reprice work already accepted."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "slug": "takeaway-terms",
+      "type": "takeaway_terms",
+      "quickSummary": [
+        {
+          "section": 2,
+          "text": "Check every drop, the agreed driver pay and the pickup point before sending."
+        },
+        {
+          "section": 4,
+          "text": "A delivery is agreed when the service records assignment to a driver."
+        },
+        {
+          "section": 7,
+          "text": "After approval and enrolment, the owner authorises the saved card for weekly collections."
+        },
+        {
+          "section": 8,
+          "text": "A qualifying cancellation after arrival and before pickup pays the driver once, normally £3."
+        }
+      ],
+      "shortTitle": "Takeaway Terms",
+      "summary": "Terms for the business requesting a delivery and authorising staff to use its account.",
+      "filename": "02_EDD_Hub_Takeaway_Restaurant_Terms_and_Conditions.pdf",
+      "title": "Takeaway terms and conditions",
+      "sections": [
+        {
+          "heading": "Parties and authority",
+          "body": [
+            "These terms govern the business named in the application (“you”) and EDD HUB LTD, SC891642, of 1D Cross Street, Perth PH2 8JQ. You must have authority to bind the business. You are responsible for authorised staff using its account and for maintaining accurate business, pickup, billing and contact details. Sensitive financial settings require the account password where the control is enabled."
+          ]
+        },
+        {
+          "heading": "Preparing a request",
+          "body": [
+            "Select the correct pickup and city. State the full address and postcode of each drop, pickup readiness, driver remuneration and necessary instructions. You may group up to four drops in delivery order. Where the app requires a slip, attach the corresponding slip for each drop. Where manual entry is available, check the same particulars before sending. Start over discards the unsent draft after confirmation."
+          ]
+        },
+        {
+          "heading": "Reviewing extracted details",
+          "body": [
+            "Check every suggested field against the order, including the house or flat number, postcode, telephone or relay number, order reference, connection code and delivery notes. Remove unrelated orders, card details and unnecessary personal information. A slip scan or route estimate is an aid to entry. Responsibility for accuracy remains with the submitting business."
+          ]
+        },
+        {
+          "heading": "Dispatch and acceptance",
+          "body": [
+            "Publishing a run offers the stated work and driver remuneration to eligible drivers. Your business and the driver enter into a delivery agreement when EDD Hub confirms assignment at the agreed price. EDD Hub supplies matching and administration. Before assignment, drivers receive limited destination information. On assignment, the driver can access the details needed to deliver. Check the price and drops before sending or re-requesting. If you need to change an accepted job, contact Support. EDD Hub cannot promise a driver will accept a request."
+          ]
+        },
+        {
+          "heading": "Selecting a counter",
+          "body": [
+            "Where enabled, counters received during the original window become available if the posted price expires unaccepted. You may compare price or pickup time. When comparing offers you see the price and estimated pickup time. Driver names, photos and contact details are withheld at this stage. Equal prices under Cheapest and equal times under Quickest retain submission order. Accept Offer invites the selected driver to confirm. Until that confirmation is recorded there is no assignment at the revised price. If the driver declines or time expires, you may select another available offer."
+          ]
+        },
+        {
+          "heading": "Food preparation and identification",
+          "body": [
+            "You retain responsibility for food safety, allergens, packaging, the customer’s order and any remedy due for the food. Keep hot and cold items separately packed. Verify the EDD Hub run reference and hand over only the bags belonging to that run. Compare the assigned driver and vehicle details shown in the app. Car plates apply to cars. Report a mismatch before releasing goods.",
+            "Give customers the required allergen information before purchase and again at delivery where distance-selling rules apply. You remain responsible for appropriate packaging, labelling and temperature controls. Give the driver the handling instructions necessary to keep the order safe."
+          ]
+        },
+        {
+          "heading": "Fees and settlement",
+          "body": [
+            "The Payment Policy states the tariff, billing events and treatment of subscriptions. A platform fee applies once per qualifying run. Driver remuneration is separate. For a direct-payment run you remain liable to pay the driver as quoted. For a run enrolled in weekly settlement, follow its collection instruction and do not make a duplicate cash payment. A card may be charged only under a separately accepted authority.",
+            "Registration does not authorise a payment. After Support approves and enrols the business in weekly settlement, an authorised representative opens Profile → Payment card, re-enters the account password, reviews the collection authority and adds a debit or credit card on Stripe. EDD Hub does not need the takeaway’s sort code or bank-account number. The business must ensure the cardholder has authorised its use."
+          ]
+        },
+        {
+          "heading": "Cancellation and disputes",
+          "body": [
+            "Before genuine driver arrival, cancellation normally incurs no driver compensation. After arrival and before pickup, the cancellation amount quoted for that run is payable once to the driver, ordinarily £3. After pickup, contact Support for instructions. Allow for work already undertaken and any authorised return. Report a no-show or inaccurate arrival with the run reference. A food complaint alone does not reverse earned driver pay."
+          ]
+        },
+        {
+          "heading": "Restrictions and ending the account",
+          "body": [
+            "A confirmed failed weekly collection may suspend new requests until payment is resolved. The business must retain access to billing records, card correction and Support. Safety risks, dishonest submissions or material breach may justify restriction. Seek review through Support. You may end future use or request closure. Outstanding debts survive. Material commercial changes apply to future quotes after notice and any required acceptance."
+          ]
+        },
+        {
+          "heading": "Allocation of responsibility",
+          "body": [
+            "You remain liable for your staff’s authorised use of the account. You shall reimburse EDD Hub for direct, reasonably incurred loss caused by your breach, including unlawful disclosure or inaccurate instructions, to the extent attributable to that breach. EDD Hub remains responsible for its own acts and omissions. Nothing excludes fraud, fraudulent misrepresentation, death or personal injury caused by negligence, or other liability which cannot lawfully be excluded. Scots law and the Scottish courts apply, subject to mandatory law. Invalid provisions are severable and delay in enforcement does not waive a right."
+          ]
+        },
+        {
+          "heading": "Personal information handled on your instructions",
+          "body": [
+            "Give customers the Privacy Notice or its link when taking the order, including an order taken by phone. Limit disclosures to what is needed for the specific delivery. For personal data that EDD Hub handles solely on your documented instructions, the processing terms in Order Information apply. EDD Hub separately determines its use of records for its own eligibility, service security, dispute and accounting purposes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "slug": "privacy-notice",
+      "type": "privacy_notice",
+      "quickSummary": [
+        {
+          "section": 1,
+          "text": "Customers can contact privacy@eddhub.co.uk without opening an account."
+        },
+        {
+          "section": 5,
+          "text": "Check suggested fields. Support decides whether to approve an application."
+        },
+        {
+          "section": 6,
+          "text": "Service providers process data for tasks such as routing, reading documents and taking payments."
+        },
+        {
+          "section": 8,
+          "text": "Retention follows the purpose of each record. You may request access, correction or deletion."
+        }
+      ],
+      "shortTitle": "Privacy Notice",
+      "summary": "How we use the personal information of applicants, takeaway staff, drivers and delivery customers.",
+      "filename": "03_EDD_Hub_Privacy_Notice.pdf",
+      "title": "Privacy notice",
+      "sections": [
+        {
+          "heading": "Controller and sources",
+          "body": [
+            "EDD HUB LTD, SC891642, 1D Cross Street, Perth PH2 8JQ, determines how it uses personal data for platform registration, security, matching, support and accounting. Contact privacy@eddhub.co.uk. We obtain information from applicants, takeaway staff, assigned drivers, device and service events, payment providers and verification services. A delivery customer’s details may reach us from the takeaway’s order system or a photograph of its slip.",
+            "You can contact the privacy team at privacy@eddhub.co.uk or write to our registered office. A customer who orders directly from a takeaway can use the same routes without opening an account. The takeaway is the source of its customer’s order and contact information."
+          ]
+        },
+        {
+          "heading": "Account administration and eligibility",
+          "body": [
+            "For an individual applicant, we use identity, contact details, city, vehicle and application evidence to take steps at your request before contracting and to operate your account after acceptance. For a business representative we rely on our legitimate interests in verifying authority and managing the business account. We rely on legal obligations for prescribed work checks and applicable tax or accounting records. We use appropriate security and fraud checks in our legitimate interests in protecting participants. A human reviewer makes the account decision. Missing required evidence can prevent approval."
+          ]
+        },
+        {
+          "heading": "Delivery and customer information",
+          "body": [
+            "The takeaway supplies delivery addresses, postcodes, order references, contact or relay numbers and practical instructions. We use this information to arrange the delivery and manage problems, including under our legitimate interest in fulfilling the takeaway’s request where the customer is not party to our platform contract. The takeaway must provide its customers with appropriate notice. Customers may contact us directly using their order and takeaway details without opening an account."
+          ]
+        },
+        {
+          "heading": "Who sees what",
+          "body": [
+            "An eligible driver may see pickup information, destination streets, price and route distance before assignment. The assigned driver can access the full details needed for that run. The collecting takeaway can see the assigned driver’s name, photo, vehicle and applicable car plate. Permitted Support staff may access relevant evidence to resolve issues. A price counter and ETA, where enabled, are shown to the relevant business for its decision. The comparison list identifies the offer without displaying the driver’s name, photograph or contact details. Identifiable negotiation records remain personal data in our systems. The accepted amount and time form part of the run and settlement record."
+          ]
+        },
+        {
+          "heading": "Image reading and human review",
+          "body": [
+            "When an image or document is submitted for assisted reading, a third-party AI service receives the submitted content and instructions to extract relevant fields. Applicants and staff can correct suggestions. Support assesses anomalies and decides eligibility. An image-quality or inconsistency flag does not establish fraud. Request a human review or correction through Support. Avoid uploading unrelated identity papers, payment details or information about another person. Any separate permission requested for transmission applies to that reading.",
+            "For registration this can include submitted licence or insurance images, vehicle or identification details. For a slip it can include a third party’s address, telephone number and order notes. Use the manual route where available or ask Support. Withdraw any separate permission for future scans through Support. An earlier disclosure cannot be undone. We do not use document flags to make a solely automated final approval or rejection."
+          ]
+        },
+        {
+          "heading": "Providers and international transfers",
+          "body": [
+            "Recipients include the assigned delivery participants, authorised Support staff, providers of hosting, authentication and storage, transactional email, mobile push, document reading, routing and payment services, and authorities where lawfully required. We use Supabase and Cloudflare to operate the service, Brevo for transactional email, Firebase and Apple for mobile notifications, and Stripe for payment processing and identity checks. For relevant car applications, the registration number is used to request MOT history from DVSA. A routing provider receives relevant locations and travel mode. Stripe also processes information for its own legal and financial compliance. For international transfers we rely on applicable UK adequacy regulations or appropriate safeguards, such as the UK IDTA or UK Addendum where applicable. Ask privacy@eddhub.co.uk for further details, including how to obtain a copy of the safeguards."
+          ]
+        },
+        {
+          "heading": "Finances and service records",
+          "body": [
+            "We record the agreed quote, accepted price, event times, invoice references, payment status, earnings and adjustments for settlement, disputes and legal record-keeping. EDD Hub uses provider references and masked payment details. Enter bank or card credentials only in the designated provider flow. Security logs and device tokens support sign-in, account recovery and service alerts. Marketing requires a separate lawful basis and an effective opt-out."
+          ]
+        },
+        {
+          "heading": "Retention and rights",
+          "body": [
+            "We apply different retention periods to different records. The ordinary slip-image deletion window is 30 days from upload, subject to a case-specific hold. This window covers image files. Address, contact, run and Support records are assessed separately. We keep identity and verification evidence for as long as needed for the check, any required follow-up or a legal duty. Prescribed right-to-work evidence is retained for the engagement and two years afterwards where the duty applies. Company accounting evidence is generally kept for six years after the relevant financial year ends, with longer periods where required. Applicable platform seller due-diligence records have a separate five-year period. Closure ends ordinary access while a minimum record may remain for outstanding liabilities, legal obligations or claims. Backup copies cycle out separately. The Data Rights and Deletion policy explains your rights and how to complain."
+          ]
+        },
+        {
+          "heading": "Basis for particular disclosures",
+          "body": [
+            "We rely on legal obligation for prescribed right-to-work, accounting and applicable tax reporting. We use proportionate security and dispute records in our legitimate interests in protecting participants and establishing or defending claims. Where we rely on a legitimate interest, you may object on grounds relating to your situation. Required application information enables a decision on eligibility. Without sufficient evidence the application cannot be approved.",
+            "Where digital-platform reporting law applies, we may need to collect or verify a seller’s tax residence, identification and consideration or fee information and report the prescribed details to HMRC. The seller may be entitled to a copy of the reported information. An obligation to report is distinct from the seller’s own tax liability."
+          ]
+        },
+        {
+          "heading": "Sensitive information and profiling",
+          "body": [
+            "A photograph used for visual identification is distinct from a biometric template used for unique identification. Do not submit unnecessary medical details, criminal records or third-party identity papers. Where special-category or criminal-offence data are necessary, the controller must first identify the additional UK legal condition and safeguards. No general permission to analyse sensitive traits follows from an upload. You may ask Support to explain or reconsider an adverse assessment."
+          ]
+        },
+        {
+          "heading": "Delivery participants and service processors",
+          "body": [
+            "A takeaway determines why it collects its customers’ order details. EDD Hub determines its own purposes for matching, security and disputes. Where we process particular delivery information solely on documented instructions, the applicable processor terms must govern that activity. Contact the privacy team for details of the organisations involved, how to obtain a copy of applicable safeguards or how to raise a concern."
+          ]
+        },
+        {
+          "heading": "Communications and complaints",
+          "body": [
+            "Security messages, application decisions, urgent run messages and payment notices support the requested service. Separate marketing permissions may be withdrawn without closing an account. To exercise a right or raise a privacy complaint, contact privacy@eddhub.co.uk or write to our registered office. We acknowledge data protection complaints within 30 days and respond without undue delay. You retain the right to complain to the ICO.",
+            "Account approval and password-reset messages can arrive by email. Use your account for the application decision, invoice, collection or payout status. Availability of email or phone alerts varies by event and device. Marketing choices are separate from necessary service communications. A customer who receives this notice through a takeaway may still contact EDD Hub directly."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "slug": "cookie-notice",
+      "type": "cookie_notice",
+      "quickSummary": [
+        {
+          "section": 2,
+          "text": "Sign-in, verification and payments use security storage."
+        },
+        {
+          "section": 3,
+          "text": "Preferences and eligible drafts may be stored on your device."
+        },
+        {
+          "section": 5,
+          "text": "Camera and notification permissions can be managed in device settings."
+        }
+      ],
+      "shortTitle": "Cookie Notice",
+      "summary": "Website cookies, app storage, saved drafts, camera and notification permissions.",
+      "filename": "04_EDD_Hub_Cookie_Notice.pdf",
+      "title": "Cookies and device storage notice",
+      "sections": [
+        {
+          "heading": "Scope",
+          "body": [
+            "This notice covers information stored on, or read from, your browser or device when you visit the website or use Driver or Takeaway. The Privacy Notice explains our use of personal information obtained through these technologies."
+          ]
+        },
+        {
+          "heading": "Sign-in and security",
+          "body": [
+            "The service uses session information, security tokens and verification technology to authenticate users, protect forms and maintain authorised access. Device registration enables a notification to reach the correct signed-in account. An account password check may be required again before opening sensitive payment settings.",
+            "Supabase authentication and security verification, including Cloudflare Turnstile on relevant public forms, help establish a session and prevent automated submissions. Stripe can use necessary security and fraud-prevention storage when you open its hosted payment page. The camera opens only when you choose capture. Permission for push notifications can be withdrawn in system settings."
+          ]
+        },
+        {
+          "heading": "Preferences and drafts",
+          "body": [
+            "The app may record display preferences and temporarily retain an unfinished application or run so that it can be recovered after interruption. Where application recovery is offered, its duration is shown or limited by the application. A run draft may include delivery information. Use Start over when an unsent request is no longer required. Use the device lock on shared equipment.",
+            "Where application draft recovery is enabled, the normal recovery window is up to 30 minutes. Theme choices can remain until changed or local storage is cleared. Session and security storage follow their own expiry or sign-out rules. A cookie choice is separate from operating-system permissions."
+          ]
+        },
+        {
+          "heading": "Optional measurement and advertising",
+          "body": [
+            "We will identify the purpose, provider and duration of any non-essential technology before enabling it and seek consent where required. Any refusal or withdrawal must be respected. Access to the core service must not be made conditional on unrelated marketing consent."
+          ]
+        },
+        {
+          "heading": "Your controls",
+          "body": [
+            "Browser storage can be cleared in browser settings. Notification and camera permissions can be changed in device settings. Clearing local data may end a session or remove a draft. It does not withdraw a payment authority or close an account. Questions about a device identifier or preference can be sent to privacy@eddhub.co.uk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "slug": "acceptable-use",
+      "type": "acceptable_use",
+      "shortTitle": "Acceptable Use",
+      "summary": "Rules for genuine requests, safe use of the service and protecting other people’s information.",
+      "filename": "05_EDD_Hub_Acceptable_Use_Policy.pdf",
+      "title": "Acceptable use policy",
+      "sections": [
+        {
+          "heading": "Permitted use",
+          "body": [
+            "Use the service only for genuine applications, delivery requests, performance of assigned runs and related administration. The business account holder is responsible for persons it authorises. Drivers must use their own approved identity and vehicle.",
+            "Use the separate sandbox for fictional financial activity. Use a live payment method only with authority for an actual service. Do not arrange a fictitious delivery to transfer money, create delivery history or claim a promotion."
+          ]
+        },
+        {
+          "heading": "Honest dealing",
+          "body": [
+            "Do not falsify a licence, slip, receipt, arrival, completion or claim. Do not post fictitious requests, collude on offers, impersonate a participant or obtain compensation by misleading another party. A genuinely mistaken entry must be corrected promptly. Good-faith complaints and lawful challenges to a payment or decision are permitted."
+          ]
+        },
+        {
+          "heading": "Confidentiality",
+          "body": [
+            "Access only the records necessary for the task. Never use a customer’s telephone number, relay code, address, driver photo or account details for private contact, advertising or harassment. Do not forward slips to personal messaging accounts or publish screenshots that identify participants."
+          ]
+        },
+        {
+          "heading": "Conduct and service integrity",
+          "body": [
+            "Treat staff, drivers and customers fairly. Threats, discriminatory treatment, unsafe collection practices, unauthorised access, credential sharing outside authorised business use and interference with service availability are prohibited. Do not upload material unless entitled to disclose it for the stated purpose."
+          ]
+        },
+        {
+          "heading": "Enforcement",
+          "body": [
+            "Report suspected misuse through Support. EDD Hub may preserve relevant evidence, restrict access proportionately and review serious or repeated breaches. Affected parties may request reasons and a human review, subject to lawful restrictions. Call emergency services where there is immediate danger."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "slug": "complaints-disputes",
+      "type": "complaints_disputes",
+      "quickSummary": [
+        {
+          "section": 1,
+          "text": "Use live Support during a delivery. We aim to reply to other queries within 48 hours."
+        },
+        {
+          "section": 2,
+          "text": "Include the relevant reference and what outcome you want."
+        },
+        {
+          "section": 5,
+          "text": "You can ask for reconsideration or make a privacy complaint."
+        }
+      ],
+      "shortTitle": "Complaints and Disputes",
+      "summary": "How to get help during a delivery or challenge a charge, decision or handling of personal information.",
+      "filename": "06_EDD_Hub_Complaints_and_Disputes_Procedure.pdf",
+      "title": "Complaints and disputes procedure",
+      "sections": [
+        {
+          "heading": "Reporting a problem",
+          "body": [
+            "Use live Support for an issue affecting an active delivery. We give such matters priority and reply as soon as possible. For a non-live enquiry we aim to respond within 48 hours. That period concerns the first response. An investigation or a statutory right may have a different timetable."
+          ]
+        },
+        {
+          "heading": "Information needed",
+          "body": [
+            "Give the run, invoice or application reference, relevant dates, what occurred and the outcome you seek. Send only the evidence needed. Do not send full card numbers, passwords or unrelated slips. If someone is in immediate danger, contact the emergency services first."
+          ]
+        },
+        {
+          "heading": "Investigation",
+          "body": [
+            "Support will examine the quote, assignment, recorded arrival, pickup, contact attempts, cancellation, completion or return as applicable. An automated summary may assist the reviewer. Each affected party may provide evidence and identify an inaccurate record. The reviewer will distinguish a complaint about food from a dispute about delivery work."
+          ]
+        },
+        {
+          "heading": "Financial resolution",
+          "body": [
+            "Where a charge requires correction, the business receives an explanation and a credit or other linked adjustment. A credit note reduces or reverses an identified billed amount. Any bank refund is recorded separately. Eligible weekly driver earnings remain payable despite a failed business collection. Disputed extra work, deductions or returns require their own decision."
+          ]
+        },
+        {
+          "heading": "Outcome and escalation",
+          "body": [
+            "We communicate the decision, its reasons and any correction. To challenge it, reply with the reference and the evidence or issue requiring reconsideration. Privacy complaints go to privacy@eddhub.co.uk and may be referred to the ICO. This process does not limit a party’s statutory remedies or right to take legal advice.",
+            "To make a data protection complaint, email privacy@eddhub.co.uk or write to our registered office. We acknowledge it within 30 days, investigate without undue delay, keep you informed and give the outcome and your right to complain to the ICO. For a food or allergen concern, contact the supplying takeaway promptly."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "slug": "data-rights-deletion",
+      "type": "data_rights_deletion",
+      "quickSummary": [
+        {
+          "section": 1,
+          "text": "Contact Support or privacy@eddhub.co.uk to make a request."
+        },
+        {
+          "section": 2,
+          "text": "We ordinarily respond to rights requests within one month."
+        },
+        {
+          "section": 4,
+          "text": "Closure and erasure may leave restricted legal or financial records."
+        }
+      ],
+      "shortTitle": "Data Rights and Deletion",
+      "summary": "How to exercise your information rights, close an account and challenge a decision.",
+      "filename": "07_EDD_Hub_Data_Rights_and_Deletion_Request_Policy.pdf",
+      "title": "Data rights and account closure",
+      "sections": [
+        {
+          "heading": "Sending a request",
+          "body": [
+            "Write to privacy@eddhub.co.uk, contact Support or use the available Account controls. Identify the account or delivery sufficiently for us to locate it. A customer can make a request without an EDD Hub account. An authorised representative may apply on behalf of an individual. We may seek proportionate evidence of identity or an agent’s authority. Never supply a password."
+          ]
+        },
+        {
+          "heading": "Rights and responses",
+          "body": [
+            "You may request access, correction, erasure or restriction and may object to processing based on legitimate interests. Portability applies where its statutory conditions are met. Consent may be withdrawn prospectively. We ordinarily respond to a rights request within one month. Where the law permits an extension, we explain the reason within the original period and give the revised deadline.",
+            "Where a request is complex or numerous, the lawful extension is up to two further months. We explain it within the first month. You may complain to the ICO or seek a judicial remedy if you disagree with our response. Withdrawing consent leaves earlier lawful processing unaffected."
+          ]
+        },
+        {
+          "heading": "Closure and outstanding work",
+          "body": [
+            "A closure request initiates a review of active runs, unpaid amounts, legal duties and justified holds. The weekly statement or invoice records amounts already earned or owed. Closure does not discharge them. Support must give the requester an available route to complete closure, verify the outcome and explain any restricted records which remain.",
+            "If the in-app route is unavailable, contact privacy@eddhub.co.uk with the role and account email. Do not send a password or an identity document by ordinary email. A deletion request is open to both Driver and Takeaway users. You can still request access to records after you lose access to the app."
+          ]
+        },
+        {
+          "heading": "What may remain",
+          "body": [
+            "An accounting original, evidence of a prescribed work check, a necessary fraud or dispute record and limited backups may require different treatment. We restrict each retained record to its remaining purpose. Where immediate erasure from a backup is impracticable, it must be put beyond ordinary use and the erasure reapplied on restoration. Erasure decisions must be specific to the request."
+          ]
+        },
+        {
+          "heading": "Review and complaint",
+          "body": [
+            "We will explain a lawful refusal or limitation and how to challenge it. You may raise a privacy complaint with EDD Hub or the Information Commissioner’s Office at ico.org.uk. The ordinary 48-hour Support target does not replace statutory complaint or rights deadlines."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "slug": "driver-declaration",
+      "type": "driver_declaration",
+      "shortTitle": "Driver Declaration",
+      "summary": "The declarations a driver makes when applying for access to the service.",
+      "filename": "08_EDD_Hub_Driver_Onboarding_Declaration.pdf",
+      "title": "Driver application declaration",
+      "sections": [
+        {
+          "heading": "Before you submit",
+          "body": [
+            "Accept runs only while safely parked and only when you can carry the order. Maintain valid evidence for your vehicle. A car requires insurance covering paid delivery through EDD Hub. A bicycle or qualifying e-bike follows the cycle route. Bring adequate insulated bags. Use customer details only for the assigned delivery."
+          ]
+        },
+        {
+          "heading": "Declaration",
+          "body": [
+            "I confirm that the information and evidence I have submitted relate to me and to the vehicle I intend to use. I have reviewed the fields and dates supplied or suggested during registration and corrected any errors. I understand that Support may ask for additional evidence, carry out prescribed checks and contact me before making a decision."
+          ]
+        },
+        {
+          "heading": "Continuing obligation",
+          "body": [
+            "I will tell EDD Hub promptly if my right to work, vehicle, licence, MOT or insurance changes in a way that affects my eligibility. I will not carry out an affected run until the issue is resolved. Approval of a document does not extend its expiry or alter a policy exclusion."
+          ]
+        },
+        {
+          "heading": "Agreement",
+          "body": [
+            "I agree to the Driver Terms and confirm this declaration. I acknowledge receipt of the Privacy Notice. If I participate in weekly settlement, I will complete payout setup after approval and submit my bank details directly through Stripe. I understand the Monday 06:00 UK cutoff and the following Friday submission date. This declaration does not authorise deductions for insurance or payment processing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "slug": "takeaway-declaration",
+      "type": "takeaway_declaration",
+      "shortTitle": "Takeaway Declaration",
+      "summary": "The declarations an authorised representative makes when applying for a business account.",
+      "filename": "09_EDD_Hub_Takeaway_Onboarding_Declaration.pdf",
+      "title": "Takeaway application declaration",
+      "sections": [
+        {
+          "heading": "Before you submit",
+          "body": [
+            "Check the business identity, collection point and contact details. Before each run, confirm the destination, driver amount and any order or relay reference. Verify the run reference at handover. A cancellation after genuine arrival and before pickup normally attracts £3 driver compensation, payable once under the run’s recorded settlement instruction."
+          ]
+        },
+        {
+          "heading": "Declaration",
+          "body": [
+            "I confirm that I have authority to register the business and that the information and supporting evidence I have supplied are accurate. I have reviewed and corrected any fields suggested during registration. I will inform EDD Hub of a change to the registered business or pickup particulars."
+          ]
+        },
+        {
+          "heading": "Handling orders",
+          "body": [
+            "The business will share only delivery information it is entitled to disclose. It will give customers appropriate privacy information and ensure that staff check each slip and drop before dispatch. When submitting a slip, I confirm it belongs to the relevant drop and that the delivery details have been checked."
+          ]
+        },
+        {
+          "heading": "Agreement",
+          "body": [
+            "I agree to the Takeaway Terms on behalf of the business and confirm this declaration. I acknowledge receipt of the Privacy Notice. Saving a card and authorising variable weekly collection require a separate action by an authorised representative. This declaration alone does not authorise a charge.",
+            "The business can add its payment card after approval and enrolment. I understand that a due subscription is included on the first applicable Monday and that the authority may be withdrawn for future collections through Support. Amounts already earned or owed remain due."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "slug": "order-slips",
+      "type": "order_slips",
+      "shortTitle": "Order Information",
+      "summary": "How takeaway staff and drivers handle slips, addresses, telephone numbers and delivery notes.",
+      "filename": "10_EDD_Hub_Slip_Photo_and_Customer_Data_Handling_Policy.pdf",
+      "title": "Order slips and customer information",
+      "sections": [
+        {
+          "heading": "Before dispatch",
+          "body": [
+            "Match each slip to its drop. Photograph only that order and crop unrelated information. Where the service accepts manual entry, the same accuracy standard applies. Where the form requires a photograph, attach a legible image for each drop. Never upload a payment card, an unrelated identity document or another customer’s order."
+          ]
+        },
+        {
+          "heading": "Check the result",
+          "body": [
+            "Compare the suggested full address, postcode, order reference, phone or relay number, connection code and visible delivery instructions with the original. Handwriting and printed text can both be misread. A telephone access code is for the call after dialling. Enter a gate code only when the order actually identifies it as an entry code."
+          ]
+        },
+        {
+          "heading": "Driver access",
+          "body": [
+            "Before acceptance a driver may see street names and an estimated route distance. After assignment the driver may use the full address, contact details and necessary instructions for that delivery. Keep the details of each drop separate. The optional full-screen run ID identifies the collecting driver and run without displaying customer details."
+          ]
+        },
+        {
+          "heading": "Retention and mistakes",
+          "body": [
+            "The ordinary slip-image period is 30 days from upload, subject to a documented preservation requirement. Structured order information, support extracts and backups have separate disposal rules. A user must not keep personal copies after the delivery. If a slip is wrong or information has reached the wrong person, stop further sharing, replace the affected details and alert Support immediately.",
+            "If a customer requests information or deletion, pass it promptly to the responsible business or privacy@eddhub.co.uk. Do not send unnecessary copies of the slip. A genuine delivery contact must never be added to a marketing list simply because it appeared on the order."
+          ]
+        },
+        {
+          "heading": "Processing on behalf of the takeaway",
+          "body": [
+            "Where EDD Hub handles order data solely on the business’s documented instructions, the business is the controller and EDD Hub is its processor for that activity. The purpose is receiving, organising, sharing with the assigned driver, and resolving issues about that business’s delivery. The data concern its customers and contacts and may include names, addresses, order references, telephone or relay numbers and necessary delivery instructions. Processing lasts for the service and the limited period needed to return or delete the data. Each party separately acts as controller where it determines its own purposes."
+          ]
+        },
+        {
+          "heading": "Instructions, security and assistance",
+          "body": [
+            "EDD Hub shall act only on documented instructions, including for transfers, unless UK law requires otherwise. It shall inform the business of that requirement before processing unless the law prohibits notice, and promptly flag an instruction it believes infringes data protection law. EDD Hub shall bind authorised persons to confidentiality, implement appropriate technical and organisational security measures, notify the business without undue delay after becoming aware of a relevant personal-data breach, and assist with rights requests, security, breach notifications, impact assessments and prior consultation, taking account of the nature of processing and information available to it."
+          ]
+        },
+        {
+          "heading": "Subprocessors, return and accountability",
+          "body": [
+            "The business gives general written authority to use subprocessors for the delivery activities described in the Privacy Notice. EDD Hub shall provide its current list on request and give advance notice of additions or replacements, allowing a reasonable opportunity to object before the change. EDD Hub shall impose equivalent data protection obligations and remains responsible to the business for their performance. At the end of the service, EDD Hub shall delete or return the instructed data at the controller’s choice and delete copies, except where UK law requires storage. EDD Hub shall provide information necessary to demonstrate compliance and allow and contribute to reasonable audits and inspections by the business or its authorised auditor."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "slug": "payment-billing",
+      "type": "billing_policy",
+      "quickSummary": [
+        {
+          "section": 1,
+          "text": "Check the payment arrangement for your run to avoid paying a driver twice."
+        },
+        {
+          "section": 4,
+          "text": "The billing week closes on Monday at 06:00 UK time."
+        },
+        {
+          "section": 5,
+          "text": "An authorised cardholder approves weekly collections after takeaway enrolment."
+        },
+        {
+          "section": 6,
+          "text": "Eligible driver payouts are submitted on Friday. Your bank may credit you later."
+        }
+      ],
+      "shortTitle": "Payment and Billing",
+      "summary": "Which party pays, what the service costs, and how collections, earnings and corrections work.",
+      "filename": "11_EDD_Hub_Payment_Billing_and_Invoicing_Policy.pdf",
+      "title": "Payments billing and invoicing",
+      "sections": [
+        {
+          "heading": "Which arrangement applies",
+          "body": [
+            "Your business’s enrolment and the recorded run determine how the driver is paid. For a direct-payment run, the takeaway pays the driver under their agreed arrangement. For a run recorded under weekly settlement, EDD Hub collects the eligible driver amount as part of the takeaway’s invoice and arranges the driver payout through Stripe. Paying that amount in cash as well would pay it twice. If the route is unclear, contact Support with the run reference before paying. Earlier runs keep their original arrangement and issued invoices keep their original details."
+          ]
+        },
+        {
+          "heading": "Platform tariff",
+          "body": [
+            "The following amounts are the platform fee per qualifying run, according to its number of drops. The driver amount is additional. The subscribed tariff also applies in the launch month.",
+            {
+              "table": [
+                [
+                  "Drops per run",
+                  "Trial or subscribed",
+                  "No subscription"
+                ],
+                [
+                  "1",
+                  "£1.50",
+                  "£2.50"
+                ],
+                [
+                  "2",
+                  "£2.50",
+                  "£3.50"
+                ],
+                [
+                  "3",
+                  "£3.00",
+                  "£4.00"
+                ],
+                [
+                  "4",
+                  "£3.50",
+                  "£4.50"
+                ]
+              ]
+            },
+            "The launch subscription is free for the first 30 days. The advertised continuing pilot subscription is £24.99 per month. The non-subscription plan has no monthly charge. The applicable amount, renewal information and how to change or cancel must be disclosed before enrolment. A due monthly fee is charged once on the first applicable Monday. We hold a charge for review if the free period or a part-month entitlement makes the amount uncertain. Contact Support about your plan before renewal. Changes apply prospectively."
+          ]
+        },
+        {
+          "heading": "Cancellation and corrections",
+          "body": [
+            "The quoted after-arrival compensation, normally £3 before pickup, is earned once by the driver. No ordinary completed-run fee is charged for that cancellation. A food complaint alone does not cancel an earned delivery amount. After pickup, Support determines any adjustment by reference to work undertaken and authorised return instructions."
+          ]
+        },
+        {
+          "heading": "Weekly calculation and collection",
+          "body": [
+            "Where activated, the billing week starts at 06:00 on Monday, UK local time, and closes at 06:00 the following Monday. After close, one collection is requested on the authorised card for the platform charges, eligible driver amounts, due subscription and supported adjustments. A due monthly subscription is included once on the first applicable Monday. The pickup and driver earning may fall in different periods."
+          ]
+        },
+        {
+          "heading": "Authority to charge",
+          "body": [
+            "After approval and enrolment, the takeaway’s authorised cardholder opens Profile → Payment card and completes the Stripe-hosted card setup. The authority covers one variable Monday collection of the disclosed weekly total. No card authority arises merely from registration. The business can withdraw it for future collections through Support. Amounts already owed remain payable. If the issuer requests further authentication, complete it using the secure link or account screen. A confirmed failed collection may pause new runs. Billing records and payment correction remain available."
+          ]
+        },
+        {
+          "heading": "Driver settlement",
+          "body": [
+            "After approval, a driver using weekly settlement opens Profile → Payout bank account, confirms their account password and completes Stripe’s identity and bank checks. We submit eligible payouts on the Friday after the Monday close. Bank processing, holidays or an ineligible payout account can delay receipt. EDD Hub funds eligible driver pay even if the takeaway collection fails. For this pilot the separate card-processing surcharge and the driver payout-processing deduction are both £0. Earnings show gross amounts, authorised adjustments and net pay. A later change requires advance disclosure and any necessary agreement."
+          ]
+        },
+        {
+          "heading": "Invoices and credits",
+          "body": [
+            "Each issued invoice has a stable reference. A later download reproduces its issue details. A correction references the original by credit note or adjustment. A credit and a cash refund must be traceable separately. The calendar-month statement summarises the weekly records without creating a second debt. A filtered driver-fee statement should distinguish money owed, recorded as paid, and actually settled. Earnings and dues screens are records of activity, not accounts on which users may deposit funds.",
+            "Check Billing or Earnings in your account for the current document and status. An invoice being issued, a card collection succeeding, a payout being sent and a bank credit arriving are distinct events. Contact billing@eddhub.co.uk with the reference if anything is missing."
+          ]
+        },
+        {
+          "heading": "Tax and queries",
+          "body": [
+            "The invoice must identify its supplier and the tax treatment applicable to the transaction. No document may be described as a VAT invoice without the necessary status and particulars. Refer a disputed item to Support with the invoice, run and amount. Do not send card or banking credentials.",
+            "The EDD Hub platform fee is distinct from the driver’s delivery remuneration. A weekly earnings statement is not, solely by its description, a VAT self-billing invoice. Each supplier remains responsible for its applicable tax and invoice obligations. Handle a charge dispute, a refund or a failed payout with Support without charging the same run again."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "slug": "driver-safety",
+      "type": "driver_safety",
+      "shortTitle": "Driver Safety",
+      "summary": "Safe collection, fit equipment, food transport and responding to delivery incidents.",
+      "filename": "12_EDD_Hub_Driver_Safety_and_Conduct_Policy.pdf",
+      "title": "Driver safety and conduct",
+      "sections": [
+        {
+          "heading": "Responding safely",
+          "body": [
+            "View, accept, decline or counter only when safely parked. It is acceptable to let an offer expire. Never handle a phone while driving to beat a timer. On a cycle, stop safely before using the app. Route estimates do not override road restrictions, local conditions or your own judgement."
+          ]
+        },
+        {
+          "heading": "Fitness and equipment",
+          "body": [
+            "Use the approved vehicle only while it is lawful, roadworthy, suitable and, where required, insured. Do not work while impaired or too tired to do so safely. Carry a clean, closable insulated bag or bags of adequate size. Separate hot and cold items using a second bag or suitable compartment where necessary. Tell the takeaway before collection if you cannot carry the full order safely."
+          ]
+        },
+        {
+          "heading": "Handover",
+          "body": [
+            "Check the run reference, order count and bag condition. Keep orders identifiable, upright and securely closed. Do not open sealed food or substitute allergen information. Refer packing concerns to the takeaway. Mark arrival, collection and completion at the actual event. A bundle requires an accurate outcome for each drop."
+          ]
+        },
+        {
+          "heading": "Unsafe or failed delivery",
+          "body": [
+            "Use the issue flow if access is unsafe, the customer cannot be reached or an order cannot be delivered. Provide accurate information, follow authorised return instructions and retain only necessary evidence. Avoid photographs of people or inside homes. Never enter an unsafe location to satisfy a timer. Contact emergency services for immediate danger and Support as soon as safe."
+          ]
+        }
+      ]
+    }
+  ]
+}

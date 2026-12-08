@@ -1,0 +1,28 @@
+---
+import LegalDocumentPage from "../../components/LegalDocumentPage.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import edition from "../../data/legal-edition.json";
+import { getLegalDocument } from "../../data/legalDocuments";
+
+export function getStaticPaths() {
+  return edition.documents.map(doc => ({params:{slug:doc.slug},props:{doc}}));
+}
+const { doc } = Astro.props;
+const document = getLegalDocument(doc.slug);
+const contents = doc.sections.map((section,i) => [`s${i+1}`, section.heading] as const);
+---
+<BaseLayout title={doc.title + " | EDD Hub"} description={doc.summary} path={`/legal/${doc.slug}/`}>
+  <main>
+    <LegalDocumentPage document={document} documentCode={`EDD-LEGAL-${doc.id}`} contents={contents}>
+      <p><a href={`/legal-editions/${edition.version}/${doc.slug}.pdf`}>Download this edition as a PDF</a></p>
+      {doc.sections.map((section,i) => (
+        <section id={`s${i+1}`} class="scroll-mt-24">
+          <h2>{i+1}. {section.heading}</h2>
+          {section.body.map(part => typeof part === "string" ? <p>{part}</p> :
+            <div class="overflow-x-auto"><table><thead><tr>{part.table[0].map(cell => <th scope="col">{cell}</th>)}</tr></thead>
+              <tbody>{part.table.slice(1).map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody></table></div>)}
+        </section>
+      ))}
+    </LegalDocumentPage>
+  </main>
+</BaseLayout>

@@ -13,7 +13,7 @@ const launchPoints = [
   "No monthly subscription charge during the first month.",
   "Lower subscribed platform fees apply during the first month.",
   "After the first month, continue at £24.99/month or cancel and use no-subscription pricing.",
-  "Driver payment remains separate and is paid directly by the takeaway."
+  "The run shows how the driver will be paid. Enrolled takeaways pay by weekly card collection."
 ];
 
 const scenarios = [
@@ -45,7 +45,7 @@ const exampleRunItems = [
   "Subscribed platform fee: £1.50",
   "No-subscription platform fee: £2.50",
   "Customer pays the takeaway as normal",
-  "Takeaway pays the driver directly",
+  "Driver pay shown separately",
   "EDD Hub platform fee appears on the takeaway invoice"
 ];
 
@@ -53,7 +53,7 @@ const faqs = [
   {
     question: "Is the first month completely free?",
     answer:
-      "No. The monthly subscription charge is waived for the first month, and lower subscribed platform fees apply. Driver payment remains separate and is paid directly by the takeaway."
+      "No. The monthly subscription charge is waived for the first month, and lower subscribed platform fees apply. The run shows how the driver will be paid. Enrolled takeaways pay by weekly card collection."
   },
   {
     question: "What happens after the first month?",
@@ -63,7 +63,7 @@ const faqs = [
   {
     question: "Who pays the driver?",
     answer:
-      "The takeaway pays the driver directly using its existing arrangement. EDD Hub does not handle driver payouts at launch."
+      "For a weekly-settlement run, EDD Hub collects from the takeaway and submits driver payouts on Friday. For a direct-payment run, the takeaway pays the driver."
   },
   {
     question: "Who sets the driver payment?",
@@ -153,7 +153,7 @@ const faqs = [
       </div>
     </Section>
 
-    <Section title="Platform fee comparison" intro="The driver payment is not included in this table. The takeaway sets and pays the driver payment separately." tone="white">
+    <Section title="Platform fee comparison" intro="The driver payment is not included in this table. The takeaway sets the driver payment for each run." tone="white">
       <p class="mb-3 text-sm font-bold text-[#6e5a4f] md:hidden">Swipe or scroll sideways to compare every fee.</p>
       <div class="glass-panel overflow-x-auto rounded-lg focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2" role="region" aria-label="Platform fee comparison table" tabindex="0">
         <table class="w-full min-w-[720px] border-collapse text-left text-sm">

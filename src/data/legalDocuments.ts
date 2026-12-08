@@ -1,58 +1,20 @@
-export const legalDocuments = [
-  {
-    title: "Driver terms and conditions",
-    slug: "driver-terms",
-    category: "core-terms",
-    summary:
-      "Terms applying to approved independent drivers using EDD Hub.",
-    version: "Version 1.1",
-    effectiveDate: "29 June 2026",
-    contactEmail: "support@eddhub.co.uk",
-    classification: "PUBLIC"
-  },
-  {
-    title: "Takeaway and restaurant terms and conditions",
-    slug: "takeaway-terms",
-    category: "core-terms",
-    summary:
-      "Terms applying to approved takeaway and restaurant accounts using EDD Hub.",
-    version: "Version 1.2",
-    effectiveDate: "29 June 2026",
-    contactEmail: "support@eddhub.co.uk",
-    classification: "PUBLIC"
-  },
-  {
-    title: "Privacy notice",
-    slug: "privacy-notice",
-    category: "privacy-data",
-    summary:
-      "How EDD Hub collects, uses, stores and shares personal data.",
-    version: "Version 1.1",
-    effectiveDate: "29 June 2026",
-    contactEmail: "privacy@eddhub.co.uk",
-    classification: "PUBLIC"
-  },
-  {
-    title: "Cookie notice",
-    slug: "cookie-notice",
-    category: "privacy-data",
-    summary:
-      "Cookies, local storage and similar technologies used by EDD Hub.",
-    version: "Version 1.1",
-    effectiveDate: "29 June 2026",
-    contactEmail: "privacy@eddhub.co.uk",
-    classification: "PUBLIC"
-  }
-] as const;
+import edition from "./legal-edition.json";
 
+const privacyIds = new Set(["03","04","07","10"]);
+export const legalDocuments = edition.documents.map(doc => ({
+  title: doc.title, slug: doc.slug, category: privacyIds.has(doc.id) ? "privacy-data" : "core-terms",
+  summary: doc.summary, version: "Version " + edition.version, effectiveDate: edition.editionDate,
+  contactEmail: privacyIds.has(doc.id) ? "privacy@eddhub.co.uk" : "support@eddhub.co.uk",
+  classification: "PUBLIC"
+}));
 export const accountDeletionResource = {
   title: "Account deletion",
   slug: "account-deletion",
   category: "privacy-data",
   summary:
     "How EDD Hub Driver and EDD Hub Takeaway users can request account and associated personal data deletion.",
-  version: "Policy version 1.0",
-  effectiveDate: "8 June 2026",
+  version: "Request procedure",
+  effectiveDate: edition.editionDate,
   contactEmail: "privacy@eddhub.co.uk",
   classification: "PUBLIC"
 } as const;
