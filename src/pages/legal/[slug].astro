@@ -3,6 +3,7 @@ import LegalDocumentPage from "../../components/LegalDocumentPage.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import edition from "../../data/legal-edition.json";
 import { getLegalDocument } from "../../data/legalDocuments";
+import { currentPaymentText, paymentUpdateSlugs } from "../../data/payment-pilot-update";
 
 export function getStaticPaths() {
   return edition.documents.map(doc => ({params:{slug:doc.slug},props:{doc}}));
@@ -10,7 +11,9 @@ export function getStaticPaths() {
 const { doc } = Astro.props;
 const document = getLegalDocument(doc.slug);
 const hasReadingUpdate = ["privacy-notice", "order-slips"].includes(doc.slug);
-const sections = doc.sections.map(section => {
+const hasPaymentUpdate = paymentUpdateSlugs.includes(doc.slug);
+const sections = doc.sections.map(original => {
+  const section = hasPaymentUpdate ? { ...original, body: original.body.map(part => typeof part === "string" ? currentPaymentText(part) : part) } : original;
   if (doc.slug !== "privacy-notice" || section.heading !== "Image reading and human review") return section;
   return { ...section, body: [
     "When you enable Document reading, EDD Hub may send your selected document or attached order slip to OpenAI to suggest entries. A Driver document may include your name, address, licence number, vehicle details and expiry dates. A Takeaway slip may include the customer’s address, telephone number, order reference and delivery notes. Only share material you are authorised to use. Remove unrelated information such as payment details or other customers’ orders.",
@@ -30,7 +33,8 @@ const contents = doc.sections.map((section,i) => [`s${i+1}`, section.heading] as
           <p><a href="/legal-updates/2026-12-08/document-reading.html">Read the 8 December 2026 supplement</a> · <a href="/legal-updates/2026-12-08/document-reading.pdf">Download the supplement (PDF)</a></p>
         </aside>
       )}
-      <p><a href={`/legal-editions/${edition.version}/${doc.slug}.pdf`}>{hasReadingUpdate ? "Download the original edition 2.0 (PDF)" : "Download this edition as a PDF"}</a></p>
+      {hasPaymentUpdate && <aside aria-label="Payment setup update"><h2>How pilot payments work</h2><p>An approved takeaway can set up its own card. When a driver enters bank details in the app, EDD Hub receives them and sends them to Stripe. A weekly statement can need manual settlement.</p><p><a href="/legal-updates/2026-12-09/payment-setup.html">Read the payment and bank privacy update of 9 December 2026</a></p></aside>}
+      <p><a href={`/legal-editions/${edition.version}/${doc.slug}.pdf`}>{hasPaymentUpdate || hasReadingUpdate ? "Download the original edition 2.0 (PDF)" : "Download this edition as a PDF"}</a></p>
       {sections.map((section,i) => (
         <section id={`s${i+1}`} class="scroll-mt-24">
           <h2>{i+1}. {section.heading}</h2>
