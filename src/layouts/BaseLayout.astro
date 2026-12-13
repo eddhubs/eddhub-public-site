@@ -1,5 +1,6 @@
 ---
 import Header from "../components/Header.astro";
+import CookieChoices from "../components/CookieChoices.astro";
 import Footer from "../components/Footer.astro";
 import { canonicalUrl, site } from "../data/site";
 import "../styles/global.css";
@@ -42,9 +43,6 @@ const structuredData = {
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#601d1d" />
     <link rel="canonical" href={canonical} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=mascot1" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=mascot1" />
@@ -73,6 +71,7 @@ const structuredData = {
       <slot />
     </div>
     <Footer />
+    <CookieChoices />
     <script>
       const scrollToCurrentHash = () => {
         if (!window.location.hash) return;

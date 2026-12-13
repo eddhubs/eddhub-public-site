@@ -19,6 +19,7 @@ import { site } from "../data/site";
     </div>
     <nav aria-label="Footer navigation" class="grid grid-cols-1 gap-2 sm:grid-cols-2">
       {footerLinks.map((link) => <a class="rounded-lg px-2 py-1.5 text-sm font-bold text-[#5d4c43] transition hover:bg-[#fffaf3]/70 hover:text-[#601d1d] hover:shadow-[inset_0_0_0_1px_rgba(169,124,80,0.16)]" href={link.href}>{link.label}</a>)}
+      <button type="button" hidden data-cookie-settings class="rounded-lg px-2 py-1.5 text-left text-sm font-bold text-[#5d4c43] underline underline-offset-4">Cookie settings</button>
     </nav>
   </div>
   <div class="border-t border-[#a97c50]/18 bg-[#3b1014] px-4 py-4 text-center text-xs font-bold text-[#f4d9b2]">
