@@ -23,3 +23,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local-only preview and Worker settings
+.dev.vars
+.dev.vars.*
+.env.local
+.env.*.local
+*.sqlite
+*.sqlite-*

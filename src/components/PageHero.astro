@@ -1,133 +1,37 @@
 ---
-import Button from "./Button.astro";
-
-type MascotKey = "driver" | "takeaway";
-type HeroMascot = "none" | MascotKey | "both";
-
+import Mark from "./Mark.astro";
 interface Props {
-  eyebrow?: string;
   title: string;
   intro: string;
+  eyebrow?: string;
   note?: string;
   primaryLabel?: string;
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
-  mascot?: HeroMascot;
+  mascot?: string;
 }
-
-const {
-  eyebrow,
-  title,
-  intro,
-  note,
-  primaryLabel,
-  primaryHref,
-  secondaryLabel,
-  secondaryHref,
-  mascot = "none"
-} = Astro.props;
-
-const hasActions = Boolean((primaryLabel && primaryHref) || (secondaryLabel && secondaryHref));
-const mascotAssets: Record<MascotKey, { height: number; src: string; width: number }> = {
-  driver: {
-    height: 354,
-    src: "/images/brand/edd-mascot-driver.png",
-    width: 406
-  },
-  takeaway: {
-    height: 905,
-    src: "/images/brand/edd-mascot-takeaway.png",
-    width: 905
-  }
-};
-const selectedMascots: MascotKey[] =
-  mascot === "both" ? ["takeaway", "driver"] : mascot === "none" ? [] : [mascot];
-const hasMascot = selectedMascots.length > 0;
-const isMascotPair = selectedMascots.length > 1;
-const singleMascot = selectedMascots[0];
+const { title, intro, eyebrow, note, primaryLabel, primaryHref, secondaryLabel, secondaryHref } = Astro.props;
 ---
 
-<section class="premium-hero" data-hero>
-  <div
-    class:list={[
-      "hero-inner mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8",
-      {
-        "hero-inner--with-mascot": hasMascot,
-        "hero-inner--with-pair": selectedMascots.length > 1
-      }
-    ]}
-  >
-    {
-      hasMascot ? (
-        isMascotPair ? (
-          <div class="hero-mascot-pair" aria-hidden="true">
-            {
-              selectedMascots.map((mascotKey) => {
-                const asset = mascotAssets[mascotKey];
-                return (
-                  <div class:list={["hero-mascot", `hero-mascot--${mascotKey}`]}>
-                    <img
-                      alt=""
-                      class:list={["hero-mascot__image", `hero-mascot__image--${mascotKey}`]}
-                      decoding="async"
-                      fetchpriority="high"
-                      height={asset.height}
-                      loading="eager"
-                      src={asset.src}
-                      width={asset.width}
-                    />
-                  </div>
-                );
-              })
-            }
-          </div>
-        ) : (
-          <div class:list={["hero-mascot", singleMascot ? `hero-mascot--${singleMascot}` : "", "hero-mascot--single"]} aria-hidden="true">
-            {
-              selectedMascots.map((mascotKey) => {
-                const asset = mascotAssets[mascotKey];
-                return (
-                  <img
-                    alt=""
-                    class:list={["hero-mascot__image", `hero-mascot__image--${mascotKey}`]}
-                    decoding="async"
-                    fetchpriority="high"
-                    height={asset.height}
-                    loading="eager"
-                    src={asset.src}
-                    width={asset.width}
-                  />
-                );
-              })
-            }
-          </div>
-        )
-      ) : null
-    }
-    <div class="hero-copy">
-      {eyebrow ? <p class="hero-eyebrow mt-5 text-sm font-extrabold uppercase tracking-[0.12em] text-[#a96f40]">{eyebrow}</p> : null}
-      <h1 class="hero-title mt-4 max-w-4xl text-[2.35rem] font-extrabold leading-[1.08] text-[#601d1d] sm:text-5xl lg:text-6xl">
-        {title}
-      </h1>
-      <p class="hero-intro mt-5 max-w-2xl text-base leading-7 text-[#5d4c43] sm:text-lg">
-        {intro}
-      </p>
-      {
-        hasActions ? (
-          <div class="hero-actions mt-7 flex flex-col gap-3 sm:flex-row">
-            {primaryLabel && primaryHref ? <Button href={primaryHref} class="hero-action hero-action--primary">{primaryLabel}</Button> : null}
-            {secondaryLabel && secondaryHref ? <Button href={secondaryHref} variant="secondary" class="hero-action hero-action--secondary">{secondaryLabel}</Button> : null}
-          </div>
-        ) : null
-      }
-      {
-        note ? (
-          <p class="hero-note mt-6 max-w-2xl rounded-lg border border-[#fbb040]/34 bg-[#fffaf3]/76 px-4 py-3 text-sm font-extrabold leading-6 text-[#601d1d] shadow-[0_14px_32px_rgba(48,29,20,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur">
-            {note}
-          </p>
-        ) : null
-      }
-    </div>
+<section class="paper-head">
+  <div class="wrap">
+    {eyebrow && <span class="overline">{eyebrow}</span>}
+    <h1>{title}</h1>
+    <p>{intro}</p>
+    {note && <p>{note}</p>}
+    {primaryHref && primaryLabel && (
+      <div class="actions">
+        <a class="pill red" href={primaryHref}>
+          {primaryLabel}
+          <Mark name="arrow" size={18} />
+        </a>
+        {secondaryHref && secondaryLabel && (
+          <a class="pill outline" href={secondaryHref}>
+            {secondaryLabel}
+          </a>
+        )}
+      </div>
+    )}
   </div>
 </section>

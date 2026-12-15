@@ -1,0 +1,204 @@
+---
+/* The original logo contains a high resolution version of EDD above the wordmark. */
+const tenements = [
+  [42, 310, 75],
+  [114, 270, 72],
+  [181, 298, 88],
+  [427, 263, 92],
+  [515, 275, 56],
+  [640, 210, 80],
+];
+---
+
+<svg
+  class="scene"
+  viewBox="0 0 740 585"
+  aria-hidden="true"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <defs>
+    <pattern id="dots" width="8" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <circle cx="2" cy="2" r="1.1" fill="#e69226" />
+    </pattern>
+    <clipPath id="scooter">
+      <rect x="129" y="38" width="540" height="451" />
+    </clipPath>
+    <path id="cloud" d="M0 29h108c-1-10-9-15-18-13C83-6 47-6 41 17c-6-8-22-7-23 5C9 21 3 24 0 29Z" />
+    <g id="window">
+      <path d="M0 0h11v21H0zM0 8h11M5 0v21M-2 22h15" />
+    </g>
+    <g id="plant">
+      <path d="M0 0q-25-25-6-20l8 10c-6-44 18-40 10-9q23-24 16-7L15-1" fill="#f4bb56" />
+      <path d="M-5-1H24l-4 20H0z" fill="#ffedbf" />
+    </g>
+  </defs>
+  <circle cx="381" cy="279" r="242" fill="#ffbf42" />
+  <path d="M153 359A242 242 0 0 1 486 61Q205 47 153 359" fill="url(#dots)" />
+  <g class="clouds" fill="#fff9eb" stroke="#da933e" stroke-width="2.4">
+    <use href="#cloud" transform="translate(78 137) scale(1.08)" />
+    <use href="#cloud" transform="translate(552 143) scale(.85)" />
+    <path d="M61 182h39m30 0h12m476 0h62m-50 8h15M40 279h25" />
+  </g>
+  <path d="M16 375Q53 315 99 338Q155 248 262 327Q386 249 450 316L657 266L711 434H20Z" fill="#ffe3a1" />
+  <g stroke="#bd6d39" stroke-width="2" fill="#fff2d5">
+    <g stroke="#d39254">
+      {tenements.map(([x, y, w]) => (
+        <g transform={"translate(" + x + " " + y + ")"}>
+          <path d={"M0 0h" + w + "V" + (425 - y) + "H0z"} />
+          <path d={"M-4 0l13-28h" + (w - 19) + "l14 28z"} fill="#f9ca82" />
+          <path d="M14-18v-24h10v24M12-42h14M39-1v-20l9-8 8 8v20" />
+          {[0, 1, 2].map((i) => (
+            <g transform={"translate(" + (10 + 20 * i) + " 14)"}>
+              <use href="#window" />
+              <use href="#window" y="37" />
+              <use href="#window" y="75" />
+            </g>
+          ))}
+        </g>
+      ))}
+    </g>
+    <g transform="translate(107 204)">
+      <path d="M0 208V65h65v144M-4 65v-9h74v9z" />
+      <path fill="#f2b568" d="M-2 56L32 2l35 54z" />
+      <path d="M32 5v-21m0 0 19 6-19 4" fill="#dd6634" />
+      <circle cx="32" cy="85" r="13" />
+      <path d="M32 75v10l6 3M-3 105h72M9 152v-25a6 6 0 0 1 12 0v25m17 0v-25a6 6 0 0 1 12 0v25" />
+    </g>
+    <g transform="translate(546 187)">
+      <path d="M6 230V56h148v174z" fill="#ffedc1" />
+      <path d="M6 56V20L38 0h83l33 20v36" fill="#f9d18a" />
+      <path d="M13 22h134M41 9h76M42 22v34M118 22v34" />
+      <path d="M0 49h161v38H0z" fill="#fff4d7" />
+      <text
+        x="81"
+        y="75"
+        text-anchor="middle"
+        fill="#ac4f2a"
+        stroke="none"
+        style="font:800 21px var(--display);letter-spacing:1px"
+      >
+        TAKEAWAY
+      </text>
+      <path d="M18 130h76v69H18zm88 0h36v97h-36zM22 164h68m-34-34v69M7 209h90M114 181v8" fill="#ffdc8d" />
+      <path d="M120 143h12v28h-12zm-88 4-5 8m11-4-4 6m52 15-7 11" />
+      {Array.from({ length: 9 }, (_, i) => (
+        <path
+          transform={"translate(" + (i * 20 - 10) + " 87)"}
+          d={"M" + (10 - i * 2) + " 0h18L20 26q-9 19-20 0Z"}
+          fill={i % 2 ? "#fff0c6" : "#e57042"}
+        />
+      ))}
+      <path d="M-10 113h180" />
+      <use href="#plant" x="142" y="215" />
+    </g>
+    <path d="M20 409q-18-30 17-30 4-40 32-18-4-62 33-23 22-1 18 33 52-3 44 47" fill="#ffc75c" />
+    <path d="M49 409l-8-15m32 1 9-13m-7-12 6-9m-13 43 8-1" />
+    <path d="M18 421h707M50 431h375m50 0h204" />
+  </g>
+  <g class="birds" stroke="#762817" stroke-width="3.5">
+    <path d="M181 88q11-2 15 6 3-10 13-12M216 68q7-1 10 5 2-8 9-10M657 151q8-1 11 6 4-8 11-9" />
+  </g>
+  <ellipse cx="392" cy="480" rx="277" ry="16" fill="#efa139" opacity=".42" />
+  <path
+    d="M85 479h593m-549 12h73m443-32h66M31 456h105m-84 9h30m92 41h95m325-9h69"
+    stroke="#762817"
+    stroke-width="3.5"
+  />
+  <g class="rider" clip-path="url(#scooter)">
+    <image href="/images/brand/edd-logo-full.png" x="62" y="46" width="724" height="724" />
+  </g>
+  <g class="zoom-lines" stroke="#722017" stroke-width="5">
+    <path d="M83 211h55m-77 12h65m-18 86h27m-65 84h111m-91 16h61m-9-76h87" />
+    <path d="M212 141l-23-9m27-6-19-20m25 8-6-25M573 226l30-7m-38-6 19-18m-6 46 30 4" />
+  </g>
+  <g class="hello">
+    <path
+      d="M394 124q26-9 31-30c-14-42 21-74 99-78 60-4 108 18 108 51q2 52-107 59c-40 3-64-5-79-12q-29 19-52 10Z"
+      fill="#542019"
+      stroke="#542019"
+      stroke-width="4"
+    />
+    <path
+      d="M391 117q26-9 31-30c-14-42 21-74 99-78 60-4 108 18 108 51q2 52-107 59c-40 3-64-5-79-12q-29 19-52 10Z"
+      fill="#fffdf5"
+      stroke="#542019"
+      stroke-width="4"
+    />
+    <text
+      transform="translate(524 78) rotate(-5)"
+      fill="#542019"
+      text-anchor="middle"
+      style="font:700 42px var(--script)"
+    >
+      Hi, I’m EDD!
+    </text>
+    <path d="M643 36l16-13m-10 26 26-4m-24 17 17 7" fill="none" stroke="#b32d21" stroke-width="5" />
+  </g>
+  <g fill="#ffe6b4">
+    <path d="M204 520h99l-23 8H172zM444 520h104l28 8H466zM43 520h39l-38 8H15zM658 520h41l28 8h-33z" />
+  </g>
+</svg>
+<style>
+  .scene {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    display: block;
+  }
+  .rider,
+  .hello,
+  .zoom-lines {
+    transform-box: fill-box;
+    transform-origin: 50% 80%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rider {
+      animation:
+        ride 0.86s cubic-bezier(0.18, 0.85, 0.35, 1) both,
+        hop 0.76s ease-in-out 1s 4;
+    }
+    .hello {
+      animation: pop 0.48s cubic-bezier(0.22, 1.4, 0.53, 1) 0.65s both;
+    }
+    .clouds {
+      animation: drift 4s ease-out both;
+    }
+    .zoom-lines {
+      animation: rush 0.67s ease-in-out 6 alternate;
+    }
+    @keyframes ride {
+      from {
+        opacity: 0;
+        transform: translateX(-65px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @keyframes hop {
+      50% {
+        transform: translateY(-3px) rotate(-0.5deg);
+      }
+    }
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(0.66) rotate(7deg);
+      }
+    }
+    @keyframes drift {
+      from {
+        transform: translateX(16px);
+      }
+    }
+    @keyframes rush {
+      from {
+        transform: translateX(-9px);
+        opacity: 0.65;
+      }
+    }
+  }
+</style>

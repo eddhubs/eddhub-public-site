@@ -26,6 +26,15 @@ const contents = doc.sections.map((section,i) => [`s${i+1}`, section.heading] as
 <BaseLayout title={doc.title + " | EDD Hub"} description={doc.summary} path={`/legal/${doc.slug}/`}>
   <main>
     <LegalDocumentPage document={document} documentCode={`EDD-LEGAL-${doc.id}`} contents={contents}>
+      {doc.slug==="cookie-notice" && <aside id="website-storage" aria-label="Website cookie settings">
+        <h2>Website cookie choices</h2>
+        <p>We remember your choice in this browser for up to 180 days. If you accept optional storage, the calculator can remember your monthly order count, average order value and comparison rate here. It never sends your figures to EDD Hub. Rejecting optional storage clears saved figures. You can change your choice using Cookie settings in the footer. If your browser blocks storage, the calculator still works.</p>
+      </aside>}
+      {doc.slug==="privacy-notice" && <aside id="website-chat" aria-label="Ask EDD privacy">
+        <h2>Website chat with EDD</h2>
+        <p>EDD matches your question to prepared answers about EDD Hub. Authorised staff may review your question, the answer, its topic and time with a random conversation reference to identify gaps in our guidance. The website review inbox shows the last 30 days. Older entries are removed on the next chat or inbox visit.</p>
+        <p>Do not include names, addresses, payment details, documents or information from a delivery. We try to remove obvious personal details, but cannot catch everything. Starting a new chat clears the conversation on screen. It does not delete the team’s copy. Opening enquiries does not send your conversation. For privacy requests, see the contact details below.</p>
+      </aside>}
       {hasReadingUpdate && (
         <aside aria-label="Privacy update">
           <h2>Optional document reading</h2>

@@ -1,0 +1,131 @@
+---
+import Mark from "./Mark.astro";
+const { start = "takeaway" } = Astro.props;
+const flow = {
+  takeaway: [
+    [
+      "Snap the slip.",
+      "Photograph the order. With slip scanning on, AI suggests the delivery details. You can also type details in. Attach any slip the app asks for.",
+    ],
+    [
+      "Check the details.",
+      "Check the address and notes, correct any mistakes and set the driver’s pay. Bundle up to four drops in one run.",
+    ],
+    [
+      "Send to local drivers.",
+      "Available drivers see your offer. For eligible weekly runs, EDD collects driver pay and fees by card and arranges the payout.",
+    ],
+  ],
+  driver: [
+    [
+      "See the fee upfront.",
+      "Check the route and pay before you decide. Accept the posted price, pass, or bid for more when Counter-offer is available.",
+    ],
+    [
+      "Name your price.",
+      "Send a private bid with your total and pickup time. You can miss the job if another driver takes the posted price.",
+    ],
+    [
+      "Wait for the nod.",
+      "If nobody accepts the original price, the takeaway can pick a bid. If yours is chosen, confirm in the app before time runs out.",
+    ],
+  ],
+};
+---
+
+<section class="story" id="how-it-works">
+  <div class="wrap">
+    <div class="chapter">
+      <h2>How it works</h2>
+      <div class="switch" role="group" aria-label="Show steps for">
+        <button type="button" data-role="takeaway" aria-pressed={start === "takeaway"}>
+          Takeaways
+        </button>
+        <button type="button" data-role="driver" aria-pressed={start === "driver"}>
+          Drivers
+        </button>
+      </div>
+    </div>
+    {Object.entries(flow).map(([role, steps]) => (
+      <div data-story={role} hidden={start !== role} class="steps">
+        <div class="example" data-frame="0" aria-hidden="true">
+          <div class="scribble">{role === "takeaway" ? "Snap, check, send!" : "Your call, driver!"}</div>
+          <div class="receipt">
+            <div class="sample-line">
+              <Mark name={role === "takeaway" ? "shop" : "helmet"} size={30} />
+              <b>{role === "takeaway" ? "THE BURGER BAR" : "LOCAL RUN"}</b>
+            </div>
+            <div class="sample-line">
+              <span>Perth · 1 drop</span>
+              <span>#042</span>
+            </div>
+            <div class="dashes"></div>
+            {role === "takeaway" ? (
+              <>
+                <p>2 × Cheeseburger</p>
+                <p>1 × Large fries</p>
+                <p>1 × Lemonade</p>
+              </>
+            ) : (
+              <>
+                <p>Pickup · High Street</p>
+                <p>1 drop · 2.1 miles</p>
+                <p>Ready in 10 min</p>
+              </>
+            )}
+            <div class="dashes"></div>
+            <div class="sample-line">
+              <strong>{role === "takeaway" ? "Driver offer" : "Offered pay"}</strong>
+              <strong>£5.00</strong>
+            </div>
+            <div class="scan"></div>
+          </div>
+          <div class="stamp">
+            <Mark name="check" />
+            <span>{role === "takeaway" ? "Checked" : "Bid £5.50"}</span>
+            <span>{role === "takeaway" ? "Run sent" : "Confirm?"}</span>
+          </div>
+          <small>Example run</small>
+        </div>
+        <div class="each">
+          {steps.map(([title, detail], i) => (
+            <button type="button" aria-pressed={i === 0} class="step">
+              <span class="numeral">{i + 1}</span>
+              <span>
+                <strong>{title}</strong>
+                <span>{detail}</span>
+              </span>
+            </button>
+          ))}
+          <a class="text-link" href={role === "takeaway" ? "/for-takeaways/" : "/for-drivers/"}>
+            {role === "takeaway" ? "Explore takeaway tools" : "Try a practice bid"}{" "}
+            <Mark name="arrow" size={20} />
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  document.querySelectorAll(".story").forEach((section) => {
+    const switches = section.querySelectorAll<HTMLButtonElement>("[data-role]");
+    const stories = section.querySelectorAll<HTMLElement>("[data-story]");
+    switches.forEach(
+      (button) =>
+        (button.onclick = () => {
+          switches.forEach((t) => t.setAttribute("aria-pressed", String(t === button)));
+          stories.forEach((s) => (s.hidden = s.dataset.story !== button.dataset.role));
+        }),
+    );
+    stories.forEach((s) => {
+      const steps = s.querySelectorAll<HTMLButtonElement>(".step");
+      steps.forEach(
+        (btn, i) =>
+          (btn.onclick = () => {
+            steps.forEach((t) => t.setAttribute("aria-pressed", String(t === btn)));
+            s.querySelector<HTMLElement>(".example")!.dataset.frame = String(i);
+          }),
+      );
+    });
+  });
+</script>

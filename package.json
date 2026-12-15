@@ -9,17 +9,28 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
+    "postbuild": "node scripts/prepare-worker.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "review": "node scripts/preview.mjs",
+    "test": "node --test scripts/website.test.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "check:worker": "node scripts/check-worker.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.0.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
     "@tailwindcss/vite": "^4.3.1",
     "astro": "^7.0.3",
     "tailwindcss": "^4.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@axe-core/playwright": "^4.14.1",
+    "miniflare": "4.20260625.0",
+    "playwright-core": "^1.66.0",
     "typescript": "^6.0.3"
   }
 }

@@ -1,116 +1,84 @@
 ---
-import Button from "./Button.astro";
+import Mark from "./Mark.astro";
 import { navLinks } from "../data/nav";
-
-const normalisePath = (path: string) => path === "/" ? path : path.replace(/\/$/, "");
-const currentPath = normalisePath(Astro.url.pathname);
-const isCurrent = (href: string) => currentPath === normalisePath(href);
+const links = [...navLinks.slice(0, 4), { href: "/faqs", label: "FAQs" }];
+const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
-<header class="site-header glass-panel sticky top-0 z-50 border-x-0 border-t-0 bg-[#fffaf3]/76 shadow-[0_14px_38px_rgba(48,29,20,0.08)]">
-  <div class="site-header__inner mx-auto flex min-h-18 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-    <a class="flex min-w-0 items-center gap-3" href="/" aria-label="EDD Hub home">
-      <img src="/images/brand/edd-logo-text.png" alt="EDD Hub" class="site-logo h-10 w-auto max-w-[8.5rem]" decoding="async" fetchpriority="high" height="400" width="800" />
+<div class="bonus-bar">
+  <a href="/perth-driver-launch-bonus/">
+    <Mark name="gift" size={18} />
+    <strong>£50 Perth driver bonus</strong>
+    <span>First 20 to qualify · 10 eligible runs</span>
+    <b>
+      See the deal <Mark name="arrow" size={17} />
+    </b>
+  </a>
+  <a href="/perth-driver-launch-bonus/terms/">Terms</a>
+</div>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a href="/" class="wordmark" aria-label="EDD Hub home">
+      <img src="/images/brand/edd-logo-text.png" alt="EDD Hub" width="800" height="400" />
     </a>
-
-    <nav aria-label="Primary navigation" class="site-nav hidden items-center gap-1 lg:flex">
-      {navLinks.map((link) => (
-        <a
-          aria-current={isCurrent(link.href) ? "page" : undefined}
-          class:list={[
-            "site-nav__link rounded-lg px-3 py-2 text-sm font-bold text-[#4a3731] transition hover:bg-[#fffaf3]/80 hover:text-[#601d1d] hover:shadow-[inset_0_0_0_1px_rgba(169,124,80,0.18),0_8px_18px_rgba(48,29,20,0.06)]",
-            isCurrent(link.href) ? "bg-[#fffaf3]/84 text-[#601d1d] shadow-[inset_0_-2px_0_#fbb040]" : ""
-          ]}
-          href={link.href}
-        >
+    <nav aria-label="Main" class="main-nav">
+      {links.map((link) => (
+        <a href={link.href + "/"} aria-current={here === link.href ? "page" : undefined}>
           {link.label}
         </a>
       ))}
     </nav>
-
-    <div class="hidden items-center gap-2 lg:flex">
-      <Button href="/contact#general-enquiry" variant="primary" class="header-cta min-h-10 px-4 py-2">Contact EDD Hub</Button>
-    </div>
-
-    <div class="flex items-center gap-2 lg:hidden">
-      <Button href="/contact#general-enquiry" variant="primary" class="header-cta min-h-10 px-3 py-2 text-xs sm:text-sm">Contact</Button>
-      <button
-        id="site-menu-toggle"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-        aria-haspopup="true"
-        aria-label="Open navigation menu"
-        class="site-menu-toggle inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#a97c50]/25 bg-[#fffaf3]/78 text-[#601d1d] shadow-[0_10px_22px_rgba(48,29,20,0.08),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur transition hover:border-[#fbb040]/55"
-        type="button"
-      >
-        <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M4 7h16" />
-          <path d="M4 12h16" />
-          <path d="M4 17h16" />
-        </svg>
+    <div class="head-actions">
+      <a class="login" href="https://eddhub.app/login">
+        Log in
+      </a>
+      <a class="pill red compact" href="/contact/">
+        Get in touch <Mark name="up" size={17} />
+      </a>
+      <button type="button" id="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+        <Mark name="menu" />
+        <Mark name="close" />
       </button>
     </div>
   </div>
-
-  <div id="mobile-menu" class="site-mobile-menu glass-panel border-x-0 border-b-0 px-4 py-4 shadow-[0_18px_38px_rgba(96,29,29,0.12)] lg:hidden" hidden>
-    <nav aria-label="Mobile navigation" class="mx-auto grid max-w-6xl gap-2">
-      {navLinks.map((link) => (
-        <a
-          aria-current={isCurrent(link.href) ? "page" : undefined}
-          class:list={[
-            "site-mobile-link rounded-lg px-3 py-3 text-sm font-extrabold text-[#4a3731] transition hover:bg-[#f6f1e8] hover:text-[#601d1d]",
-            isCurrent(link.href) ? "bg-[#fff0cc]/64 text-[#601d1d] shadow-[inset_3px_0_0_#fbb040]" : ""
-          ]}
-          href={link.href}
-        >
-          {link.label}
-        </a>
-      ))}
-    </nav>
-  </div>
+  <nav id="menu" aria-label="Mobile" hidden>
+    {[...links, navLinks[4], navLinks[5], { href: "/contact", label: "Enquiries" }].map((link) => (
+      <a href={link.href + "/"}>
+        {link.label}
+        <Mark name="arrow" />
+      </a>
+    ))}
+    <button type="button" id="menu-chat">
+      Ask EDD <Mark name="chat" />
+    </button>
+    <a href="https://eddhub.app/login">
+      Log in to EDD Hub <Mark name="up" />
+    </a>
+  </nav>
 </header>
-
 <script>
-  const toggle = document.getElementById("site-menu-toggle");
-  const menu = document.getElementById("mobile-menu");
-  const menuLinks = Array.from(menu?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
-
-  const closeMenu = ({ restoreFocus = false } = {}) => {
-    toggle?.setAttribute("aria-expanded", "false");
-    toggle?.setAttribute("aria-label", "Open navigation menu");
-
-    if (menu) {
-      menu.hidden = true;
-    }
-
-    if (restoreFocus) {
-      toggle?.focus();
-    }
+  const menu = document.querySelector<HTMLElement>("#menu")!;
+  const toggle = document.querySelector<HTMLButtonElement>("#menu-btn")!;
+  function setMenu(open: boolean) {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.hidden = !open;
+  }
+  document.getElementById("menu-chat")!.onclick = () => {
+    setMenu(false);
+    document.querySelector<HTMLButtonElement>(".ask-edd")!.click();
   };
-
-  toggle?.addEventListener("click", () => {
-    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
-    if (isExpanded) {
-      closeMenu();
-      return;
-    }
-
-    toggle.setAttribute("aria-expanded", "true");
-    toggle.setAttribute("aria-label", "Close navigation menu");
-
-    if (menu) menu.hidden = false;
-    menuLinks[0]?.focus();
-  });
-
-  menuLinks.forEach((link) => link.addEventListener("click", () => closeMenu()));
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
-      closeMenu({ restoreFocus: true });
+  toggle.onclick = () => setMenu(Boolean(menu.hidden));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) {
+      setMenu(false);
+      toggle.focus();
     }
   });
-
-  window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
-    if (event.matches) closeMenu();
-  });
+  for (const event of ["focusin", "click"])
+    document.addEventListener(event, (e) => {
+      if (!menu.hidden && e.target instanceof Node && !toggle.contains(e.target) && !menu.contains(e.target))
+        setMenu(false);
+    });
+  matchMedia("(min-width: 980px)").addEventListener("change", () => setMenu(false));
 </script>

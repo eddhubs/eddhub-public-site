@@ -1,0 +1,355 @@
+---
+import "../styles/global.css";
+import Mark from "../components/Mark.astro";
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Ask EDD · Conversation review</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <img src="/images/brand/edd-logo-text.png" width="116" height="58" alt="EDD Hub" />
+        <div>
+          <span class="overline">Private · Website</span>
+          <h1>Ask EDD inbox</h1>
+        </div>
+        <button type="button" id="lock" hidden>
+          Lock
+        </button>
+      </header>
+      <form id="unlock">
+        <h2>Conversation review</h2>
+        <label>
+          Reviewer access key
+          <input name="key" type="password" autocomplete="off" required maxlength="480" />
+        </label>
+        <button class="pill red" type="submit">
+          Open inbox <Mark name="arrow" size={18} />
+        </button>
+      </form>
+      <p role="status" id="status"></p>
+      <section id="review" hidden>
+        <div class="tools">
+          <label>
+            Find questions
+            <input id="search" type="search" placeholder="Search loaded chats…" autocomplete="off" />
+          </label>
+          <label>
+            Outcome
+            <select id="filter">
+              <option value="">All outcomes</option>
+              <option value="enquiry">Needs an answer</option>
+              <option value="answered">Answered</option>
+              <option value="off-topic">Outside EDD Hub</option>
+              <option value="private">Private details</option>
+            </select>
+          </label>
+          <button id="refresh" type="button">
+            Refresh
+          </button>
+        </div>
+        <div id="counts"></div>
+        <div id="topics"></div>
+        <div id="threads"></div>
+        <button id="more" type="button" hidden>
+          Load older messages
+        </button>
+      </section>
+    </main>
+    <script>
+      type Row = {
+        id: number;
+        created_at: number;
+        thread: string;
+        question: string;
+        answer: string;
+        kind: string;
+        topic: string;
+      };
+      const byId = (id: string) => document.getElementById(id)!;
+      const auth = byId("unlock") as HTMLFormElement;
+      const keyInput = auth.elements.namedItem("key") as HTMLInputElement;
+      const filter = byId("filter") as HTMLSelectElement;
+      const search = byId("search") as HTMLInputElement;
+      const list = byId("threads"),
+        topics = byId("topics");
+      const status = byId("status");
+      const more = byId("more") as HTMLButtonElement;
+      const refresh = byId("refresh") as HTMLButtonElement;
+      const preview = document.documentElement.hasAttribute("data-local-inbox");
+      let rows: Row[] = [],
+        key = "",
+        active = "",
+        generation = 0;
+      function add(parent: HTMLElement, tag: string, text: string, css = "") {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        el.className = css;
+        parent.append(el);
+        return el;
+      }
+      function render() {
+        list.replaceChildren();
+        topics.replaceChildren();
+        const counts = new Map<string, number>();
+        const groups = new Map<string, Row[]>();
+        for (const row of rows) {
+          counts.set(row.topic, (counts.get(row.topic) || 0) + 1);
+          const thread = groups.get(row.thread) || [];
+          thread.unshift(row);
+          groups.set(row.thread, thread);
+        }
+        const unresolved = rows.filter((row) => row.kind === "enquiry").length;
+        byId("counts").textContent =
+          groups.size +
+          (groups.size === 1 ? " chat" : " chats") +
+          " · " +
+          rows.length +
+          (rows.length === 1 ? " question" : " questions") +
+          " · " +
+          unresolved +
+          " unanswered";
+        for (const [topic, n] of [...counts].sort((a, b) => b[1] - a[1])) {
+          const btn = add(topics, "button", topic + " · " + n);
+          btn.setAttribute("aria-pressed", String(topic === active));
+          btn.onclick = () => {
+            active = active === topic ? "" : topic;
+            render();
+          };
+        }
+        for (const messages of groups.values()) {
+          const hit = messages.find(
+            (m) =>
+              (!active || active === m.topic) &&
+              (!filter.value || filter.value === m.kind) &&
+              m.question.toLowerCase().includes(search.value.trim().toLowerCase()),
+          );
+          if (!hit) continue;
+          const entry = add(list, "details", "");
+          const head = add(entry, "summary", hit.question);
+          add(
+            head,
+            "small",
+            new Date(hit.created_at).toLocaleString("en-GB") +
+              " · " +
+              messages.length +
+              " Q&A · " +
+              hit.topic,
+          );
+          for (const m of messages) {
+            const pair = add(entry, "div", "", "pair");
+            add(pair, "small", m.topic + " · " + new Date(m.created_at).toLocaleTimeString("en-GB"));
+            add(pair, "strong", m.question);
+            add(pair, "p", "EDD · " + m.answer);
+          }
+        }
+        if (!list.childElementCount)
+          add(
+            list,
+            "p",
+            rows.length
+              ? "No chats match these filters."
+              : "No chats yet. Questions sent to Ask EDD will appear here.",
+          );
+      }
+      function lock() {
+        generation++;
+        key = "";
+        rows = [];
+        active = "";
+        search.value = filter.value = "";
+        keyInput.value = "";
+        status.textContent = "";
+        byId("lock").hidden = byId("review").hidden = true;
+        auth.hidden = false;
+        list.replaceChildren();
+        topics.replaceChildren();
+        byId("counts").textContent = "";
+        refresh.disabled = more.disabled = false;
+      }
+      async function read(append = false) {
+        const ticket = ++generation;
+        status.textContent = "Checking access…";
+        refresh.disabled = more.disabled = true;
+        try {
+          const response = await fetch("/api/edd-review", {
+            method: "POST",
+            cache: "no-store",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+            body: JSON.stringify({ before: append ? rows.at(-1)?.id : undefined }),
+            signal: AbortSignal.timeout(10000),
+          });
+          if (!response.ok) throw new Error();
+          const data = await response.json();
+          if (ticket !== generation) return;
+          rows = append ? rows.concat(data.entries) : data.entries;
+          more.hidden = !data.more;
+          auth.hidden = true;
+          byId("review").hidden = false;
+          byId("lock").hidden = preview;
+          status.textContent =
+            (preview ? "Local preview only · " : "") +
+            "Last 30 days. Counts and filters cover loaded questions. Use Refresh for new chats.";
+          render();
+        } catch {
+          if (ticket !== generation) return;
+          lock();
+          status.textContent = "Couldn’t open the inbox. Check access or try again later.";
+        } finally {
+          refresh.disabled = more.disabled = false;
+        }
+      }
+      byId("lock").onclick = lock;
+      refresh.onclick = () => {
+        active = "";
+        void read();
+      };
+      more.onclick = () => void read(true);
+      auth.onsubmit = (e) => {
+        e.preventDefault();
+        key = keyInput.value;
+        keyInput.value = "";
+        void read();
+      };
+      filter.onchange = render;
+      search.oninput = render;
+      window.addEventListener("pagehide", lock);
+      if (preview) {
+        auth.hidden = true;
+        void read();
+      }
+    </script>
+  </body>
+</html>
+<style>
+  main {
+    max-width: 950px;
+    padding-block: 38px 80px;
+  }
+  header,
+  .tools,
+  #topics {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 22px;
+  }
+  header img {
+    margin-left: -10px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    margin-top: 6px;
+  }
+  #lock {
+    margin-left: auto;
+  }
+  #unlock {
+    max-width: 460px;
+    margin: 50px auto;
+    display: grid;
+    gap: 18px;
+    background: white;
+    border: 2px solid;
+    padding: 26px;
+    border-radius: 22px;
+  }
+  h2 {
+    font-size: 2rem;
+  }
+  #status {
+    margin: 18px 0;
+    color: #654236;
+  }
+  .tools {
+    align-items: end;
+  }
+  .tools label {
+    flex: 1 1 180px;
+  }
+  input,
+  select {
+    display: block;
+    width: 100%;
+    font-size: 1rem;
+    background: white;
+    border: 1px solid;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 7px;
+    font-weight: 500;
+    min-height: 49px;
+  }
+  label {
+    font-weight: 800;
+  }
+  button:not(.pill),
+  #topics :global(button) {
+    border: 1px solid var(--ink);
+    padding: 10px 16px;
+    border-radius: 40px;
+    font-weight: 750;
+  }
+  #counts {
+    font: 800 clamp(1.4rem, 3vw, 2rem)/1.1 var(--display);
+    margin: 34px 0 18px;
+    letter-spacing: -0.035em;
+  }
+  #topics {
+    gap: 8px;
+  }
+  #topics :global(button) {
+    font-size: 0.88rem;
+  }
+  #topics :global([aria-pressed="true"]),
+  #refresh {
+    background: var(--ink);
+    color: white;
+  }
+  #threads {
+    margin: 26px 0;
+    display: grid;
+    gap: 14px;
+  }
+  #threads :global(details) {
+    padding: 18px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+  }
+  #threads :global(summary) {
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+  #threads :global(small) {
+    display: block;
+    font-size: 0.86rem;
+    color: #78534a;
+    margin-top: 5px;
+    font-weight: 600;
+  }
+  #threads :global(.pair) {
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+    padding: 8px;
+  }
+  #threads :global(strong) {
+    display: block;
+    margin: 8px 0;
+  }
+  #threads :global(.pair p) {
+    max-width: 70ch;
+  }
+</style>

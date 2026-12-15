@@ -1,0 +1,68 @@
+---
+import Mark from "./Mark.astro";
+---
+
+<aside id="site-choices" aria-labelledby="choices-title" hidden>
+  <div class="jar">
+    <Mark name="cookie" size={25} />
+  </div>
+  <div>
+    <h2 id="choices-title" tabindex="-1">
+      Cookie choices
+    </h2>
+    <p>
+      We remember your choice. Save calculator figures on this device too?{" "}
+      <a href="/legal/cookie-notice/#website-storage">Details</a>
+    </p>
+    <div class="cookie-actions">
+      <button type="button" data-answer="no">
+        Reject optional
+      </button>
+      <button type="button" data-answer="yes">
+        Accept optional
+      </button>
+    </div>
+  </div>
+</aside>
+<div class="sr-only" role="status" id="choice-status"></div>
+<script>
+  import { readChoice, saveChoice, cookieKey } from "../lib/preferences";
+  const panel = document.querySelector<HTMLElement>("#site-choices")!;
+  const edit = document.querySelector<HTMLButtonElement>("[data-cookie-settings]")!;
+  const status = document.querySelector<HTMLElement>("#choice-status")!;
+  let editing = false;
+  function refresh() {
+    panel.hidden = readChoice() !== null;
+  }
+  function close() {
+    panel.hidden = true;
+    if (editing) edit.focus({ preventScroll: true });
+    editing = false;
+  }
+  edit.hidden = false;
+  edit.onclick = () => {
+    editing = true;
+    panel.hidden = false;
+    document.getElementById("choices-title")?.focus({ preventScroll: true });
+  };
+  panel.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+  panel.querySelectorAll<HTMLButtonElement>("[data-answer]").forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        const enabled = btn.dataset.answer === "yes";
+        status.textContent = saveChoice(enabled)
+          ? "Preferences saved."
+          : "Storage unavailable. No optional data saved.";
+        close();
+      }),
+  );
+  window.addEventListener("storage", (e) => {
+    if (!e.key || e.key === cookieKey) refresh();
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) refresh();
+  });
+  refresh();
+</script>

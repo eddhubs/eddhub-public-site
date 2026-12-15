@@ -1,0 +1,41 @@
+---
+import Mark from "./Mark.astro";
+const { role } = Astro.props;
+---
+
+<section class="join" id="join">
+  <div class="wrap">
+    <span class="scribble">From Perth, with love.</span>
+    <h2>
+      {role === "driver"
+        ? "Ready for your next run?"
+        : role === "takeaway"
+          ? "Ready for the rush?"
+          : "Let’s change local delivery."}
+    </h2>
+    <p>
+      {role === "driver"
+        ? "Apply to drive in Perth. Approval is required and work depends on local demand."
+        : role === "takeaway"
+          ? "Get your kitchen set up before the next busy shift. Driver availability varies."
+          : "Join the Perth pilot. We’re also taking interest from Dundee and Fife."}
+    </p>
+    <div class="actions">
+      {role !== "driver" && (
+        <a class="pill yellow" href="https://eddhub.app/takeaway/register">
+          Register a takeaway <Mark name="up" size={18} />
+        </a>
+      )}
+      {role !== "takeaway" && (
+        <a class="pill paper" href="https://eddhub.app/driver/register">
+          Apply to drive <Mark name="up" size={18} />
+        </a>
+      )}
+      {role && (
+        <a class="pill paper" href={"/contact/#" + role + "-enquiry"}>
+          Ask a question <Mark name="arrow" size={18} />
+        </a>
+      )}
+    </div>
+  </div>
+</section>

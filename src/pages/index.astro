@@ -1,171 +1,85 @@
 ---
-import Badge from "../components/Badge.astro";
-import Button from "../components/Button.astro";
-import CTASection from "../components/CTASection.astro";
-import IconCard from "../components/IconCard.astro";
-import PageHero from "../components/PageHero.astro";
-import Section from "../components/Section.astro";
-import StackedCards from "../components/StackedCards.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { locations } from "../data/locations";
+import Mark from "../components/Mark.astro";
+import PerthScene from "../components/PerthScene.astro";
+import Bid from "../components/Bid.astro";
+import Guide from "../components/Guide.astro";
+import RunStory from "../components/RunStory.astro";
+import Compare from "../components/Compare.astro";
+import Finish from "../components/Finish.astro";
 import { seo } from "../data/site";
-
-const stackedCards = [
-  {
-    title: "Busy night backup",
-    text: "Use EDD Hub for the pressure points: the missing driver, the late rush, or the run that needs clearing now."
-  },
-  {
-    title: "Keep your customers",
-    text: "Customers stay with your takeaway. EDD Hub does not take orders, own the customer relationship or become your marketplace."
-  },
-  {
-    title: "Clear local runs",
-    text: "Single and bundled runs keep delivery support focused on the actual job, not on marketplace browsing."
-  },
-  {
-    title: "Cleaner handovers",
-    text: "Job references and accepted driver details help staff check the right person is collecting the right bags."
-  },
-  {
-    title: "Useful progress",
-    text: "Takeaways and drivers can follow the job status without adding noisy tracking features that do not help the handover."
-  }
-];
-
-const signalItems = [
-  "Overflow backup",
-  "Direct customers stay yours",
-  "Driver choice",
-  "Clear handovers",
-  "Built for busy nights"
-];
 ---
 
-<BaseLayout title={seo.home.title} description={seo.home.description} path={seo.home.path}>
+<BaseLayout {...seo.home}>
   <main>
-    <PageHero
-      eyebrow="Local overflow delivery, without the marketplace"
-      title="Extra delivery drivers when your takeaway needs them"
-      intro="EDD Hub gives local takeaways a way to request extra delivery support on busy nights, without handing customer orders to another marketplace."
-      mascot="both"
-      primaryHref="/contact#takeaway-enquiry"
-      primaryLabel="Register takeaway interest"
-      secondaryHref="/how-it-works"
-      secondaryLabel="See how it works"
-    />
-
-    <section class="signal-strip" aria-labelledby="signal-strip-title">
-      <h2 id="signal-strip-title" class="sr-only">What EDD Hub is built around</h2>
-      <div class="signal-track" aria-hidden="true">
-        {[0, 1].map(() => (
-          <div class="signal-set">
-            {signalItems.map((item) => (
-              <span>{item}<i></i></span>
-            ))}
+    <section class="home-hero">
+      <div class="wrap hero-spread">
+        <div class="headline">
+          <a class="overline" href="/locations/perth/">
+            <Mark name="pin" size={19} />
+            Starting in Perth, Scotland
+          </a>
+          <h1>
+            A fairer deal
+            <br />
+            <em>
+              on wheels.
+              <svg viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="currentColor" d="M4 15Q182-11 408 10Q423 13 415 17Q211 6 14 25Q-5 25 4 15Z" />
+                <path fill="currentColor" d="M227 19Q285 10 380 18Q395 20 390 23Q300 19 237 24Z" />
+              </svg>
+            </em>
+          </h1>
+          <p>
+            High delivery fees for takeaways. Low offers for drivers. Let’s change that.{" "}
+            <strong>EDD Hub</strong> brings local takeaways and independent drivers together to agree a fair
+            price.
+          </p>
+          <div class="actions">
+            <a class="pill red" href="/for-takeaways/">
+              <Mark name="shop" />
+              I’m a takeaway
+              <Mark name="arrow" size={20} />
+            </a>
+            <a class="pill outline" href="/for-drivers/">
+              <Mark name="helmet" />
+              I’m a driver
+              <Mark name="arrow" size={20} />
+            </a>
           </div>
-        ))}
+        </div>
+        <div class="art">
+          <PerthScene />
+        </div>
       </div>
     </section>
-
-    <Section
-      title="Takeaway backup. Driver choice."
-      intro="EDD Hub coordinates overflow delivery support without becoming a customer marketplace."
-      tone="white"
-      class="home-audience-section"
-    >
-      <div class="audience-grid grid gap-5 lg:grid-cols-[1.08fr_0.92fr]">
-        <article class="audience-card audience-card--takeaway glow-card gold-edge lift-card rounded-lg p-6 sm:p-8">
-          <div class="audience-card__meta"><span>01</span><p>For takeaways</p></div>
-          <h2 class="mt-8 max-w-md text-3xl font-extrabold leading-tight text-[#601d1d] sm:text-4xl">Keep the rush moving.</h2>
-          <p class="mt-4 max-w-lg text-base leading-7 text-[#5d4c43]">Keep your regular drivers and request approved local backup only when the shift stretches.</p>
-          <Button href="/for-takeaways" variant="secondary" class="mt-7">Explore takeaway backup <span aria-hidden="true">↗</span></Button>
-        </article>
-        <article class="audience-card audience-card--driver premium-card gold-edge premium-hover rounded-lg p-6 sm:p-8">
-          <div class="audience-card__meta"><span>02</span><p>For drivers</p></div>
-          <h2 class="mt-8 max-w-md text-3xl font-extrabold leading-tight text-[#fffaf3] sm:text-4xl">Choose the runs that work.</h2>
-          <p class="mt-4 max-w-lg text-base leading-7 text-[#f4d9b2]">See local run details and the offered payment, then decide whether the run works for you.</p>
-          <Button href="/for-drivers" variant="dark" class="mt-7">Explore driver opportunities <span aria-hidden="true">↗</span></Button>
-        </article>
-      </div>
-    </Section>
-
-    <Section
-      title="Built for real takeaway pressure"
-      intro="Use EDD Hub where delivery pressure actually hurts: when food is ready, customers are waiting and your normal plan needs backup."
-      tone="warm"
-      class="home-pressure-section"
-    >
-      <div class="pressure-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <IconCard class="pressure-card pressure-card--feature gold-edge" icon="clock" title="Driver gap on a busy night" text="When a regular driver is off, delayed or unavailable, request extra delivery support without rebuilding the shift." tone="gold" />
-        <IconCard class="pressure-card gold-edge" icon="bundle" title="Orders backing up" text="Use a single or bundled run to clear pressure before food quality and customer patience suffer." tone="copper" />
-        <IconCard class="pressure-card gold-edge" icon="route" title="Weekend rush support" text="Bring in EDD Hub for the pressure points, not as a replacement for your normal delivery setup." tone="plum" />
-        <IconCard class="pressure-card pressure-card--wide gold-edge" icon="takeaway" title="Your customers stay yours" text="EDD Hub supports delivery capacity. It does not take customer orders, payments or the customer relationship." tone="bronze" />
-      </div>
-    </Section>
-
-    <Section
-      title="How EDD Hub works"
-      intro="A clear five-step journey from kitchen pressure to a completed handover."
-      tone="white"
-      class="home-journey-section"
-    >
-      <div class="journey-scroll">
-        <IconCard class="journey-step gold-edge" icon="message" title="1. Create the run" text="The takeaway adds the delivery area, postcode, ready time, driver payment and slip photo." tone="brand" />
-        <IconCard class="journey-step gold-edge" icon="route" title="2. Send it out" text="The run is shown to available local drivers in the operating area." tone="copper" />
-        <IconCard class="journey-step gold-edge" icon="clock" title="3. A driver accepts" text="The driver chooses 5 mins or 10 mins so the takeaway knows when to expect collection." tone="gold" />
-        <IconCard class="journey-step gold-edge" icon="handover" title="4. Confirm the handover" text="The driver shows the job reference before bags are handed over." tone="bronze" />
-        <IconCard class="journey-step gold-edge" icon="list" title="5. Follow progress" text="Both sides can follow job status, with a clear timeline if something needs review." tone="plum" />
-      </div>
-    </Section>
-
-    <Section
-      title="Where EDD Hub fits"
-      intro="The service is not a customer marketplace. It is practical coordination for local overflow delivery moments."
-      tone="warm"
-      class="home-stack-section"
-    >
-      <StackedCards cards={stackedCards} />
-    </Section>
-
-    <Section
-      title="Built for clear handovers and fewer arguments"
-      intro="The job flow is designed to give takeaways and drivers the details they need, without turning the service into a customer marketplace."
-      tone="dark"
-      class="home-trust-section"
-    >
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <IconCard class="gold-edge" icon="handover" title="Clear collection checks" text="Takeaways see accepted driver details and the job reference before handing over bags." tone="brand" />
-        <IconCard class="gold-edge" icon="takeaway" title="No marketplace confusion" text="Customers stay with the takeaway. EDD Hub does not take food orders or customer payments." tone="gold" />
-        <IconCard class="gold-edge" icon="route" title="Progress without driver maps" text="Takeaways see useful job progress without nearby-driver lists or unnecessary clutter." tone="copper" />
-        <IconCard class="gold-edge" icon="list" title="Records when something goes wrong" text="Job references, timestamps and reports help EDD Hub review issues properly." tone="plum" />
-      </div>
-    </Section>
-
-    <Section
-      title="Starting locally, expanding carefully"
-      intro="EDD Hub is building around real local demand first, then opening waiting lists for nearby areas."
-      tone="warm"
-      class="home-locations-section"
-    >
-      <div class="grid gap-4 md:grid-cols-3">
-        {locations.map((location) => (
-          <a class="premium-card gold-edge premium-hover block rounded-lg p-5" href={location.href}>
-            <Badge tone={location.name === "Perth" ? "primary" : "waiting"}>{location.status}</Badge>
-            <h3 class="mt-4 text-lg font-extrabold text-[#601d1d]">{location.name}</h3>
-            <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{location.intro}</p>
+    <div class="checkers" aria-hidden="true"></div>
+    <RunStory />
+    <Compare />
+    <section class="detail driver-feature">
+      <div class="wrap two">
+        <div>
+          <span class="overline">
+            <Mark name="helmet" />
+            For drivers
+          </span>
+          <h2>
+            Offered £5?
+            <br />
+            <em>Ask for £6.</em>
+          </h2>
+          <p class="summary">
+            You know what the miles are worth. On eligible runs, send the takeaway your own price and pickup
+            time. You can also accept the offer or pass.
+          </p>
+          <Guide line="A bid doesn’t hold the job. If another driver takes the original price, you miss that run." />
+          <a class="text-link mt-5" href="/for-drivers/">
+            See how driver pay works <Mark name="arrow" size={18} />
           </a>
-        ))}
+        </div>
+        <Bid />
       </div>
-    </Section>
-
-    <CTASection
-      title="Ready when the pressure hits?"
-      text="Tell EDD Hub whether you are a takeaway, independent driver, or partner contact."
-      primaryLabel="Register interest"
-      primaryHref="/contact"
-      secondaryLabel="View locations"
-      secondaryHref="/locations"
-    />
+    </section>
+    <Finish />
   </main>
 </BaseLayout>

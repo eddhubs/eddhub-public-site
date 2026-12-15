@@ -1,5 +1,21 @@
 export const faqs = [
   {
+    question: "Can I bid for more as a driver?",
+    answer: "Use Counter-offer where available. If a driver takes the posted price first, you miss the job. If the original offer expires without a taker, the takeaway can select a bid. You must confirm in the app before the timer ends."
+  },
+  {
+    question: "Can I send a run from a photo?",
+    answer: "With slip scanning enabled, AI can suggest delivery details from your order slip. Check and correct them, set the driver pay and send. You can also enter the details manually."
+  },
+  {
+    question: "Does EDD Hub pay the driver?",
+    answer: "The arrangement is shown on each run. For eligible weekly runs EDD Hub collects by card and arranges Friday payouts after the period closes. Your bank may credit you later. On direct-payment runs the takeaway pays the driver."
+  },
+  {
+    question: "Who can get the £50 bonus?",
+    answer: "The first 20 qualifying Perth drivers who meet all the promotion terms, including 10 eligible completed runs. A bundle counts once. Registration alone does not reserve a place."
+  },
+  {
     question: "What is EDD Hub?",
     answer:
       "EDD Hub means Emergency Delivery Driver Hub. It is a local overflow delivery coordination platform for takeaways and approved independent drivers."
@@ -42,6 +58,6 @@ export const faqs = [
   {
     question: "Can drivers upload documents on this website?",
     answer:
-      "No. Start by registering interest. If you move into onboarding, EDD Hub will explain what information is required and how to provide it."
+      "Upload evidence only in the driver application. Please keep it out of website chat and general enquiry forms."
   }
 ];

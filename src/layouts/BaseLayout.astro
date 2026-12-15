@@ -1,4 +1,6 @@
 ---
+import CookieChoices from "../components/CookieChoices.astro";
+import AskEdd from "../components/AskEdd.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { canonicalUrl, site } from "../data/site";
@@ -20,7 +22,7 @@ const structuredData = {
   name: site.name,
   legalName: site.legalName,
   url: site.domain,
-  logo: ogImage,
+  logo: canonicalUrl("/images/brand/edd-logo-full.png"),
   email: site.email,
   identifier: site.companyNumber,
   address: {
@@ -28,8 +30,8 @@ const structuredData = {
     streetAddress: site.address.street,
     addressLocality: site.address.city,
     postalCode: site.address.postcode,
-    addressCountry: "GB"
-  }
+    addressCountry: "GB",
+  },
 };
 ---
 
@@ -41,11 +43,8 @@ const structuredData = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#601d1d" />
+    <meta name="theme-color" content="#fff8e9" />
     <link rel="canonical" href={canonical} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=mascot1" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=mascot1" />
@@ -56,7 +55,7 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content="EDD Hub Perth Driver Launch Bonus" />
+    <meta property="og:image:alt" content="EDD Hub" />
     <meta property="og:image:width" content="1000" />
     <meta property="og:image:height" content="1000" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -66,66 +65,32 @@ const structuredData = {
     <meta name="twitter:image:alt" content="EDD Hub" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="min-h-screen text-ink">
-    <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+  <body>
+    <a class="skip-link" href="#main-content">
+      Skip to main content
+    </a>
     <Header />
     <div id="main-content" tabindex="-1">
       <slot />
     </div>
     <Footer />
+    <AskEdd />
+    <CookieChoices />
     <script>
-      const scrollToCurrentHash = () => {
-        if (!window.location.hash) return;
-
-        const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-        target?.scrollIntoView({ block: "start" });
-      };
-
-      window.addEventListener("hashchange", scrollToCurrentHash);
-      window.addEventListener("load", () => window.requestAnimationFrame(scrollToCurrentHash));
-
-      const progressBar = document.querySelector<HTMLElement>("[data-scroll-progress]");
-      let progressTicking = false;
-
-      const updateScrollProgress = () => {
-        const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = scrollRange > 0 ? Math.min(window.scrollY / scrollRange, 1) : 0;
-        progressBar?.style.setProperty("--scroll-progress", String(progress));
-        progressTicking = false;
-      };
-
-      window.addEventListener("scroll", () => {
-        if (progressTicking) return;
-        progressTicking = true;
-        window.requestAnimationFrame(updateScrollProgress);
-      }, { passive: true });
-
-      updateScrollProgress();
-
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (!reduceMotion && "IntersectionObserver" in window) {
-        const revealTargets = Array.from(document.querySelectorAll<HTMLElement>(
-          "main > section:not(.premium-hero), main article, .hero-copy, .hero-mascot, .signal-strip"
-        ));
-
-        document.documentElement.classList.add("motion-ready");
-
-        revealTargets.forEach((target, index) => {
-          target.dataset.reveal = "";
-          target.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
-        });
-
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          });
-        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-
-        revealTargets.forEach((target) => revealObserver.observe(target));
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        const enter = new IntersectionObserver(
+          (items, observer) => {
+            for (const item of items)
+              if (item.isIntersecting) {
+                item.target.classList.add("arriving");
+                observer.unobserve(item.target);
+              }
+          },
+          { rootMargin: "0px 0px -5% 0px" },
+        );
+        document
+          .querySelectorAll(".example,.ledger,.join h2,.test-bid,.phone-art")
+          .forEach((el) => enter.observe(el));
       }
     </script>
   </body>

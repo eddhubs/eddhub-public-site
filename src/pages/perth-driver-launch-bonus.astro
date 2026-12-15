@@ -1,511 +1,72 @@
 ---
-import Button from "../components/Button.astro";
-import IconCard from "../components/IconCard.astro";
-import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Mark from "../components/Mark.astro";
+import Guide from "../components/Guide.astro";
+import Finish from "../components/Finish.astro";
 import { seo } from "../data/site";
-
-type FAQ = {
-  question: string;
-  answer?: string;
-  answerHtml?: string;
-};
-
-const campaignImagePath = "/media/campaigns/perth-driver-launch-bonus.jpg";
-
-const benefitCards = [
-  {
-    icon: "clock" as const,
-    title: "No shifts",
-    text: "Go online when you’re available."
-  },
-  {
-    icon: "check" as const,
-    title: "You choose",
-    text: "See the run details and driver payment before accepting."
-  },
-  {
-    icon: "pricing" as const,
-    title: "Extra launch reward",
-    text: "£50 after 10 eligible runs for the first 20 qualifying Perth drivers."
-  },
-  {
-    icon: "bundle" as const,
-    title: "Single or bundle runs",
-    text: "One run may contain one delivery or up to four drops."
-  }
-];
-
-const howToEarn = [
-  { title: "Register", text: "Create your EDD Hub driver account." },
-  {
-    title: "Get approved",
-    text: "Complete driver onboarding and provide the documents required by EDD Hub."
-  },
-  {
-    title: "Go online",
-    text: "Choose when you want to be available for runs."
-  },
-  {
-    title: "Complete 10 eligible runs",
-    text: "Single and bundle runs both count as one qualifying run each."
-  },
-  {
-    title: "Get your £50 bonus",
-    text: "The first 20 Perth drivers who qualify will receive the £50 launch bonus, subject to the promotional terms."
-  }
-];
-
-const faqItems: FAQ[] = [
-  {
-    question: "What is an EDD Hub run?",
-    answer:
-      "A run is one job accepted through EDD Hub. It may contain a single delivery or a bundle of up to four delivery drops."
-  },
-  {
-    question: "Does a four-drop bundle count as four runs?",
-    answer: "No. A bundle is one EDD Hub run regardless of whether it contains two, three or four delivery drops."
-  },
-  {
-    question: "Do I have to work shifts?",
-    answer: "No. Approved drivers choose when to go online and can decide which available runs they want to accept."
-  },
-  {
-    question: "Is the £50 bonus my normal driver payment?",
-    answer:
-      "No. The £50 launch bonus is separate. Each run also shows the driver payment offered by the takeaway."
-  },
-  {
-    question: "Who pays me for individual runs?",
-    answer:
-      "The payment arrangement shown for your run applies. Weekly-settlement earnings are submitted for payout on Friday. The takeaway pays direct-payment runs."
-  },
-  {
-    question: "When do I receive the £50 bonus?",
-    answer:
-      "The launch bonus is paid after you satisfy the qualification requirements, subject to the Perth Driver Launch Bonus Terms."
-  },
-  {
-    question: "How many drivers can receive the £50 launch bonus?",
-    answer:
-      "The Perth launch promotion is available to the first 20 drivers who successfully complete all qualification requirements. Registration or approval alone does not reserve a place."
-  },
-  {
-    question: "How is the first 20 determined?",
-    answer:
-      "Qualification order is based on when an eligible driver completes their 10th qualifying run and satisfies the promotion requirements. EDD Hub platform records and timestamps will be used to determine qualification order."
-  },
-  {
-    question: "What documents will I need?",
-    answer: "Driver approval requires the documents requested during EDD Hub onboarding.",
-    answerHtml:
-      "Check the driver onboarding details on <a href=\"/for-drivers\">the driver information page</a>."
-  }
-];
 ---
 
-<BaseLayout
-  title={seo.perthDriverLaunchBonus.title}
-  description={seo.perthDriverLaunchBonus.description}
-  path={seo.perthDriverLaunchBonus.path}
-  ogImage={campaignImagePath}
->
-  <main class="campaign-page">
-    <section class="campaign-hero content-section section-divider py-10 sm:py-14">
-      <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="campaign-hero-grid grid gap-0">
-          <figure class="campaign-banner-wrap overflow-hidden">
-            <img
-              alt="Campaign graphic for the EDD Hub Perth driver launch bonus. Text says EARN £50 LAUNCH BONUS T&Cs apply."
-              class="campaign-banner block h-auto w-full object-contain"
-              decoding="async"
-              fetchpriority="high"
-              height="720"
-              loading="eager"
-              onerror="this.style.display='none'; const missing=document.getElementById('campaign-banner-missing'); if (missing) missing.classList.remove('hidden');"
-              src={campaignImagePath}
-              width="1280"
-            />
-            <p id="campaign-banner-missing" class="campaign-banner-missing hidden rounded-lg border border-[#fbb040]/34 bg-[#fff0cc] px-4 py-3 text-sm font-bold leading-6 text-[#601d1d]">
-              Campaign image not available yet. Copy the banner image to <code>/media/campaigns/perth-driver-launch-bonus.jpg</code>.
-            </p>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="campaign-launch-section content-section section-divider py-12 sm:py-16">
-      <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl">
-          <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#9a5e31]">Perth Driver Launch Bonus</p>
-          <h1 class="max-w-[18ch] text-4xl font-black leading-[0.98] tracking-[-0.045em] text-[#4a1417] sm:text-6xl">
-            Join the first EDD Hub drivers in Perth
+<BaseLayout {...seo.perthDriverLaunchBonus} ogImage="/media/campaigns/perth-driver-launch-bonus.jpg">
+  <main>
+    <section class="detail">
+      <div class="wrap two">
+        <div>
+          <span class="overline">
+            <Mark name="gift" />
+            Perth driver launch bonus
+          </span>
+          <h1>
+            10 runs.
+            <br />
+            <em>£50 extra.</em>
           </h1>
-          <p class="mt-5 max-w-2xl text-lg leading-8 text-[#3d2b28]">
-            We’re getting the first group of drivers ready for the EDD Hub Perth pilot.
+          <p class="summary">
+            One £50 bonus each for the first 20 drivers to qualify in Perth. That’s on top of your normal run
+            pay. Signing up alone doesn’t reserve a place.
           </p>
-          <p class="mt-3 max-w-2xl text-base leading-7 text-[#3d2b28]">
-            Register, get approved and complete your first 10 eligible EDD Hub runs to earn a £50 launch bonus.
-          </p>
-          <p class="campaign-availability mt-4 inline-flex max-w-full items-center rounded-full px-4 py-2 text-sm font-extrabold leading-5">
-            Available to the first 20 qualifying Perth drivers.
-          </p>
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a class="campaign-register-button inline-flex min-h-12 items-center justify-center rounded-lg px-5 py-3 text-sm font-extrabold transition" href="https://eddhub.app/driver/register">
-              Register as a driver
+          <div class="actions">
+            <a class="pill red" href="https://eddhub.app/driver/register">
+              Apply to drive <Mark name="up" size={18} />
             </a>
-            <a class="campaign-terms-button campaign-terms-button--light inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border px-5 py-3 text-sm font-extrabold transition" href="/perth-driver-launch-bonus/terms">
-              View bonus T&amp;Cs <span aria-hidden="true">→</span>
+            <a class="text-link" href="/perth-driver-launch-bonus/terms/">
+              Full terms <Mark name="arrow" size={18} />
             </a>
           </div>
         </div>
-
-        <div class="mt-12">
-          <h2 class="max-w-3xl text-[1.8rem] font-extrabold leading-tight text-[#601d1d] sm:text-3xl">A better way to build your first weeks with EDD Hub</h2>
-          <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {
-              benefitCards.map((card) => (
-                <IconCard
-                  class="gold-edge rounded-lg"
-                  icon={card.icon}
-                  tone="brand"
-                  text={card.text}
-                  title={card.title}
-                />
-              ))
-            }
-          </div>
+        <div class="mini-scene">
+          <img src="/images/brand/edd-mascot-driver.png" width="406" height="354" alt="EDD on his scooter" />
         </div>
       </div>
     </section>
-
-    <Section title="How to earn your £50" tone="dark" class="campaign-steps-section" id="how-to-earn">
-      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {
-          howToEarn.map((step, index) => (
-            <article class="campaign-step-card rounded-lg p-5">
-              <span class="flow-number mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#601d1d] text-sm font-extrabold text-[#fffaf3]">
-                {index + 1}
-              </span>
-              <h3 class="text-lg font-extrabold text-[#601d1d]">{step.title}</h3>
-              <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{step.text}</p>
-            </article>
-          ))
-        }
-      </div>
-      <p class="campaign-qualification-note mt-5 rounded-lg px-4 py-3 text-sm font-extrabold leading-6">
-        Registration or approval alone does not reserve a bonus place.
-      </p>
-      <p class="campaign-payment-note mt-5 rounded-lg border px-4 py-3 text-sm font-extrabold leading-6">
-        Your normal driver payment for each run is separate from the £50 launch bonus. The takeaway offers the driver payment. The payment arrangement shown for the run applies.
-      </p>
-    </Section>
-
-    <Section title="What counts as one run?" intro="A single run is the promotion unit. Use this as your reference." tone="white">
-      <div class="grid gap-4 md:grid-cols-3">
-        <article class="premium-card gold-edge rounded-lg border-2 border-[#fbb040]/30 p-5">
-          <p class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#a96f40]">Example A</p>
-          <h3 class="mt-2 text-xl font-extrabold text-[#601d1d]">Single run</h3>
-          <p class="mt-3 text-sm font-extrabold text-[#4a3731]">1 delivery</p>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">= 1 qualifying run</p>
-        </article>
-        <article class="premium-card gold-edge rounded-lg border-2 border-[#fbb040]/30 p-5">
-          <p class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#a96f40]">Example B</p>
-          <h3 class="mt-2 text-xl font-extrabold text-[#601d1d]">Bundle run</h3>
-          <p class="mt-3 text-sm font-extrabold text-[#4a3731]">Up to 4 delivery drops</p>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">= 1 qualifying run</p>
-        </article>
-        <article class="premium-card gold-edge rounded-lg border-2 border-[#fbb040]/30 p-5">
-          <p class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#a96f40]">Qualification target</p>
-          <p class="mt-2 text-4xl font-extrabold text-[#601d1d]">10</p>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">completed qualifying runs = £50 launch bonus</p>
-          <p class="mt-3 text-xs font-bold leading-5 text-[#3b1014]">Bonus availability is limited to the first 20 drivers who complete the qualification requirements.</p>
-          <p class="mt-3 text-xs font-bold text-[#3b1014]">A four-drop bundle still counts as only 1 qualifying run.</p>
-        </article>
-      </div>
-    </Section>
-
-    <Section title="Why EDD Hub" intro="Built for flexible local delivery work." tone="dark" class="campaign-why-section">
-      <div class="grid gap-4 lg:grid-cols-2">
-        <article class="campaign-why-card premium-card rounded-lg p-5">
-          <h3 class="text-xl font-extrabold text-[#601d1d]">Built for flexible local delivery work</h3>
-          <p class="mt-3 text-sm leading-7 text-[#5d4c43]">
-            EDD Hub helps local takeaways find approved independent drivers when they need extra delivery capacity.
-            You decide when to go online.
+    <div class="checkers" aria-hidden="true"></div>
+    <section class="detail butter">
+      <div class="wrap two">
+        <div>
+          <h2>What counts?</h2>
+          <Guide line="One accepted and completed run counts once. Even a bundle with four drops counts as one run." />
+        </div>
+        <div class="facts">
+          <h3>Get approved</h3>
+          <p>
+            Register, complete onboarding and use your own approved driver account in the Perth operating
+            area.
           </p>
-          <p class="mt-3 text-sm leading-7 text-[#5d4c43]">
-            When a run becomes available, you can see the information provided in the driver app, including destination area and driver payment, before deciding whether to accept.
+          <h3>Complete 10 eligible runs</h3>
+          <p>
+            Genuine runs completed through the app count. Cancelled, test, duplicate and invalid runs don’t.
+            You must be among the first 20 to meet all requirements and stay in good standing.
           </p>
-          <p class="mt-3 text-sm leading-7 text-[#5d4c43]">
-            There are no fixed shifts from EDD Hub and no requirement to accept every run.
+          <h3>Receive your bonus</h3>
+          <p>
+            EDD Hub aims to pay within 30 days of qualification. One bonus per driver. Work, earnings and
+            places aren’t guaranteed.
           </p>
-        </article>
-        <article class="campaign-why-card premium-card rounded-lg p-5">
-          <h3 class="text-xl font-extrabold text-[#601d1d]">What you should know</h3>
-          <ul class="mt-3 grid gap-3 text-sm leading-6 text-[#5d4c43]">
-            <li>EDD Hub is not an employer.</li>
-            <li>EDD Hub does not guarantee work or income.</li>
-            <li>EDD Hub is not a customer ordering marketplace.</li>
-            <li>Orders are handled by takeaways; EDD Hub is the operational platform.</li>
-            <li>EDD Hub does not directly manage food customer order payments.</li>
-          </ul>
-        </article>
-      </div>
-    </Section>
-
-    <Section title="Frequently asked questions" intro="Short answers about the Perth driver launch bonus." tone="white">
-      <article class="campaign-offer-notice premium-card mb-5 rounded-lg p-5 sm:p-6">
-        <p class="text-xs font-extrabold uppercase tracking-[0.1em] text-[#a96f40]">Limited launch offer</p>
-        <h3 class="mt-2 text-xl font-extrabold text-[#601d1d]">The first 20 qualifying drivers</h3>
-        <p class="mt-2 max-w-3xl text-sm leading-6 text-[#3d2b28]">
-          The £50 Perth Driver Launch Bonus is available to the first 20 drivers who successfully meet all promotion requirements.
-        </p>
-        <p class="mt-2 text-sm font-bold leading-6 text-[#3d2b28]">Registration alone does not reserve a place.</p>
-        <a class="campaign-offer-link mt-4 inline-flex text-sm font-extrabold" href="/perth-driver-launch-bonus/terms">View bonus T&amp;Cs <span aria-hidden="true">→</span></a>
-      </article>
-      <div class="grid gap-3">
-        {
-          faqItems.map((item) => (
-            <details class="group premium-card rounded-lg p-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-extrabold text-[#601d1d]">
-                <span>{item.question}</span>
-                <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#a97c50]/20 bg-[#fff0cc] text-[#a96f40] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] transition group-open:rotate-45">+</span>
-              </summary>
-              <div class="mt-3 text-sm leading-6 text-[#5d4c43]">
-                {
-                  item.answerHtml ? <p set:html={item.answerHtml} /> : <p>{item.answer}</p>
-                }
-              </div>
-            </details>
-          ))
-        }
-      </div>
-    </Section>
-
-    <section class="content-section py-12 sm:py-16">
-      <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="site-cta glow-panel rounded-[1.7rem] px-5 py-10 text-center text-[#fffaf3] sm:px-8 sm:py-12">
-          <h2 class="text-3xl font-extrabold sm:text-4xl">Ready to join the Perth pilot?</h2>
-          <p class="mx-auto mt-3 max-w-2xl text-base leading-7 text-[#f4d9b2]">
-            Register now and start working towards your £50 driver launch bonus.
-          </p>
-          <p class="mt-2 text-sm font-extrabold text-[#ffd883]">Available to the first 20 qualifying Perth drivers. T&amp;Cs apply.</p>
-          <div class="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row">
-            <Button href="https://eddhub.app/driver/register">Register as a driver</Button>
-            <a class="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#fbb040]/70 bg-[#fffaf3]/10 px-5 py-3 text-sm font-bold text-[#fff0cc] transition hover:bg-[#fffaf3]/20 hover:text-[#ffd883]" href="/perth-driver-launch-bonus/terms">
-              View bonus T&amp;Cs
-            </a>
-          </div>
+          <a class="text-link" href="/perth-driver-launch-bonus/terms/">
+            Read the promotion terms <Mark name="arrow" size={18} />
+          </a>
         </div>
       </div>
     </section>
+    <Finish role="driver" />
   </main>
 </BaseLayout>
-
-<style>
-  .campaign-hero {
-    background: #080506;
-    isolation: isolate;
-    overflow: hidden;
-    padding-block: 0 !important;
-    position: relative;
-  }
-
-  .campaign-hero::before {
-    background-image:
-      linear-gradient(rgba(255, 226, 178, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 226, 178, 0.055) 1px, transparent 1px);
-    background-size: 2.7rem 2.7rem;
-    content: "";
-    inset: 0;
-    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.7), transparent 74%);
-    opacity: 0.8;
-    pointer-events: none;
-    position: absolute;
-    z-index: -1;
-  }
-
-  .campaign-hero-grid {
-    margin-inline: calc(50% - 50vw);
-    width: 100vw;
-  }
-
-  .campaign-banner-wrap {
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    padding: 0;
-    position: relative;
-  }
-
-  .campaign-banner-wrap::after {
-    display: none;
-  }
-
-  .campaign-banner {
-    aspect-ratio: 16 / 9;
-    border-radius: 0;
-    box-shadow: none;
-    object-fit: cover;
-  }
-
-  .campaign-banner-missing code {
-    color: #7b2b2b;
-  }
-
-  .campaign-terms-button {
-    border-color: rgba(251, 176, 64, 0.7);
-    background: rgba(255, 250, 243, 0.08);
-    color: #fff0cc;
-  }
-
-  .campaign-terms-button:hover {
-    background: rgba(255, 250, 243, 0.17);
-    color: #ffd883;
-  }
-
-  .campaign-terms-button--light {
-    border-color: rgba(96, 29, 29, 0.24);
-    background: rgba(255, 255, 255, 0.62);
-    color: #601d1d;
-  }
-
-  .campaign-terms-button--light:hover {
-    background: #fffaf3;
-    color: #3b1014;
-  }
-
-  .campaign-register-button {
-    background: linear-gradient(135deg, #ffe49a 0%, #fbb040 46%, #d57a1f 100%);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    color: #39120f;
-  }
-
-  .campaign-register-button:hover {
-    background: linear-gradient(135deg, #fff0b8 0%, #ffc65a 46%, #e58a26 100%);
-    color: #260907;
-    transform: translateY(-1px);
-  }
-
-  .campaign-availability {
-    background: #fff0cc;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68), 0 8px 20px rgba(96, 29, 29, 0.11);
-    color: #601d1d;
-  }
-
-  .campaign-launch-section {
-    background:
-      radial-gradient(circle at 92% 8%, rgba(251, 176, 64, 0.17), transparent 24rem),
-      linear-gradient(180deg, #fffaf3, #f6eee2);
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .campaign-step-card {
-    background: linear-gradient(145deg, rgba(255, 250, 243, 0.13), rgba(255, 250, 243, 0.045));
-    border: 0;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  }
-
-  .campaign-step-card .flow-number {
-    background: #fbb040;
-    color: #3b1014;
-  }
-
-  .campaign-step-card h3 {
-    color: #fffaf3;
-  }
-
-  .campaign-step-card p {
-    color: #f4d9b2;
-    font-size: 0.975rem;
-    line-height: 1.65;
-  }
-
-  .campaign-payment-note {
-    background: rgba(8, 3, 4, 0.34);
-    border: 0;
-    color: #fff0cc;
-  }
-
-  .campaign-qualification-note {
-    background: rgba(251, 176, 64, 0.16);
-    color: #fff0cc;
-  }
-
-  .campaign-offer-notice {
-    background: linear-gradient(135deg, #fffaf3, #fff0cc);
-    box-shadow: 0 14px 32px rgba(96, 29, 29, 0.11);
-  }
-
-  .campaign-offer-link {
-    color: #601d1d;
-    text-decoration: underline;
-    text-decoration-color: #fbb040;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.25rem;
-  }
-
-  .campaign-page .premium-card :is(p, li) {
-    color: #3d2b28;
-    font-size: 0.975rem;
-    line-height: 1.65;
-  }
-
-  .campaign-page .premium-card a {
-    color: #6e2020;
-    font-weight: 800;
-    text-decoration: underline;
-    text-decoration-color: #fbb040;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-  }
-
-  .campaign-page .site-cta :is(p, li) {
-    color: #f4d9b2;
-  }
-
-  .campaign-why-section {
-    background:
-      radial-gradient(circle at 92% 8%, rgba(251, 176, 64, 0.15), transparent 22rem),
-      linear-gradient(135deg, #210c12, #10090b 70%);
-  }
-
-  .campaign-why-card {
-    background: #fffaf3 !important;
-    border: 0;
-    box-shadow: 0 22px 54px rgba(5, 2, 3, 0.2);
-  }
-
-  .campaign-why-card::before {
-    display: none;
-  }
-
-  .campaign-why-card h3 {
-    color: #601d1d !important;
-  }
-
-  .campaign-why-card :is(p, li) {
-    color: #3d2b28 !important;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .campaign-banner {
-      animation: campaign-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-  }
-
-  @keyframes campaign-reveal {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-</style>

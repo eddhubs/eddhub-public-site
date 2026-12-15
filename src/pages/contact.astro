@@ -210,14 +210,14 @@ const toneClasses = {
 
       if (options.scroll && selectedPanel) {
         window.requestAnimationFrame(() => {
-          selectedPanel.scrollIntoView({ block: "start", behavior: "smooth" });
+          selectedPanel.scrollIntoView({ block: "start", behavior: "auto" });
           selectedPanel.focus({ preventScroll: true });
         });
       }
     }
 
     function openFromHash(shouldScroll = false) {
-      const id = decodeURIComponent(window.location.hash.replace("#", ""));
+      const id = window.location.hash.slice(1);
       openEnquiry(id, { scroll: shouldScroll });
     }
 

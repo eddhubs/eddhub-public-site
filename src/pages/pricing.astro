@@ -1,284 +1,121 @@
 ---
-import CTASection from "../components/CTASection.astro";
-import PageHero from "../components/PageHero.astro";
-import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Compare from "../components/Compare.astro";
+import Finish from "../components/Finish.astro";
+import Guide from "../components/Guide.astro";
+import Mark from "../components/Mark.astro";
 import { pricing, pricingComparison } from "../data/pricing";
 import { seo } from "../data/site";
-
-const subscribedFeeList = pricing.subscribedPlatformFees.map((fee) => `${fee.shortLabel}: ${fee.fee}`);
-const noSubscriptionFeeList = pricing.noSubscriptionPlatformFees.map((fee) => `${fee.shortLabel}: ${fee.fee}`);
-
-const launchPoints = [
-  "No monthly subscription charge during the first month.",
-  "Lower subscribed platform fees apply during the first month.",
-  "After the first month, continue at £24.99/month or cancel and use no-subscription pricing.",
-  "The run shows how the driver will be paid. Enrolled takeaways pay by weekly card collection."
-];
-
-const scenarios = [
-  {
-    title: "Occasional backup",
-    example: "You only use EDD Hub a few times a month when your regular driver is unavailable.",
-    recommendation: "No-subscription pricing may suit you better."
-  },
-  {
-    title: "Weekly overflow",
-    example: "You use EDD Hub most weekends or whenever multiple orders build up.",
-    recommendation: "Subscription may become cheaper once your monthly usage is high enough."
-  },
-  {
-    title: "Busy regular use",
-    example: "You send many single or bundled runs through EDD Hub each month.",
-    recommendation: "Subscription is likely to be better value after the free month."
-  }
-];
-
-const scenarioTones = [
-  "border-[#601d1d]/25 bg-[#fff4ee] text-[#601d1d]",
-  "border-[#fbb040]/45 bg-[#fff0cc] text-[#7a542d]",
-  "border-[#4a2635]/22 bg-[#efe3ea] text-[#4a2635]"
-];
-
-const exampleRunItems = [
-  "Driver payment offered: £6.50",
-  "Subscribed platform fee: £1.50",
-  "No-subscription platform fee: £2.50",
-  "Customer pays the takeaway as normal",
-  "Driver pay shown separately",
-  "EDD Hub platform fee appears on the takeaway invoice"
-];
-
-const faqs = [
-  {
-    question: "Is the first month completely free?",
-    answer:
-      "No. The monthly subscription charge is waived for the first month, and lower subscribed platform fees apply. The run shows how the driver will be paid. Enrolled takeaways pay by weekly card collection."
-  },
-  {
-    question: "What happens after the first month?",
-    answer:
-      "You can choose whether to continue with a subscription or use no-subscription pricing, depending on how often you use EDD Hub."
-  },
-  {
-    question: "Who pays the driver?",
-    answer:
-      "EDD Hub arranges eligible weekly driver pay on the Friday after the period closes, including when a takeaway collection is held. Your bank may credit you later. Pay the driver directly only if the run explicitly records that arrangement."
-  },
-  {
-    question: "Who sets the driver payment?",
-    answer:
-      "The takeaway sets the payment offered for each run. Drivers see it before deciding whether to accept."
-  },
-  {
-    question: "Which plan is cheaper?",
-    answer:
-      "If you use EDD Hub regularly, subscription can become cheaper because most subscribed platform fees are £1 lower per run. If you only use it occasionally, no-subscription pricing may suit you better."
-  },
-  {
-    question: "Are customers charged by EDD Hub?",
-    answer: "No. Customers order and pay through the takeaway as normal."
-  },
-  {
-    question: "Is VAT charged?",
-    answer:
-      "EDD Hub is not currently VAT registered. VAT treatment may change if EDD Hub becomes VAT registered later."
-  }
-];
 ---
 
-<BaseLayout title={seo.pricing.title} description={seo.pricing.description} path={seo.pricing.path}>
+<BaseLayout {...seo.pricing}>
   <main>
-    <PageHero
-      title="Pricing built for busy takeaways"
-      intro="Start with the launch month, use the lower subscribed platform fees, then choose whether subscription or no-subscription pricing fits how often you use EDD Hub."
-      primaryHref="/contact#takeaway-enquiry"
-      primaryLabel="Register interest"
-      secondaryHref="/how-it-works"
-      secondaryLabel="How it works"
-    />
-
-    <Section title="Your first month is subscription-free" intro="Use the first month to see how often you need EDD Hub before choosing your long-term pricing path." tone="white">
-      <div class="glass-panel gold-edge rounded-lg p-5 sm:p-7">
-        <div class="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-          <div>
-            <p class="text-sm font-extrabold text-[#a96f40]">Launch month</p>
-            <h2 class="mt-2 text-3xl font-extrabold leading-tight text-[#601d1d]">
-              First month: no subscription charge
-            </h2>
-            <p class="mt-4 leading-7 text-[#5d4c43]">
-              You still get the lower subscribed platform fees during the launch month. After that, subscription is £24.99/month unless the takeaway cancels. Driver payment, platform fees and any relevant cancellation compensation remain separate from the waived monthly subscription charge.
-            </p>
-          </div>
-
-          <ul class="grid gap-3 text-sm font-bold leading-6 text-[#4a3731] sm:grid-cols-2">
-            {launchPoints.map((point) => <li class="rounded-lg border border-[#a97c50]/14 bg-white/78 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.62)]">{point}</li>)}
-          </ul>
+    <section class="paper-head">
+      <div class="wrap">
+        <span class="overline">Takeaway pricing</span>
+        <h1>
+          Pay by the run.
+          <br />
+          <em>Keep the basket.</em>
+        </h1>
+        <p>
+          Agree a fee with the driver. Pay EDD a separate platform fee based on the number of drops. A bigger
+          food order doesn’t increase that fee.
+        </p>
+        <div class="actions">
+          <a class="pill red" href="#compare">
+            Compare costs <Mark name="down" size={18} />
+          </a>
+          <a class="text-link" href="/legal/payment-billing/">
+            Billing terms <Mark name="arrow" size={18} />
+          </a>
         </div>
       </div>
-    </Section>
-
-    <Section title="Choose the path that matches your usage" intro="After the launch month, pick the option that fits how often you use EDD Hub for overflow delivery support." tone="warm">
-      <div class="grid gap-5 lg:grid-cols-2">
-        <article class="glow-card gold-edge lift-card rounded-lg p-6">
-          <p class="text-sm font-extrabold text-[#a96f40]">Better value for regular use</p>
-          <h2 class="mt-2 text-2xl font-extrabold text-[#601d1d]">Subscribed plan</h2>
-          <p class="mt-3 text-sm leading-6 text-[#5d4c43]">
-            Best for takeaways using EDD Hub regularly, especially when delivery support is needed most weeks.
+    </section>
+    <section class="detail butter" id="plans">
+      <div class="wrap two">
+        <div>
+          <span class="overline">Platform fees</span>
+          <h2>Your first month</h2>
+          <p class="summary">
+            The first month’s subscription is waived and you get the lower fees. Driver pay, platform fees and
+            any applicable cancellation compensation still apply.
           </p>
-          <div class="mt-5 rounded-lg border border-[#fbb040]/24 bg-white/82 p-4">
-            <p class="text-sm font-extrabold text-[#301d14]">Monthly subscription after the free month</p>
-            <p class="mt-2 text-2xl font-extrabold text-[#601d1d]">{pricing.monthlySubscription.amountLabel}</p>
-            <p class="mt-2 text-sm leading-6 text-[#5d4c43]">Continues after the first month unless the takeaway cancels.</p>
-          </div>
-          <ul class="mt-5 grid gap-2 text-sm font-bold text-[#4a3731] sm:grid-cols-2">
-            {subscribedFeeList.map((item) => <li class="rounded-lg border border-[#fbb040]/18 bg-white/82 px-4 py-3">{item}</li>)}
-          </ul>
-        </article>
-
-        <article class="premium-card gold-edge lift-card rounded-lg p-6">
-          <p class="text-sm font-extrabold text-[#a96f40]">Valid for occasional use</p>
-          <h2 class="mt-2 text-2xl font-extrabold text-[#601d1d]">No-subscription plan</h2>
-          <p class="mt-3 text-sm leading-6 text-[#5d4c43]">
-            Best for occasional use if EDD Hub is only needed rarely and a monthly subscription would not suit your usage.
+          <p class="mt-4">
+            After that it’s {pricing.monthlySubscription.amountLabel} unless you cancel. Without a
+            subscription each qualifying run costs £1 more.
           </p>
-          <div class="mt-5 rounded-lg border border-[#a97c50]/16 bg-white/82 p-4">
-            <p class="text-sm font-extrabold text-[#301d14]">Monthly subscription</p>
-            <p class="mt-2 text-lg font-extrabold text-[#601d1d]">£0/month</p>
-          </div>
-          <ul class="mt-5 grid gap-2 text-sm font-bold text-[#4a3731] sm:grid-cols-2">
-            {noSubscriptionFeeList.map((item) => <li class="rounded-lg border border-[#a97c50]/16 bg-white/82 px-4 py-3">{item}</li>)}
-          </ul>
-        </article>
-      </div>
-    </Section>
-
-    <Section title="Platform fee comparison" intro="The driver payment is not included in this table. The takeaway sets the driver payment for each run." tone="white">
-      <p class="mb-3 text-sm font-bold text-[#6e5a4f] md:hidden">Swipe or scroll sideways to compare every fee.</p>
-      <div class="glass-panel overflow-x-auto rounded-lg focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2" role="region" aria-label="Platform fee comparison table" tabindex="0">
-        <table class="w-full min-w-[720px] border-collapse text-left text-sm">
-          <caption class="sr-only">Subscribed and no-subscription platform fees by request type</caption>
-          <thead class="bg-[linear-gradient(135deg,#601d1d,#3b1014)] text-[#fffaf3]">
-            <tr>
-              <th class="px-4 py-4 font-extrabold" scope="col">Request type</th>
-              <th class="px-4 py-4 font-extrabold" scope="col">Subscribed platform fee</th>
-              <th class="px-4 py-4 font-extrabold" scope="col">No-subscription platform fee</th>
-              <th class="px-4 py-4 font-extrabold" scope="col">Difference</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[#eadfce]">
-            {
-              pricingComparison.map((row) => (
-                <tr class="text-[#4a3731]">
-                  <th class="px-4 py-4 font-extrabold text-[#601d1d]" scope="row">{row.requestType}</th>
-                  <td class="px-4 py-4 font-bold">{row.subscribedFee}</td>
-                  <td class="px-4 py-4 font-bold">{row.noSubscriptionFee}</td>
-                  <td class="px-4 py-4 font-bold">{row.difference}</td>
+          <Guide line="At 25 qualifying runs a month the £1 per run saving covers the £24.99 subscription. A four-drop bundle counts as one run." />
+        </div>
+        <div class="ledger">
+          <table>
+            <caption>EDD fees per run</caption>
+            <thead>
+              <tr>
+                <th scope="col">Drops</th>
+                <th scope="col">Subscribed</th>
+                <th scope="col">No plan</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pricingComparison.map((r, i) => (
+                <tr>
+                  <th scope="row">{i + 1}</th>
+                  <td>{r.subscribedFee}</td>
+                  <td>{r.noSubscriptionFee}</td>
                 </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </Section>
-
-    <Section title="When does subscription make sense?" intro="For single deliveries and bundle runs, the subscribed plan saves £1 per run compared with no-subscription pricing." tone="warm">
-      <div class="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-        <article class="premium-card gold-edge rounded-lg p-6">
-          <h2 class="text-xl font-extrabold text-[#601d1d]">Around 25 qualifying runs</h2>
-          <p class="mt-3 leading-7 text-[#5d4c43]">
-            At £24.99/month, subscription is roughly break-even at about 25 qualifying runs per month. A qualifying run is a single delivery or bundle run.
-          </p>
-        </article>
-        <article class="premium-card gold-edge rounded-lg p-6">
-          <h2 class="text-xl font-extrabold text-[#601d1d]">Example monthly usage</h2>
-          <ul class="mt-3 grid gap-3 text-sm font-bold leading-6 text-[#4a3731]">
-            <li class="rounded-lg border border-[#a97c50]/14 bg-white/78 px-4 py-3">10 qualifying runs/month: no-subscription is usually cheaper.</li>
-            <li class="rounded-lg border border-[#a97c50]/14 bg-white/78 px-4 py-3">25 qualifying runs/month: subscription is roughly break-even.</li>
-            <li class="rounded-lg border border-[#a97c50]/14 bg-white/78 px-4 py-3">50 qualifying runs/month: subscription can save around £25/month compared with no-subscription pricing.</li>
-          </ul>
-        </article>
-      </div>
-      <p class="mt-5 rounded-lg border border-[#a97c50]/16 bg-[#fffaf3]/86 px-5 py-4 text-sm font-bold leading-6 text-[#5d4c43]">
-        Each current request type saves £1 per completed run with subscription compared with no-subscription pricing.
-      </p>
-    </Section>
-
-    <Section title="Which path fits your takeaway?" intro="These examples are a guide, not a guaranteed saving for every takeaway." tone="white">
-      <div class="grid gap-4 md:grid-cols-3">
-        {
-          scenarios.map((scenario, index) => (
-            <article class:list={["gold-edge premium-hover rounded-lg border p-5 shadow-[0_12px_30px_rgba(48,29,20,0.06)]", scenarioTones[index]]}>
-              <h2 class="text-lg font-extrabold">{scenario.title}</h2>
-              <p class="mt-3 text-sm leading-6 text-[#5d4c43]">{scenario.example}</p>
-              <p class="mt-4 rounded-lg bg-white px-4 py-3 text-sm font-extrabold leading-6 text-[#301d14]">
-                {scenario.recommendation}
-              </p>
-            </article>
-          ))
-        }
-      </div>
-    </Section>
-
-    <Section title="Example run" intro="A takeaway creates a single delivery run." tone="warm">
-      <div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <div class="glow-panel gold-edge rounded-lg p-6 text-[#fffaf3]">
-          <p class="text-sm font-extrabold text-[#f4d9b2]">Single delivery</p>
-          <p class="mt-4 text-5xl font-extrabold">£1.50</p>
-          <p class="mt-2 text-sm font-extrabold text-[#fbb040]">Subscribed platform fee</p>
-        </div>
-
-        <div class="premium-card gold-edge rounded-lg p-6">
-          <ul class="grid gap-3 text-sm font-bold leading-6 text-[#4a3731] sm:grid-cols-2">
-            {exampleRunItems.map((item) => <li class="rounded-lg border border-[#a97c50]/14 bg-white/78 px-4 py-3">{item}</li>)}
-          </ul>
-          <p class="mt-5 text-sm leading-6 text-[#5d4c43]">
-            The takeaway chooses the driver payment offered for each run.
+              ))}
+            </tbody>
+          </table>
+          <p class="mt-5 text-sm">
+            Add the agreed driver pay to the fee above. Check the quote in your app before you send.
           </p>
         </div>
       </div>
-    </Section>
-
-    <Section title="Simple weekly billing" intro="EDD Hub records platform fees and invoices takeaways weekly." tone="warm">
-      <div class="billing-flow grid gap-4 md:grid-cols-3">
-        <article class="premium-card gold-edge relative rounded-lg p-5">
-          <span class="flow-number mb-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#601d1d] text-sm font-extrabold text-[#fffaf3]">1</span>
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Weekly period</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">Monday 06:00 to the following Monday 05:59:59.</p>
-        </article>
-        <article class="premium-card gold-edge relative rounded-lg p-5">
-          <span class="flow-number mb-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#fbb040] text-sm font-extrabold text-[#601d1d]">2</span>
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Manual launch payment</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">An approved takeaway can authorise weekly card collections in Account. If an invoice includes a delivery that needs manual settlement, the whole invoice is held for review. Check Billing before paying to avoid a duplicate payment.</p>
-        </article>
-        <article class="premium-card gold-edge relative rounded-lg p-5">
-          <span class="flow-number mb-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#4a2635] text-sm font-extrabold text-white">3</span>
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Bank details</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">Bank details appear on invoices only.</p>
-        </article>
+    </section>
+    <Compare pricingPage />
+    <section class="detail butter">
+      <div class="wrap two">
+        <h2>Who pays whom?</h2>
+        <div class="facts">
+          <h3>Customers pay the takeaway</h3>
+          <p>
+            You keep your orders, your prices and the customer relationship. EDD doesn’t collect food
+            payments.
+          </p>
+          <h3>The run shows how the driver gets paid</h3>
+          <p>
+            For eligible weekly runs, EDD collects by card and arranges Friday payouts. Some payments need
+            manual settlement. Only pay a driver directly if the run says so.
+          </p>
+          <a class="text-link" href="/contact/#takeaway-enquiry">
+            Ask about billing <Mark name="arrow" size={18} />
+          </a>
+        </div>
       </div>
-    </Section>
-
-    <Section title="Pricing FAQs" intro="Short answers for takeaway owners comparing the launch and long-term options." tone="warm">
-      <div class="grid gap-4 md:grid-cols-2">
-        {
-          faqs.map((faq) => (
-            <article class="premium-card gold-edge rounded-lg p-5">
-              <h2 class="text-base font-extrabold text-[#601d1d]">{faq.question}</h2>
-              <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{faq.answer}</p>
-            </article>
-          ))
-        }
-      </div>
-    </Section>
-
-    <CTASection
-      title="Start with the free subscription month"
-      text="Register interest and we'll explain the launch month, pricing options and onboarding before your account goes live."
-      primaryLabel="Register interest"
-      primaryHref="/contact#takeaway-enquiry"
-      secondaryLabel="Contact EDD Hub"
-      secondaryHref="/contact#general-enquiry"
-    />
+    </section>
+    <Finish role="takeaway" />
   </main>
 </BaseLayout>
+<style>
+  table {
+    width: 100%;
+    text-align: right;
+    font-size: clamp(0.84rem, 2.8vw, 1.12rem);
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    text-align: left;
+    font: 800 clamp(1.5rem, 3vw, 2.2rem) var(--display);
+    letter-spacing: -0.04em;
+    margin-bottom: 20px;
+  }
+  th:first-child {
+    text-align: left;
+  }
+  td,
+  th {
+    padding: 14px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+</style>

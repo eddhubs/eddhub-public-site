@@ -1,0 +1,35 @@
+---
+const { name, size = 22 } = Astro.props;
+const strokes: Record<string, string> = {
+  arrow: "M4 12h16m-7-7 7 7-7 7",
+  up: "M5 19 19 5M6 5h13v13",
+  pin: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+  gift: "M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8C2 8 5 1 8.5 3 10 4 12 8 12 8Zm0 0c10 0 7-7 3.5-5C14 4 12 8 12 8Z",
+  shop: "M4 12v9h16v-9M4 3h16l2 6c0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0zM9 21v-6h6v6",
+  helmet: "M3 17V12a9 9 0 0 1 17-4h-8l2 5h7v4l-8 3-4-3z M6 11h.1",
+  chat: "M21 11a9 9 0 0 1-9 9c-1.5 0-3-.3-4.3-1L3 21l1.5-5A9 9 0 1 1 21 11ZM8 11h.1m3.9 0h.1m3.9 0h.1",
+  close: "M5 5l14 14M5 19 19 5",
+  menu: "M3 7h18M3 16h18",
+  cookie: "M20.5 10A5 5 0 0 1 14 3a9.4 9.4 0 1 0 6.5 7ZM8 10h.1m3.9 5h.1M7 15h.1",
+  down: "M12 4v16m-7-7 7 7 7-7",
+  check: "M4 12l5 5L20 6",
+  camera: "M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
+  pound: "M18 6a5 5 0 0 0-10 2v6q0 4-3 5h14M5 12h10",
+  ticket: "M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h4",
+  bike: "M8 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm14 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM2 13h8V9H4v2m6 2v4h3l4-7m-3-5h3l2 8",
+};
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={strokes[name]} />
+</svg>

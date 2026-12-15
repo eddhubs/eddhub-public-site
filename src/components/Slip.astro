@@ -1,0 +1,182 @@
+---
+import Mark from "./Mark.astro";
+---
+
+<div class="phone-art">
+  <div class="device">
+    <div class="ear"></div>
+    <b class="overline">Try a sample slip</b>
+    <div class="screen" data-slip="0">
+      <div class="sample">
+        <Mark name="shop" size={32} />
+        <b>THE BURGER BAR</b>
+        <p>
+          Order 042 · Perth
+          <br />
+          14 Sample Street
+          <br />2 × Cheeseburger
+          <br />1 × Large fries
+        </p>
+      </div>
+      <button class="pill red" type="button">
+        <Mark name="camera" />
+        Scan sample
+      </button>
+    </div>
+    <div class="screen" data-slip="1" hidden>
+      <strong>Check the scan</strong>
+      <p>Order 042 · 14 Sample Street</p>
+      <label>
+        House number
+        <input type="number" value="14" required min="1" max="99" inputmode="numeric" />
+      </label>
+      <label>
+        Offer driver
+        <select>
+          <option>£4.50</option>
+          <option selected>£5.00</option>
+          <option>£5.50</option>
+          <option>£6.00</option>
+        </select>
+      </label>
+      <button class="pill red" type="button">
+        Send example <Mark name="arrow" size={18} />
+      </button>
+    </div>
+    <div class="screen" data-slip="2" hidden>
+      <div class="tick">
+        <Mark name="check" size={45} />
+      </div>
+      <strong>Example sent!</strong>
+      <p role="status"></p>
+      <button class="pill outline" type="button">
+        Try again
+      </button>
+    </div>
+    <small>Demo only · No photo or real dispatch</small>
+  </div>
+</div>
+<script>
+  const screens = document.querySelectorAll<HTMLElement>("[data-slip]");
+  screens.forEach(
+    (screen, i) =>
+      (screen.querySelector("button")!.onclick = () => {
+        const next = screens[(i + 1) % screens.length];
+        const house = screens[1].querySelector("input")!;
+        if (i === 1) {
+          if (!house.reportValidity()) return;
+          const fee = screens[1].querySelector("select")!.value;
+          screens[2].querySelector("p")!.textContent =
+            house.value + " Sample Street · " + fee + " offered. In the app, wait for a driver to accept.";
+        }
+        if (i === 2) {
+          house.value = "14";
+          screens[1].querySelector("select")!.selectedIndex = 1;
+        }
+        screen.hidden = true;
+        next.hidden = false;
+        next.setAttribute("tabindex", "-1");
+        next.focus({ preventScroll: true });
+      }),
+  );
+</script>
+<style>
+  .phone-art {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+  }
+  .phone-art:before {
+    content: "";
+    width: min(98%, 470px);
+    aspect-ratio: 1;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--gold);
+    z-index: -1;
+  }
+  .device {
+    width: min(325px, 100%);
+    background: #fffef8;
+    padding: 10px 20px 22px;
+    border-radius: 40px;
+    border: 7px solid var(--ink);
+    box-shadow: 7px 8px 0 #853c21;
+    text-align: center;
+  }
+  .ear {
+    margin: 0 auto 21px;
+    background: var(--ink);
+    height: 10px;
+    width: 28%;
+    border-radius: 100px;
+  }
+  .overline {
+    margin: auto;
+  }
+  .screen {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 20px;
+    min-height: 349px;
+    align-items: center;
+  }
+  .sample {
+    display: grid;
+    justify-items: center;
+    background: var(--paper);
+    padding: 14px 18px;
+    gap: 10px;
+    border-block: 4px dotted #cdb995;
+    transform: rotate(-3deg);
+    font: 1rem/1.45 monospace;
+  }
+  .sample p {
+    text-align: left;
+    font-size: 0.9rem;
+  }
+  .screen strong {
+    font: 800 1.55rem var(--display);
+  }
+  .pill {
+    margin-top: auto;
+    width: 100%;
+    font-size: 1rem;
+    min-height: 50px;
+  }
+  small {
+    font-size: 0.78rem;
+    display: block;
+    margin-top: 15px;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    font-size: 0.88rem;
+    font-weight: 750;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  input,
+  select {
+    width: 43%;
+    font-size: 1rem;
+    border: 1px solid #836656;
+    padding: 9px;
+    border-radius: 10px;
+  }
+  .tick {
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    border-radius: 50%;
+    padding: 18px;
+    margin-top: 22px;
+  }
+</style>

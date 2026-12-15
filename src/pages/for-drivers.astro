@@ -1,69 +1,106 @@
 ---
-import CTASection from "../components/CTASection.astro";
-import IconCard from "../components/IconCard.astro";
-import PageHero from "../components/PageHero.astro";
-import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Mark from "../components/Mark.astro";
+import Guide from "../components/Guide.astro";
+import Finish from "../components/Finish.astro";
+import Bid from "../components/Bid.astro";
 import { seo } from "../data/site";
 ---
 
-<BaseLayout title={seo.drivers.title} description={seo.drivers.description} path={seo.drivers.path}>
+<BaseLayout {...seo.drivers}>
   <main>
-    <PageHero
-      title="Local delivery runs. Your choice whether to accept."
-      intro="Independent drivers can review local delivery runs, see the offered payment and delivery area, and choose whether a run works for them."
-      mascot="driver"
-      primaryHref="/contact#driver-enquiry"
-      primaryLabel="Register driver interest"
-      secondaryHref="/safety-and-trust"
-      secondaryLabel="Safety and trust"
-    />
-
-    <Section title="Driver choice stays central" intro="EDD Hub is not an employer and does not guarantee jobs or earnings. Drivers are reviewed before they can go online, and every run remains a choice." tone="white">
-      <div class="flow-grid grid gap-4 md:grid-cols-3">
-        <IconCard class="flow-step gold-edge" icon="route" title="Review local runs" text="See the run information available in the app before deciding whether to accept." tone="copper" />
-        <IconCard class="flow-step gold-edge" icon="check" title="Choose whether to accept" text="Independent drivers are not promised work and are not required to accept every run." tone="bronze" />
-        <IconCard class="flow-step gold-edge" icon="shield" title="Onboarding review" text="Drivers are reviewed before becoming active and provide documents during onboarding." tone="brand" />
+    <section class="detail">
+      <div class="wrap two">
+        <div>
+          <span class="overline">
+            <Mark name="helmet" />
+            For drivers
+          </span>
+          <h1>
+            Take it.
+            <br />
+            <em>Or bid higher.</em>
+          </h1>
+          <p class="summary">
+            Too far for a fiver? Where bidding is enabled, ask for more. Your bid is private. If another
+            driver accepts the posted price first, you miss that job.
+          </p>
+          <div class="actions">
+            <a class="pill red" href="https://eddhub.app/driver/register">
+              Apply to drive <Mark name="up" size={18} />
+            </a>
+            <a class="text-link" href="/perth-driver-launch-bonus/">
+              £50 Perth bonus <Mark name="arrow" size={18} />
+            </a>
+          </div>
+          <Guide line="Only bid when safely parked. Leave the app open to confirm if you’re picked." />
+        </div>
+        <Bid />
       </div>
-    </Section>
-
-    <Section title="How to get started" intro="Register interest first. Driver accounts are reviewed before they can receive runs." tone="warm">
-      <div class="flow-grid grid gap-4 md:grid-cols-4">
-        <IconCard class="flow-step gold-edge" icon="message" title="1. Register your interest" text="Tell us where you want to drive and how to contact you." tone="brand" />
-        <IconCard class="flow-step gold-edge" icon="list" title="2. Provide the required details" text="Before going live, drivers need to provide the required identity, vehicle, insurance and right-to-work information." tone="gold" />
-        <IconCard class="flow-step gold-edge" icon="shield" title="3. EDD Hub reviews the application" text="Driver accounts are reviewed before they can receive runs." tone="bronze" />
-        <IconCard class="flow-step gold-edge" icon="check" title="4. Go online when approved" text="Once approved in an active area, drivers can review available runs and choose whether to accept." tone="plum" />
+    </section>
+    <div class="checkers" aria-hidden="true"></div>
+    <section class="detail butter">
+      <div class="wrap two">
+        <div>
+          <span class="overline">The small print, up front</span>
+          <h2>Know what the run pays.</h2>
+          <p class="summary">
+            Choose when to go online. Check the pickup, drops and pay before you decide. You work
+            independently. Jobs and earnings aren’t guaranteed.
+          </p>
+        </div>
+        <div class="facts">
+          <h3>One price for the run</h3>
+          <p>
+            A run can have up to four drops. The offer is for the whole run. The takeaway pays EDD’s platform
+            fee separately.
+          </p>
+          <h3>When a bid can win</h3>
+          <p>
+            If the original offer expires without a taker, the takeaway can choose a bid. Confirm in time and
+            check the run appears in your active jobs before setting off.
+          </p>
+          <h3>When you get paid</h3>
+          <p>
+            Check the payment arrangement on the run. EDD Hub arranges eligible weekly payouts on Friday after
+            the period closes. Bank arrival can be later. The takeaway pays you directly on direct-payment
+            runs.
+          </p>
+          <a class="text-link" href="/legal/payment-billing/">
+            Payment details <Mark name="arrow" size={18} />
+          </a>
+        </div>
       </div>
-    </Section>
-
-    <Section title="Good fit for" intro="EDD Hub suits independent drivers who want clear local run details before deciding." tone="white">
-      <div class="grid gap-4 md:grid-cols-2">
-        <article class="premium-card gold-edge rounded-lg p-5">
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Drivers who know the local area</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">EDD Hub works best when drivers understand local streets, takeaway areas and realistic collection times.</p>
-        </article>
-        <article class="premium-card gold-edge rounded-lg p-5">
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Drivers who want to choose each run</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">You see the offered payment and delivery area before deciding whether to accept.</p>
-        </article>
-        <article class="premium-card gold-edge rounded-lg p-5">
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Drivers who can respond quickly</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">Runs are time-sensitive, so the best fit is someone who can collect when they say 5 mins or 10 mins.</p>
-        </article>
-        <article class="premium-card gold-edge rounded-lg p-5">
-          <h2 class="text-lg font-extrabold text-[#601d1d]">Drivers adding local work around other commitments</h2>
-          <p class="mt-2 text-sm leading-6 text-[#5d4c43]">EDD Hub can sit alongside other lawful delivery work, without guaranteed shifts or fixed hours.</p>
-        </article>
+    </section>
+    <section class="detail">
+      <div class="wrap two">
+        <div class="mini-scene">
+          <img
+            alt="EDD on his scooter"
+            loading="lazy"
+            src="/images/brand/edd-mascot-driver.png"
+            width="406"
+            height="354"
+          />
+        </div>
+        <div>
+          <span class="overline">Joining EDD Hub</span>
+          <h2>Get ready to roll.</h2>
+          <p class="summary">
+            Pick your vehicle in the application. You’ll be asked for identity and right-to-work evidence,
+            plus the documents for your vehicle. For a car, have your driving licence and suitable delivery
+            insurance ready.
+          </p>
+          <p class="mt-4">
+            We review applications before you can take jobs. Use the secure application for documents. Keep
+            them out of chat.
+          </p>
+          <a class="text-link mt-4" href="/legal/driver-terms/">
+            Read the driver terms <Mark name="arrow" size={18} />
+          </a>
+        </div>
       </div>
-    </Section>
-
-    <CTASection
-      title="Register driver interest"
-      text="Share your name, town and contact details so EDD Hub can follow up about local driver onboarding."
-      primaryLabel="Register driver interest"
-      primaryHref="/contact#driver-enquiry"
-      secondaryLabel="View locations"
-      secondaryHref="/locations"
-    />
+    </section>
+    <Finish role="driver" />
   </main>
 </BaseLayout>

@@ -1,48 +1,50 @@
 ---
-import CTASection from "../components/CTASection.astro";
-import IconCard from "../components/IconCard.astro";
-import PageHero from "../components/PageHero.astro";
-import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Mark from "../components/Mark.astro";
+import RunStory from "../components/RunStory.astro";
+import Guide from "../components/Guide.astro";
+import Finish from "../components/Finish.astro";
 import { seo } from "../data/site";
 ---
 
-<BaseLayout title={seo.howItWorks.title} description={seo.howItWorks.description} path={seo.howItWorks.path}>
+<BaseLayout {...seo.howItWorks}>
   <main>
-    <PageHero
-      title="How EDD Hub works"
-      intro="EDD Hub helps takeaways create overflow delivery runs, share them with local drivers, and follow progress after a driver accepts."
-      primaryHref="/contact#takeaway-enquiry"
-      primaryLabel="Register interest"
-      secondaryHref="/for-takeaways"
-      secondaryLabel="For takeaways"
-    />
-
-    <Section title="For takeaways" intro="EDD Hub is designed for the moments when your takeaway needs extra delivery capacity around your existing order flow." tone="white">
-      <div class="flow-grid grid gap-4 md:grid-cols-4">
-        <IconCard class="flow-step gold-edge" icon="takeaway" title="1. Create a run" text="Start a delivery run when your own driver capacity is stretched." tone="brand" />
-        <IconCard class="flow-step gold-edge" icon="message" title="2. Add key details" text="Share the collection, destination area, order references and any important handover notes." tone="gold" />
-        <IconCard class="flow-step gold-edge" icon="pricing" title="3. Set driver payment" text="Choose the payment offered to the driver for that run." tone="bronze" />
-        <IconCard class="flow-step gold-edge" icon="list" title="4. Follow progress" text="After a driver accepts, keep track of the run through the EDD Hub app." tone="plum" />
+    <section class="paper-head">
+      <div class="wrap">
+        <span class="overline">A run with EDD</span>
+        <h1>
+          From slip to <em>street.</em>
+        </h1>
+        <p>
+          It’s Friday in Perth. The burgers are ready, your driver’s still out and the next order’s just come
+          in. Here’s what happens on both sides of the counter.
+        </p>
       </div>
-    </Section>
-
-    <Section title="For drivers" intro="Independent drivers can register interest, complete the review steps, and only accept runs that suit them." tone="warm">
-      <div class="flow-grid grid gap-4 md:grid-cols-4">
-        <IconCard class="flow-step gold-edge" icon="message" title="1. Register interest" text="Apply or register interest in an active or planned local area." tone="brand" />
-        <IconCard class="flow-step gold-edge" icon="shield" title="2. Complete onboarding" text="Provide the required information so EDD Hub can review your driver profile." tone="bronze" />
-        <IconCard class="flow-step gold-edge" icon="route" title="3. Review runs" text="Once approved and online in an active area, review available local delivery runs." tone="copper" />
-        <IconCard class="flow-step gold-edge" icon="check" title="4. Accept if suitable" text="Choose whether to accept, then collect and complete the delivery." tone="plum" />
+    </section>
+    <div class="checkers" aria-hidden="true"></div>
+    <RunStory />
+    <section class="detail">
+      <div class="wrap two">
+        <div>
+          <h2>When the driver arrives</h2>
+          <Guide line="Check the driver details and match the run reference to the right bags. For bundles, keep the slips in drop order." />
+        </div>
+        <div class="facts">
+          <h3>Keep an eye on progress</h3>
+          <p>
+            The driver marks collection and each delivery. The takeaway can see status updates in the app.
+          </p>
+          <h3>Something gone wrong?</h3>
+          <p>
+            Use in-app Support for a live run. For general questions use the enquiries page. Leave customer
+            details out of public chat.
+          </p>
+          <a class="text-link" href="/safety-and-trust/">
+            Safety and trust <Mark name="arrow" />
+          </a>
+        </div>
       </div>
-    </Section>
-
-    <CTASection
-      title="Not sure where you fit?"
-      text="Start with the contact page and choose takeaway, driver, general, or partnership or media enquiry."
-      primaryLabel="Contact EDD Hub"
-      primaryHref="/contact"
-      secondaryLabel="Read FAQs"
-      secondaryHref="/faqs"
-    />
+    </section>
+    <Finish />
   </main>
 </BaseLayout>

@@ -20,21 +20,21 @@ export const site = {
 
 export const seo = {
   home: {
-    title: "EDD Hub | Overflow delivery support for takeaways",
+    title: "EDD Hub | A fairer deal on wheels in Perth",
     description:
-      "EDD Hub connects takeaways needing short-notice delivery support with approved independent drivers in their local area.",
+      "Perth takeaways set the driver fee. Independent drivers choose the runs that work for them. Compare your costs or apply to drive with EDD Hub.",
     path: "/"
   },
   takeaways: {
     title: "For takeaways | EDD Hub overflow delivery support",
     description:
-      "Delivery backup for busy takeaway nights. Send single or bundled runs to approved local independent drivers when your own drivers are stretched.",
+      "Scan an order slip with AI, check the details and offer a run to local drivers. Compare EDD Hub fees with your current delivery costs.",
     path: "/for-takeaways"
   },
   drivers: {
     title: "Drive with EDD Hub | Local delivery opportunities",
     description:
-      "Approved independent drivers can review local delivery runs, see key run details, and choose whether to accept.",
+      "See the pay and route first. Accept the posted price, pass, or bid for more on eligible runs. Find out how to qualify for the Perth driver launch bonus.",
     path: "/for-drivers"
   },
   howItWorks: {

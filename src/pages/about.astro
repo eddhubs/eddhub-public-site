@@ -1,38 +1,67 @@
 ---
-import CTASection from "../components/CTASection.astro";
-import IconCard from "../components/IconCard.astro";
-import PageHero from "../components/PageHero.astro";
-import Section from "../components/Section.astro";
+import Guide from "../components/Guide.astro";
+import Finish from "../components/Finish.astro";
+import Mark from "../components/Mark.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PerthScene from "../components/PerthScene.astro";
 import { seo } from "../data/site";
 ---
 
-<BaseLayout title={seo.about.title} description={seo.about.description} path={seo.about.path}>
+<BaseLayout {...seo.about}>
   <main>
-    <PageHero
-      title="Why EDD Hub exists"
-      intro="EDD Hub exists because local takeaways can face delivery pressure without needing a customer marketplace."
-      primaryHref="/contact#general-enquiry"
-      primaryLabel="Contact EDD Hub"
-      secondaryHref="/how-it-works"
-      secondaryLabel="How it works"
-    />
-
-    <Section title="A practical local problem" intro="Busy takeaway nights can be affected by driver shortages, bundled runs, weather, sickness or sudden demand. EDD Hub focuses on coordinating overflow support around those moments." tone="white">
-      <div class="grid gap-4 md:grid-cols-3">
-        <IconCard class="gold-edge" icon="takeaway" title="Takeaways keep their operation" text="EDD Hub supports existing takeaway workflows instead of replacing ordering." tone="brand" />
-        <IconCard class="gold-edge" icon="driver" title="Drivers stay independent" text="Drivers choose whether to accept available runs and are not employed by EDD Hub." tone="bronze" />
-        <IconCard class="gold-edge" icon="location" title="Local first" text="The public rollout starts locally and grows carefully based on real demand." tone="plum" />
+    <section class="detail">
+      <div class="wrap two">
+        <div>
+          <span class="overline">
+            <Mark name="pin" />
+            About EDD Hub
+          </span>
+          <h1>
+            Same mile.
+            <br />
+            <em>Bigger bill?</em>
+          </h1>
+          <p class="summary">
+            Why should a takeaway pay more for delivery because someone added a side of chips? Why should the
+            driver have so little say in the price?
+          </p>
+          <p class="summary">We started EDD Hub in Perth to give both sides a choice.</p>
+        </div>
+        <div>
+          <PerthScene />
+        </div>
       </div>
-    </Section>
-
-    <Section title="What EDD Hub focuses on" intro="EDD Hub keeps the focus on practical delivery support for takeaways and clear choices for independent drivers." tone="warm">
-      <div class="grid gap-3 text-sm font-bold leading-6 text-[#4a3731] md:grid-cols-2">
-        <p class="premium-card gold-edge rounded-lg p-4">Support local takeaways during busy service periods.</p>
-        <p class="premium-card gold-edge rounded-lg p-4">Help approved drivers review suitable local runs.</p>
+    </section>
+    <div class="checkers" aria-hidden="true"></div>
+    <section class="detail butter">
+      <div class="wrap two">
+        <div>
+          <h2>When the Friday rush hits</h2>
+          <p class="summary">
+            Your regular driver is out, three bags are ready and the phone is ringing again. Offer a run to
+            local independent drivers and let them decide what works for them.
+          </p>
+          <Guide line="A fair offer covers more than miles. Think about the time it takes to reach the kitchen and wait for the bags." />
+        </div>
+        <div class="facts">
+          <h3>The kitchen keeps the order</h3>
+          <p>
+            You set the driver offer. You pay EDD by the run, so selling an extra side doesn’t increase the
+            platform fee.
+          </p>
+          <h3>The driver gets a say</h3>
+          <p>
+            Drivers see the fee first. They can take it, pass or, on eligible runs, suggest a price of their
+            own. If another driver takes the original offer, a bid misses out.
+          </p>
+          <h3>We start local</h3>
+          <p>Perth comes first. Takeaways and drivers in Dundee and Fife can join our waiting lists.</p>
+          <a class="text-link" href="/locations/">
+            Find your area <Mark name="arrow" size={18} />
+          </a>
+        </div>
       </div>
-    </Section>
-
-    <CTASection title="Talk to EDD Hub" text="Register interest as a takeaway, independent driver, partner or media contact." primaryLabel="Contact EDD Hub" primaryHref="/contact" secondaryLabel="Read FAQs" secondaryHref="/faqs" />
+    </section>
+    <Finish />
   </main>
 </BaseLayout>

@@ -1,0 +1,29 @@
+---
+const { line } = Astro.props;
+---
+
+<div class="guide">
+  <span class="portrait" aria-hidden="true">
+    <img src="/images/brand/edd-logo-full.png" width="1000" height="1000" alt="" />
+  </span>
+  <p>
+    <strong>EDD’s tip</strong>
+    {line}
+  </p>
+</div>
+<style>
+  .guide {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    max-width: 30rem;
+    line-height: 1.42;
+    font-size: 1rem;
+    margin-top: 25px;
+  }
+  .guide strong {
+    display: block;
+    color: var(--red);
+    font-weight: 850;
+  }
+</style>

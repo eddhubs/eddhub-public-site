@@ -1,0 +1,398 @@
+---
+import Mark from "./Mark.astro";
+const questions = [
+  "How do I get the £50 bonus?",
+  "How does bidding work?",
+  "How do I scan a slip?",
+  "What are the fees?",
+];
+---
+
+<button class="ask-edd" type="button" aria-controls="ask-panel" aria-haspopup="dialog" aria-label="Ask EDD">
+  <span class="portrait" aria-hidden="true">
+    <img src="/images/brand/edd-logo-full.png" alt="" width="1000" height="1000" />
+  </span>
+  <span>Ask EDD</span>
+  <Mark name="chat" size={20} />
+</button>
+<dialog id="ask-panel" aria-labelledby="ask-title" aria-describedby="ask-note">
+  <header>
+    <span class="portrait" aria-hidden="true">
+      <img src="/images/brand/edd-logo-full.png" alt="" width="1000" height="1000" />
+    </span>
+    <div>
+      <h2 id="ask-title">Ask EDD</h2>
+      <p>EDD Hub AI assistant</p>
+    </div>
+    <button type="button" class="close" aria-label="Close chat" autofocus>
+      <Mark name="close" />
+    </button>
+  </header>
+  <div class="chat-layout">
+    <div class="conversation">
+      <div class="bubble">Hi, I’m EDD! Ask me about driving, takeaway deliveries or how EDD Hub works.</div>
+      <div class="suggestions">
+        {questions.map((q) => (
+          <button type="button">{q}</button>
+        ))}
+      </div>
+      <div
+        class="log"
+        role="log"
+        aria-live="polite"
+        aria-label="Conversation"
+        aria-relevant="additions"
+      ></div>
+    </div>
+    <div class="chat-base">
+      <p id="ask-note">
+        Our team may review chats. Please leave out personal, payment and order details.{" "}
+        <a href="/legal/privacy-notice/#website-chat">Privacy</a>
+      </p>
+      <form autocomplete="off">
+        <label class="sr-only" for="ask-question">
+          Your EDD Hub question
+        </label>
+        <input
+          type="text"
+          id="ask-question"
+          required
+          maxlength="320"
+          enterkeyhint="send"
+          placeholder="Ask about EDD Hub…"
+        />
+        <button class="send" aria-label="Send question" type="submit">
+          <Mark name="arrow" />
+        </button>
+      </form>
+      <div class="chat-foot">
+        <button class="restart" type="button">
+          New chat
+        </button>
+        <a href="/contact/#general-enquiry">Open enquiries</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>
+  const panel = document.querySelector<HTMLDialogElement>("#ask-panel")!;
+  const launch = document.querySelector<HTMLButtonElement>(".ask-edd")!;
+  const log = panel.querySelector<HTMLElement>(".log")!;
+  const viewport = panel.querySelector<HTMLElement>(".conversation")!;
+  const form = panel.querySelector("form")!;
+  const input = panel.querySelector<HTMLInputElement>("#ask-question")!;
+  const suggestions = panel.querySelector<HTMLElement>(".suggestions")!;
+  const restart = panel.querySelector<HTMLButtonElement>(".restart")!;
+  const send = panel.querySelector<HTMLButtonElement>(".send")!;
+  let thread = crypto.randomUUID();
+  let pending = false;
+  launch.onclick = () => panel.showModal();
+  for (const formArea of document.querySelectorAll("main form")) {
+    formArea.addEventListener("focusin", () => launch.classList.add("writing"));
+    formArea.addEventListener("focusout", () => launch.classList.remove("writing"));
+  }
+  panel.querySelector<HTMLButtonElement>(".close")!.onclick = () => panel.close();
+  panel.addEventListener("click", (e) => {
+    if (e.target === panel) {
+      const r = panel.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        panel.close();
+    }
+    if ((e.target as Element).closest("a")) panel.close();
+  });
+  panel.onclose = () => launch.focus({ preventScroll: true });
+  function bubble(text: string, who: string) {
+    const el = document.createElement("div");
+    el.className = "bubble " + who;
+    const sr = document.createElement("span");
+    sr.className = "sr-only";
+    sr.textContent = who === "me" ? "You said " : "EDD said ";
+    el.append(sr, document.createTextNode(text));
+    log.append(el);
+    viewport.scrollTop = viewport.scrollHeight;
+    return el;
+  }
+  async function ask(question: string) {
+    if (pending || !question.trim()) return;
+    send.disabled = restart.disabled = pending = true;
+    input.value = "";
+    suggestions.hidden = true;
+    bubble(question, "me");
+    const loading = bubble("Checking…", "edd");
+    try {
+      const response = await fetch("/api/edd", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, thread }),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!response.ok) throw new Error("Unavailable");
+      const { reply } = await response.json();
+      const el = bubble(reply.text, "edd");
+      if (
+        typeof reply.link === "string" &&
+        /^\/[a-z0-9/-]+(?:#[a-z0-9-]+)?$/i.test(reply.link) &&
+        !reply.link.startsWith("//")
+      ) {
+        const a = document.createElement("a");
+        a.href = reply.link;
+        a.textContent = reply.label + " →";
+        el.append(a);
+      }
+    } catch {
+      const el = bubble("I can’t check that just now. Please try again or contact the team.", "edd");
+      const a = document.createElement("a");
+      a.href = "/contact/#general-enquiry";
+      a.textContent = "Open enquiries →";
+      el.append(a);
+    } finally {
+      loading.remove();
+      send.disabled = restart.disabled = pending = false;
+      viewport.scrollTop = viewport.scrollHeight;
+      if (panel.open && matchMedia("(pointer:fine)").matches) input.focus({ preventScroll: true });
+    }
+  }
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    void ask(input.value.trim());
+  };
+  suggestions
+    .querySelectorAll("button")
+    .forEach((btn) => (btn.onclick = () => void ask(btn.textContent || "")));
+  restart.onclick = () => {
+    thread = crypto.randomUUID();
+    log.replaceChildren();
+    input.value = "";
+    suggestions.hidden = false;
+    viewport.scrollTop = 0;
+    input.focus();
+  };
+</script>
+<style>
+  .ask-edd {
+    position: fixed;
+    z-index: 9;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    right: 23px;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    border-radius: 50px;
+    gap: 10px;
+    padding: 7px 17px 7px 7px;
+    box-shadow: 0 5px 15px #36150d30;
+    border: 2px solid var(--paper);
+    font-weight: 800;
+    transition: transform 0.2s;
+  }
+  .ask-edd:hover {
+    transform: translateY(-4px);
+  }
+  .ask-edd .portrait {
+    width: 41px;
+    border-width: 0;
+  }
+  dialog {
+    position: fixed;
+    inset: auto max(12px, 2vw) max(12px, 2vw) auto;
+    margin: 0;
+    width: min(405px, calc(100% - 24px));
+    height: min(630px, calc(100dvh - 24px));
+    max-height: none;
+    max-width: none;
+    background: var(--paper);
+    border-radius: 26px;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    box-shadow: 0 10px 60px #2b0e0a44;
+    overflow: hidden;
+  }
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: open-chat 0.25s ease-out;
+  }
+  dialog::backdrop {
+    background: #23080630;
+  }
+  @keyframes open-chat {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  header,
+  .chat-foot,
+  form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  header {
+    background: var(--red);
+    color: white;
+    padding: 16px 20px;
+  }
+  header .portrait {
+    width: 47px;
+  }
+  header h2 {
+    font-size: 1.56rem;
+  }
+  header p {
+    font-size: 0.84rem;
+  }
+  .close,
+  .send {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin-left: auto;
+    flex: none;
+  }
+  .close {
+    background: #0002;
+  }
+  .chat-layout,
+  .conversation,
+  .log {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chat-layout,
+  .conversation {
+    min-height: 0;
+    flex: 1;
+  }
+  .conversation {
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .conversation :global(.bubble) {
+    border: 1px solid var(--line);
+    border-radius: 18px 18px 18px 3px;
+    background: white;
+    padding: 13px 15px;
+    font-size: 0.97rem;
+    max-width: 92%;
+    align-self: flex-start;
+    overflow-wrap: anywhere;
+    line-height: 1.44;
+  }
+  .conversation :global(.bubble.me) {
+    background: #ffdf94;
+    border-color: #ffdf94;
+    align-self: flex-end;
+    border-radius: 18px 18px 3px 18px;
+  }
+  .suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .suggestions button {
+    border: 1.5px solid var(--red);
+    border-radius: 50px;
+    padding: 9px 14px;
+    min-height: 41px;
+    color: var(--red);
+    font-size: 0.9rem;
+    font-weight: 750;
+    text-align: left;
+  }
+  .suggestions button:hover {
+    background: #ffe5a5;
+  }
+  .chat-base {
+    flex: none;
+    padding: 0 18px 5px;
+  }
+  .chat-base p {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: #5a413b;
+  }
+  .chat-base a,
+  .chat-foot button,
+  .log :global(a) {
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .log :global(a) {
+    display: block;
+    min-height: 32px;
+    padding-top: 8px;
+    color: var(--red);
+  }
+  .chat-base form {
+    margin-top: 10px;
+    padding: 5px 6px 5px 16px;
+    border: 1.6px solid #8d6f62;
+    border-radius: 50px;
+    background: white;
+  }
+  form:focus-within {
+    outline: 3px solid #2164a3;
+  }
+  .send {
+    background: var(--red);
+    color: white;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    font-size: 1rem;
+    outline: none !important;
+    box-shadow: none;
+  }
+  input::placeholder {
+    color: #735d55;
+  }
+  .chat-foot {
+    justify-content: space-between;
+    font-size: 0.83rem;
+  }
+  .chat-foot > * {
+    padding: 12px 0;
+  }
+  @media (max-width: 760px) {
+    .ask-edd {
+      right: 10px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      padding: 5px 12px 5px 5px;
+      font-size: 0.89rem;
+      gap: 7px;
+    }
+    .ask-edd .portrait {
+      width: 35px;
+    }
+    .ask-edd :global(svg),
+    .ask-edd.writing {
+      display: none;
+    }
+    :global(body:has(#site-choices:not([hidden]))) .ask-edd {
+      visibility: hidden;
+    }
+  }
+  @media (max-height: 540px) {
+    header {
+      padding: 6px 14px;
+    }
+    header .portrait,
+    header p {
+      display: none;
+    }
+    .chat-foot > * {
+      padding: 7px 0;
+    }
+    .conversation {
+      padding: 10px;
+    }
+  }
+</style>

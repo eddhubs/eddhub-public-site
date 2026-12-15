@@ -1,0 +1,170 @@
+---
+import Mark from "./Mark.astro";
+---
+
+<div class="test-bid">
+  <div class="flex justify-between items-center mb-4">
+    <span class="overline">Practice run</span>
+    <Mark name="bike" size={36} />
+  </div>
+  <div class="bid-title">
+    £5.00 <small>posted pay</small>
+  </div>
+  <p>Perth · 1 drop · 2.1 miles</p>
+  <hr class="my-5 border-dashed border-[#bf9a65]" />
+  <div data-stage="start">
+    <p class="font-bold">Would you take it?</p>
+    <div class="actions">
+      <button type="button" class="pill red" data-next="accept">
+        Take £5
+      </button>
+      <button type="button" class="pill outline" data-next="bid">
+        Bid for more
+      </button>
+      <button type="button" class="pass" data-next="pass">
+        Pass
+      </button>
+    </div>
+  </div>
+  <div data-stage="bid" hidden>
+    <label>
+      Your total bid{" "}
+      <select name="amount" aria-label="Your total bid">
+        <option>£5.25</option>
+        <option selected>£5.50</option>
+        <option>£5.75</option>
+        <option>£6.00</option>
+      </select>
+    </label>
+    <label>
+      Pickup in{" "}
+      <select name="pickup" aria-label="Pickup time">
+        <option>5 minutes</option>
+        <option>10 minutes</option>
+      </select>
+    </label>
+    <p class="mt-2">Another driver could take £5 while you wait.</p>
+    <button type="button" class="pill red mt-4" data-next="sent">
+      Send practice bid <Mark name="arrow" size={18} />
+    </button>
+  </div>
+  <div data-stage="sent" hidden>
+    <p>
+      You bid <strong data-amount></strong> with pickup in <strong data-eta></strong>. Try either outcome.
+    </p>
+    <div class="actions">
+      <button type="button" class="pill outline" data-next="miss">
+        Someone takes £5
+      </button>
+      <button type="button" class="pill red" data-next="picked">
+        My bid is picked
+      </button>
+    </div>
+  </div>
+  <div data-stage="picked" hidden>
+    <p>
+      No one took £5. The takeaway picked your <strong data-amount></strong> bid. Confirm before the app timer
+      ends or you can still lose the run.
+    </p>
+    <div class="actions">
+      <button type="button" class="pill red" data-next="win">
+        Confirm pickup
+      </button>
+      <button type="button" class="pass" data-next="expire">
+        Let it expire
+      </button>
+    </div>
+  </div>
+  <p data-stage="accept" hidden>
+    In this example you got the run at the posted £5. Check it’s in your active jobs before setting off.
+  </p>
+  <p data-stage="miss" hidden>
+    That run went to the driver who took £5. Your bid closed. You can still look out for the next offer.
+  </p>
+  <p data-stage="pass" hidden>
+    You passed. You’re free to look at other offers. There’s no guarantee another will come along.
+  </p>
+  <p data-stage="win" hidden>
+    You confirmed in time. Your agreed pay in this example is <strong data-amount></strong>.
+  </p>
+  <p data-stage="expire" hidden>
+    Time ran out. The job wasn’t assigned to you. Wait for another offer.
+  </p>
+  <button type="button" class="pass mt-3" data-next="start" hidden>
+    Start again
+  </button>
+  <p class="mt-4 text-sm font-semibold">Example only. No real jobs or bids.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>(".test-bid").forEach((panel) => {
+    const reset = panel.querySelector<HTMLButtonElement>('[data-next="start"]')!;
+    const stages = panel.querySelectorAll<HTMLElement>("[data-stage]");
+    panel.querySelectorAll<HTMLButtonElement>("[data-next]").forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          const step = btn.dataset.next;
+          reset.hidden = step === "start";
+          for (const [name, attr] of [
+            ["amount", "amount"],
+            ["pickup", "eta"],
+          ]) {
+            const value = panel.querySelector<HTMLSelectElement>("[name=" + name + "]")!.value;
+            panel.querySelectorAll("[data-" + attr + "]").forEach((el) => (el.textContent = value));
+          }
+          for (const stage of stages) {
+            stage.hidden = stage.dataset.stage !== step;
+            if (!stage.hidden) {
+              stage.tabIndex = -1;
+              stage.focus({ preventScroll: true });
+            }
+          }
+        }),
+    );
+  });
+</script>
+<style>
+  .bid-title {
+    font: 800 clamp(2.6rem, 4vw, 4rem)/1 var(--display);
+    letter-spacing: -0.05em;
+    margin-bottom: 0.6rem;
+  }
+  .bid-title small {
+    font: 700 1rem var(--font-sans);
+    letter-spacing: 0;
+  }
+  .actions {
+    gap: 9px;
+    margin-top: 14px;
+  }
+  .pill {
+    font-size: 1rem;
+    min-height: 48px;
+    padding: 10px 16px;
+  }
+  .pass {
+    font-size: 0.97rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 800;
+    min-height: 44px;
+    padding: 0 6px;
+  }
+  label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  select {
+    width: 51%;
+    padding: 10px;
+    border: 1px solid #643828;
+    border-radius: 12px;
+    background: var(--paper);
+  }
+  [data-stage]:focus {
+    outline: none !important;
+    box-shadow: none;
+  }
+</style>
