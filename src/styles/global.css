@@ -162,13 +162,11 @@ select {
   font-weight: 750;
   letter-spacing: -0.018em;
 }
-.main-nav a,
-.login {
+.main-nav a {
   padding: 12px 0;
 }
 .main-nav a:hover,
 .main-nav [aria-current],
-.login:hover,
 .bottom a:hover,
 .bottom button:hover {
   color: var(--red);
@@ -564,8 +562,7 @@ h2 em {
   }
 }
 @media (max-width: 979px) {
-  .main-nav,
-  .login {
+  .main-nav {
     display: none;
   }
   .mast-row {
@@ -666,7 +663,6 @@ h2 em {
     padding: 27px 0 0;
     text-align: center;
   }
-  .headline .overline,
   .headline p {
     margin-inline: auto;
   }

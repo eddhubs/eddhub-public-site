@@ -1,123 +1,109 @@
 ---
-import Button from "../../components/Button.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Section from "../../components/Section.astro";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-
-const deletionRequestHref =
-  "mailto:privacy@eddhub.co.uk?subject=EDD%20Hub%20account%20deletion%20request";
+const contact = "mailto:privacy@eddhub.co.uk?subject=EDD%20Hub%20account%20deletion%20request";
 ---
 
 <BaseLayout
   title="Request account deletion | EDD Hub Driver and Takeaway"
-  description="Request deletion of an EDD Hub Driver or EDD Hub Takeaway account and its associated personal data."
+  description="Request account deletion in the EDD Hub Driver or Takeaway app. See how to check your request and get help if you can’t access the app."
   path="/legal/account-deletion/"
 >
   <main>
     <PageHero
-      
       title="Request account deletion"
-      intro="Ask EDD HUB LTD to delete your EDD Hub Driver or EDD Hub Takeaway account and its associated personal data."
-      primaryLabel="Email a deletion request"
-      primaryHref={deletionRequestHref}
-      secondaryLabel="Read the privacy notice"
-      secondaryHref="/legal/privacy-notice/"
+      intro="In EDD Hub Driver or Takeaway, open Account and choose Request account deletion. You can submit the request in the app without sending an email."
     />
-
-    <Section title="How to request deletion" intro="Use the email action below to start a request for EDD Hub Driver or EDD Hub Takeaway." tone="white">
-      <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <article class="legal-request-card premium-card gold-edge rounded-lg p-5 sm:p-8">
-          <p class="mb-5"><a class="font-bold underline" href="/legal/data-rights-deletion/">Read the data rights and account closure policy</a></p>
-          <ol class="grid gap-5">
-            <li class="grid grid-cols-[2.25rem_1fr] gap-3">
-              <span aria-hidden="true" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#601d1d] font-extrabold text-[#fffaf3]">1</span>
-              <div>
-                <h2 class="text-xl font-extrabold text-[#601d1d]">Start the request</h2>
-                <p class="mt-2 leading-7 text-[#4a3731]">Email <a class="legal-link" href={deletionRequestHref}>privacy@eddhub.co.uk</a> and ask EDD Hub to close your account and delete the personal data associated with it where applicable.</p>
-              </div>
+    <Section tone="white">
+      <div class="instructions">
+        <article>
+          <h2>In the app</h2>
+          <ol>
+            <li>Finish or cancel any active deliveries or requests.</li>
+            <li>
+              Open <strong>Account</strong>. Under <strong>Account deletion</strong>, tap{" "}
+              <strong>Request account deletion</strong>.
             </li>
-            <li class="grid grid-cols-[2.25rem_1fr] gap-3">
-              <span aria-hidden="true" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#601d1d] font-extrabold text-[#fffaf3]">2</span>
-              <div>
-                <h2 class="text-xl font-extrabold text-[#601d1d]">Include enough information</h2>
-                <p class="mt-2 leading-7 text-[#4a3731]">Provide your name, the email address used for your account, whether you use EDD Hub Driver or EDD Hub Takeaway, and enough non-sensitive information for EDD Hub to locate the relevant account and records.</p>
-              </div>
-            </li>
-            <li class="grid grid-cols-[2.25rem_1fr] gap-3">
-              <span aria-hidden="true" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#601d1d] font-extrabold text-[#fffaf3]">3</span>
-              <div>
-                <h2 class="text-xl font-extrabold text-[#601d1d]">Complete any verification</h2>
-                <p class="mt-2 leading-7 text-[#4a3731]">EDD Hub may need to ask for proof of identity or authority before acting on a request. If clarification is needed because a request is unclear, EDD Hub may ask for it.</p>
-              </div>
+            <li>
+              Tick the box to confirm you want your account and personal data deleted. Tap{" "}
+              <strong>Request deletion</strong> and wait for confirmation.
             </li>
           </ol>
-
-          <div class="mt-7 rounded-lg border border-[#aa2727]/28 bg-[#fff7f5] p-5">
-            <h2 class="text-xl font-extrabold text-[#601d1d]">Keep sensitive information out of email</h2>
-            <p class="mt-2 leading-7 text-[#4a3731]">Do not email passwords, identity documents, customer or order information, or other sensitive material unless EDD Hub later requests it through an approved secure method.</p>
-          </div>
-
-          <div class="mt-7">
-            <Button href={deletionRequestHref} class="w-full sm:w-auto">Email a deletion request</Button>
-          </div>
+          <h2>Check your request</h2>
+          <p>
+            Once EDD accepts your request, new deliveries stop. Support processes the request and confirms
+            completion. Receiving the request is the first step.
+          </p>
+          <p>
+            If you see <strong>Save private request reference</strong>, keep the file somewhere safe. Use{" "}
+            <strong>Check completion</strong> on the deletion page. After you lose access, choose{" "}
+            <strong>Use a saved private reference</strong> where available and enter the receipt access
+            code. You can download a receipt showing what was erased and what remains under review.
+          </p>
         </article>
-
-        <aside class="glass-panel rounded-lg p-5 lg:sticky lg:top-24">
-          <h2 class="text-xl font-extrabold text-[#601d1d]">Privacy resources</h2>
-          <div class="mt-5 flex flex-col gap-3">
-            <Button href="/legal/privacy-notice/" variant="secondary">Privacy notice</Button>
-            <Button href="/legal/" variant="ghost">Back to Legal hub</Button>
-          </div>
+        <aside>
+          <h2>Can’t use the app?</h2>
+          <p>
+            If you can’t sign in or don’t see the control, contact Support or{" "}
+            <a href={contact}>request deletion by email</a> at privacy@eddhub.co.uk. Include your account
+            email and whether you use Driver or Takeaway. We may need to verify your identity.
+          </p>
+          <p>
+            Keep passwords, identity documents, banking details and private reference files out of emails
+            and website chat.
+          </p>
+          <h2>What happens to your records?</h2>
+          <p>
+            We normally respond within one month. We’ll explain any permitted extension. Deletion doesn’t
+            cancel money earned or owed. Some payment, work check, dispute or backup records may need to
+            be kept.
+          </p>
+          <p>
+            <a href="/legal/data-rights-deletion/">Data rights and deletion policy</a> ·{" "}
+            <a href="/legal/privacy-notice/">Privacy notice</a>
+          </p>
         </aside>
-      </div>
-    </Section>
-
-    <Section title="Account closure and deletion" intro="Closing an account and deleting personal data are related, but they are not the same action." tone="warm">
-      <div class="grid gap-5 md:grid-cols-2">
-        <article class="premium-card rounded-lg p-5 sm:p-6">
-          <h3 class="text-xl font-extrabold text-[#601d1d]">Closing an account</h3>
-          <p class="mt-3 leading-7 text-[#4a3731]">Closing an account does not automatically delete every record.</p>
-          <p class="mt-3 leading-7 text-[#4a3731]">EDD Hub may retain records after account closure where needed for accounting, legal, dispute, security, safety or platform integrity reasons.</p>
-        </article>
-        <article class="premium-card rounded-lg p-5 sm:p-6">
-          <h3 class="text-xl font-extrabold text-[#601d1d]">Requesting deletion</h3>
-          <p class="mt-3 leading-7 text-[#4a3731]">You can ask EDD Hub to delete your account and the personal data associated with it.</p>
-          <p class="mt-3 leading-7 text-[#4a3731]">EDD Hub may not be able to delete all data immediately if it needs to keep records for invoices and accounting, legal claims, fraud prevention, safety investigations, dispute records, platform logs, document review history or regulatory obligations.</p>
-          <p class="mt-3 leading-7 text-[#4a3731]">Where deletion is not possible, EDD Hub may restrict or minimise use where appropriate.</p>
-        </article>
-      </div>
-    </Section>
-
-    <Section title="Information that may be retained" tone="white">
-      <div class="overflow-x-auto rounded-lg border border-[#a97c50]/28 bg-[#fffaf3] shadow-soft">
-        <p>We close eligible accounts and erase data once its purpose ends. The <a class="font-bold underline" href="/legal/data-rights-deletion/">data rights policy</a> explains accounting, right-to-work and dispute records that may have to be kept. For data used in a delivery, see the <a class="font-bold underline" href="/legal/privacy-notice/">privacy notice</a>.</p>
-      </div>
-      <div class="mt-5 grid max-w-4xl gap-3 leading-7 text-[#4a3731]">
-        <p>These rights are not absolute. EDD Hub may need to keep or use some data for legal, accounting, tax, fraud prevention, safety, dispute, insurance or platform integrity reasons.</p>
-        <p>EDD Hub may keep a record of corrections where needed for platform integrity, audit, legal or dispute reasons.</p>
-      </div>
-    </Section>
-
-    <Section title="Response time" tone="warm">
-      <div class="glass-panel max-w-4xl rounded-lg p-5 sm:p-7">
-        <p class="text-lg font-bold leading-8 text-[#4a3731]">EDD Hub will respond to data rights requests as soon as reasonably possible and normally within one month, unless the request is complex or the law allows more time.</p>
-        <p class="mt-3 leading-7 text-[#5d4c43]">EDD Hub may ask for clarification if the request is unclear.</p>
-        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Button href={deletionRequestHref}>Email a deletion request</Button>
-          <Button href="/legal/privacy-notice/" variant="secondary">Read the privacy notice</Button>
-        </div>
       </div>
     </Section>
   </main>
 </BaseLayout>
-
 <style>
-  .legal-request-card :global(.legal-link) {
-    color: #601d1d;
-    font-weight: 800;
-    text-decoration-color: rgba(251, 176, 64, 0.8);
-    text-decoration-line: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2rem;
+  .instructions {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(24px, 6vw, 76px);
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 18px;
+  }
+  p,
+  ol {
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  ol {
+    list-style: decimal;
+    padding-left: 20px;
+  }
+  li {
+    padding: 0 0 10px 8px;
+  }
+  li::marker {
+    font-weight: 850;
+    color: var(--red);
+  }
+  a {
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 760px) {
+    .instructions {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
   }
 </style>

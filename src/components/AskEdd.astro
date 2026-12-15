@@ -87,6 +87,28 @@ const questions = [
   let thread = crypto.randomUUID();
   let pending = false;
   launch.onclick = () => panel.showModal();
+  // Keep the floating button clear of the practice screens and calculator.
+  const tools = document.querySelectorAll("main .practice, main .ledger");
+  if (tools.length && "IntersectionObserver" in window) {
+    let observer: IntersectionObserver | undefined;
+    function watchCorner() {
+      observer?.disconnect();
+      const narrow = matchMedia("(max-width: 760px)").matches;
+      const top = Math.max(0, innerHeight - 112);
+      const left = Math.max(0, innerWidth - (narrow ? 148 : 210));
+      const covered = new Set<Element>();
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) covered.add(entry.target);
+          else covered.delete(entry.target);
+        }
+        launch.classList.toggle("over-tool", covered.size > 0);
+      }, { rootMargin: "-" + top + "px 0px 0px -" + left + "px" });
+      for (const tool of tools) observer.observe(tool);
+    }
+    watchCorner();
+    window.addEventListener("resize", watchCorner);
+  }
   for (const formArea of document.querySelectorAll("main form")) {
     formArea.addEventListener("focusin", () => launch.classList.add("writing"));
     formArea.addEventListener("focusout", () => launch.classList.remove("writing"));
@@ -185,6 +207,9 @@ const questions = [
     border: 2px solid var(--paper);
     font-weight: 800;
     transition: transform 0.2s;
+  }
+  .ask-edd.over-tool:not(:focus-visible) {
+    visibility: hidden;
   }
   .ask-edd:hover {
     transform: translateY(-4px);

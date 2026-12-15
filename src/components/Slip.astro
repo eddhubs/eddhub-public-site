@@ -1,182 +1,320 @@
 ---
 import Mark from "./Mark.astro";
+import Practice from "./Practice.astro";
+import { sampleLines } from "../lib/practice-scan";
 ---
 
-<div class="phone-art">
-  <div class="device">
-    <div class="ear"></div>
-    <b class="overline">Try a sample slip</b>
-    <div class="screen" data-slip="0">
-      <div class="sample">
-        <Mark name="shop" size={32} />
-        <b>THE BURGER BAR</b>
-        <p>
-          Order 042 · Perth
-          <br />
-          14 Sample Street
-          <br />2 × Cheeseburger
-          <br />1 × Large fries
-        </p>
+<Practice>
+  <div data-practice class="slip-demo">
+    <div class="row heading">
+      <strong>Create run</strong>
+      <button class="clear" type="button" data-reset>
+        ↺ Start over
+      </button>
+    </div>
+    <div data-slip="0" class="sheet" tabindex="-1">
+      <div class="row">
+        <b class="screen-title">
+          <span class="pict">
+            <Mark name="pin" size={18} />
+          </span>{" "}
+          Drop 1
+        </b>
+        <span class="muted">Slip photo</span>
       </div>
-      <button class="pill red" type="button">
-        <Mark name="camera" />
+      <div class="sample" aria-label="Sample order slip">
+        {sampleLines.map((line) => (
+          <span>{line}</span>
+        ))}
+      </div>
+      <button class="primary" type="button" data-sample>
+        <Mark name="ticket" size={18} />
         Scan sample
       </button>
-    </div>
-    <div class="screen" data-slip="1" hidden>
-      <strong>Check the scan</strong>
-      <p>Order 042 · 14 Sample Street</p>
-      <label>
-        House number
-        <input type="number" value="14" required min="1" max="99" inputmode="numeric" />
-      </label>
-      <label>
-        Offer driver
-        <select>
-          <option>£4.50</option>
-          <option selected>£5.00</option>
-          <option>£5.50</option>
-          <option>£6.00</option>
-        </select>
-      </label>
-      <button class="pill red" type="button">
-        Send example <Mark name="arrow" size={18} />
+      <div class="buttons">
+        <button type="button" data-camera>
+          <Mark name="camera" size={18} />
+          Take photo
+        </button>
+        <button type="button" data-choose>
+          Choose image
+        </button>
+      </div>
+      <input
+        type="file"
+        aria-label="Photograph a practice slip"
+        capture="environment"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+      />
+      <input
+        type="file"
+        aria-label="Choose a practice slip"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+      />
+      <p class="muted" role="status" data-read>
+        Try a clear JPG, PNG or WebP up to 12 MB.
+      </p>
+      <button type="button" class="subtle" data-manual hidden>
+        Enter details
       </button>
     </div>
-    <div class="screen" data-slip="2" hidden>
-      <div class="tick">
-        <Mark name="check" size={45} />
+    <div data-slip="1" class="sheet" tabindex="-1" hidden>
+      <b class="screen-title">
+        <span class="pict">
+          <Mark name="ticket" size={18} />
+        </span>{" "}
+        Review run
+      </b>
+      <p class="muted" data-notice role="status"></p>
+      <label>
+        Delivery address *
+        <input
+          data-address
+          maxlength="240"
+          autocomplete="off"
+          placeholder="House number and street"
+          required
+        />
+      </label>
+      <div class="columns">
+        <label>
+          Postcode *<input data-post maxlength="10" required autocomplete="off" placeholder="PH2 6AB" />
+        </label>
+        <label>
+          Order reference
+          <input data-reference maxlength="32" autocomplete="off" />
+        </label>
       </div>
-      <strong>Example sent!</strong>
+      <div class="columns">
+        <label>
+          Driver payment (£) *
+          <input
+            data-pay
+            type="number"
+            inputmode="decimal"
+            step="0.01"
+            min="0.01"
+            max="999.99"
+            required
+            autocomplete="off"
+            placeholder="0.00"
+          />
+        </label>
+        <label>
+          Ready status *
+          <select data-ready>
+            <option>Ready now</option>
+            <option>5 min</option>
+            <option>10 min</option>
+          </select>
+        </label>
+      </div>
+      <p data-price class="price-info" aria-live="polite"></p>
+      <button type="button" data-send class="primary">
+        Send run <Mark name="arrow" size={16} />
+      </button>
+    </div>
+    <div data-slip="2" hidden tabindex="-1" class="sheet done">
+      <Mark name="check" size={52} />
+      <strong class="screen-title">Practice run sent</strong>
       <p role="status"></p>
-      <button class="pill outline" type="button">
+      <p class="muted">In the app, wait for a driver to accept. EDD handles payment automatically.</p>
+      <button type="button" data-again>
         Try again
       </button>
     </div>
-    <small>Demo only · No photo or real dispatch</small>
   </div>
-</div>
+</Practice>
 <script>
-  const screens = document.querySelectorAll<HTMLElement>("[data-slip]");
-  screens.forEach(
-    (screen, i) =>
-      (screen.querySelector("button")!.onclick = () => {
-        const next = screens[(i + 1) % screens.length];
-        const house = screens[1].querySelector("input")!;
-        if (i === 1) {
-          if (!house.reportValidity()) return;
-          const fee = screens[1].querySelector("select")!.value;
-          screens[2].querySelector("p")!.textContent =
-            house.value + " Sample Street · " + fee + " offered. In the app, wait for a driver to accept.";
+  import { practiceRate, readFields, recognise, sampleLines } from "../lib/practice-scan";
+  import { validPostcode } from "../lib/app/pay-rules";
+  document.querySelectorAll<HTMLElement>(".slip-demo").forEach((panel) => {
+    const el = <T extends HTMLElement = HTMLElement>(selector: string) =>
+      panel.querySelector<T>(selector)!;
+    const screens = panel.querySelectorAll<HTMLElement>("[data-slip]");
+    const address = el<HTMLInputElement>("[data-address]"),
+      post = el<HTMLInputElement>("[data-post]"),
+      ref = el<HTMLInputElement>("[data-reference]"),
+      pay = el<HTMLInputElement>("[data-pay]"),
+      ready = el<HTMLSelectElement>("[data-ready]");
+    const note = el("[data-read]"),
+      manual = el("[data-manual]");
+    const original = note.textContent;
+    const files = panel.querySelectorAll<HTMLInputElement>("input[type=file]");
+    let controller: AbortController | undefined;
+    let edited = false;
+    function show(n: number, focus = true) {
+      screens.forEach((screen, i) => (screen.hidden = i !== n));
+      panel.dispatchEvent(new CustomEvent("practice-change", { bubbles: true, detail: n ? 1 : 0 }));
+      if (focus) screens[n].focus({ preventScroll: true });
+    }
+    function endScan() {
+      controller?.abort();
+      controller = undefined;
+      panel.removeAttribute("aria-busy");
+      screens[0].querySelectorAll("button").forEach((btn) => (btn.disabled = false));
+      files.forEach((file) => (file.value = ""));
+    }
+    function reset(focus = true) {
+      endScan();
+      note.textContent = original;
+      manual.hidden = true;
+      address.value = post.value = ref.value = pay.value = "";
+      post.setCustomValidity("");
+      address.setCustomValidity("");
+      el("[data-slip='2'] p").textContent = "";
+      ready.selectedIndex = 0;
+      show(0, focus);
+    }
+    function suggest() {
+      const rate = practiceRate(address.value);
+      if (!edited) pay.value = rate?.value ?? "";
+      el("[data-price]").textContent = rate
+        ? "Example area rate · " + rate.label + (edited ? " · Pay edited" : "")
+        : "No saved area price here. Enter the driver pay.";
+    }
+    address.oninput = () => {
+      address.setCustomValidity("");
+      suggest();
+    };
+    post.oninput = () => post.setCustomValidity("");
+    pay.oninput = () => {
+      edited = true;
+      suggest();
+    };
+    function review(data: ReturnType<typeof readFields>, message: string, focus = true) {
+      endScan();
+      edited = false;
+      address.value = data.streetAddress;
+      post.value = data.postcode;
+      ref.value = data.orderReference;
+      el("[data-notice]").textContent = message;
+      suggest();
+      show(1, focus);
+    }
+    function sample(focus = true) {
+      review(readFields(sampleLines.join("\n")), "Sample details · Check the address and pay.", focus);
+    }
+    async function scan(file?: File) {
+      endScan();
+      const session = new AbortController();
+      controller = session;
+      note.textContent = "Reading this slip on your device…";
+      manual.hidden = true;
+      panel.setAttribute("aria-busy", "true");
+      screens[0].querySelectorAll("button").forEach((btn) => (btn.disabled = true));
+      function failed() {
+        if (controller !== session) return;
+        if (!file) {
+          sample();
+          return;
         }
-        if (i === 2) {
-          house.value = "14";
-          screens[1].querySelector("select")!.selectedIndex = 1;
+        endScan();
+        manual.hidden = false;
+        note.textContent =
+          "Can’t read this image. Try a clearer JPG, PNG or WebP under 12 MB or enter details.";
+      }
+      const timer = window.setTimeout(failed, 24000);
+      try {
+        const data = await recognise(file, session.signal);
+        if (controller !== session) return;
+        if (!data.streetAddress && !data.postcode) {
+          failed();
+          return;
         }
-        screen.hidden = true;
-        next.hidden = false;
-        next.setAttribute("tabindex", "-1");
-        next.focus({ preventScroll: true });
-      }),
-  );
+        review(data, "Scan complete · Check the details and pay.");
+      } catch {
+        failed();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    el("[data-sample]").onclick = () => void scan();
+    el("[data-camera]").onclick = () => files[0].click();
+    el("[data-choose]").onclick = () => files[1].click();
+    files.forEach(
+      (input) =>
+        (input.onchange = () => {
+          const file = input.files?.[0];
+          if (file) void scan(file);
+        }),
+    );
+    manual.onclick = () => review(readFields(""), "Type example details below.");
+    el("[data-send]").onclick = () => {
+      address.setCustomValidity(address.value.trim() ? "" : "Enter a delivery address.");
+      post.setCustomValidity(validPostcode(post.value) ? "" : "Check the postcode.");
+      if (!address.reportValidity() || !post.reportValidity() || !pay.reportValidity()) return;
+      el("[data-slip='2'] p").textContent =
+        "One drop · £" + pay.valueAsNumber.toFixed(2) + " offered · " + ready.value;
+      address.value = post.value = ref.value = pay.value = "";
+      show(2);
+    };
+    el("[data-reset]").onclick = el("[data-again]").onclick = () => reset();
+    panel.addEventListener("practice-step", (e) => {
+      if (!(e as CustomEvent<number>).detail) reset(false);
+      else if (screens[1].hidden) sample(false);
+    });
+    window.addEventListener("pagehide", () => reset(false));
+  });
 </script>
 <style>
-  .phone-art {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    justify-items: center;
+  .slip-demo .heading {
+    margin: 0 3px 9px;
   }
-  .phone-art:before {
-    content: "";
-    width: min(98%, 470px);
-    aspect-ratio: 1;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    border-radius: 50%;
-    background: var(--gold);
-    z-index: -1;
-  }
-  .device {
-    width: min(325px, 100%);
-    background: #fffef8;
-    padding: 10px 20px 22px;
-    border-radius: 40px;
-    border: 7px solid var(--ink);
-    box-shadow: 7px 8px 0 #853c21;
-    text-align: center;
-  }
-  .ear {
-    margin: 0 auto 21px;
-    background: var(--ink);
-    height: 10px;
-    width: 28%;
-    border-radius: 100px;
-  }
-  .overline {
-    margin: auto;
-  }
-  .screen {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding-top: 20px;
-    min-height: 349px;
-    align-items: center;
+  .slip-demo .heading strong {
+    font-size: 1.5rem;
+    letter-spacing: -0.045em;
   }
   .sample {
-    display: grid;
-    justify-items: center;
-    background: var(--paper);
-    padding: 14px 18px;
-    gap: 10px;
-    border-block: 4px dotted #cdb995;
-    transform: rotate(-3deg);
-    font: 1rem/1.45 monospace;
+    position: relative;
+    justify-self: center;
+    width: 86%;
+    padding: 13px 10px;
+    border: 1.5px dashed #d8c3a8;
+    background: #fffdf7;
+    text-align: center;
+    font:
+      600 0.86rem/1.42 ui-monospace,
+      monospace;
+    color: #483e38;
   }
-  .sample p {
-    text-align: left;
-    font-size: 0.9rem;
-  }
-  .screen strong {
-    font: 800 1.55rem var(--display);
-  }
-  .pill {
-    margin-top: auto;
-    width: 100%;
-    font-size: 1rem;
-    min-height: 50px;
-  }
-  small {
-    font-size: 0.78rem;
+  .sample span {
     display: block;
-    margin-top: 15px;
   }
-  label {
-    display: flex;
-    align-items: center;
-    text-align: left;
-    font-size: 0.88rem;
-    font-weight: 750;
-    width: 100%;
-    justify-content: space-between;
-    gap: 10px;
+  .sample span:first-child {
+    letter-spacing: 0.08em;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed #ddcfb8;
   }
-  input,
-  select {
-    width: 43%;
-    font-size: 1rem;
-    border: 1px solid #836656;
-    padding: 9px;
-    border-radius: 10px;
+  [aria-busy="true"] .sample:after {
+    content: "";
+    height: 3px;
+    position: absolute;
+    inset: 8% 0 auto;
+    background: #bf3e22;
+    box-shadow: 0 0 12px #f8722f;
+    animation: read 1s infinite alternate ease-in-out;
   }
-  .tick {
+  @keyframes read {
+    to {
+      top: 92%;
+    }
+  }
+  .slip-demo .columns {
     display: grid;
-    place-items: center;
-    background: var(--gold);
-    border-radius: 50%;
-    padding: 18px;
-    margin-top: 22px;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: end;
+  }
+  .slip-demo .price-info {
+    background: #e5f6ed;
+    color: #15583e;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 9px;
   }
 </style>

@@ -15,7 +15,7 @@
   gap: 6%;
 }
 .chapter {
-  margin-bottom: 48px;
+  margin-bottom: 32px;
 }
 .switch {
   display: flex;
@@ -36,113 +36,6 @@
 .steps > * {
   flex: 1;
   min-width: 0;
-}
-.example {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  isolation: isolate;
-  min-height: 460px;
-}
-.example:before {
-  content: "";
-  position: absolute;
-  top: 12%;
-  width: min(81%, 395px);
-  aspect-ratio: 1;
-  z-index: -1;
-  background: var(--gold);
-  border-radius: 50%;
-}
-.example .scribble {
-  margin-bottom: 20px;
-  transform: rotate(-6deg);
-}
-.receipt {
-  position: relative;
-  background: #fffef9;
-  padding: 24px;
-  color: var(--ink);
-  width: min(295px, 91%);
-  transform: rotate(4deg);
-  font:
-    500 1rem/1.8 "Courier New",
-    monospace;
-  box-shadow: 2px 10px 0 #53231d30;
-  border-top: 6px dotted #ffdb86;
-  border-bottom: 6px dotted #ffdb86;
-  transition: transform 0.4s;
-}
-.sample-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.sample-line b {
-  font-size: 1.2rem;
-  line-height: 1;
-}
-.dashes {
-  height: 1px;
-  border-top: 2px dashed var(--ink);
-  margin-block: 14px;
-}
-.scan {
-  position: absolute;
-  inset: 27% -6px auto;
-  background: var(--red);
-  height: 3px;
-  box-shadow: 0 4px 12px #ce312a66;
-  transform: rotate(-4deg);
-}
-[data-frame="0"] .scan {
-  animation: scan 2s ease-in-out 2 alternate;
-}
-@keyframes scan {
-  to {
-    top: 78%;
-  }
-}
-.stamp {
-  position: absolute;
-  bottom: 14%;
-  right: 9%;
-  background: var(--paper);
-  border: 3px solid var(--red);
-  padding: 5px 14px;
-  transform: rotate(-7deg);
-  font-size: 1.45rem;
-  color: var(--red);
-  font-weight: 900;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  animation: confirm 0.3s ease-out;
-}
-@keyframes confirm {
-  from {
-    scale: 1.4;
-    opacity: 0.6;
-  }
-}
-[data-frame="0"] .stamp,
-[data-frame="1"] .stamp span:last-child,
-[data-frame="2"] .stamp span:first-of-type,
-[data-frame="1"] .scan,
-[data-frame="2"] .scan {
-  display: none;
-}
-[data-frame="1"] .receipt {
-  transform: rotate(-2deg);
-}
-[data-frame="2"] .receipt {
-  transform: rotate(0deg) translateY(-12px);
-}
-.example small {
-  margin-top: 32px;
-  font-weight: 700;
 }
 .step {
   display: flex;
@@ -192,8 +85,7 @@
 .compare .summary {
   margin-top: 21px;
 }
-.ledger,
-.test-bid {
+.ledger {
   background: white;
   border: 2px solid var(--ink);
   border-radius: 24px;
@@ -269,29 +161,6 @@
   .switch button {
     padding: 10px 18px;
   }
-  .example {
-    min-height: 345px;
-  }
-  .receipt {
-    padding: 16px;
-    width: 244px;
-    font-size: 0.87rem;
-  }
-  .sample-line b {
-    font-size: 1rem;
-  }
-  .dashes {
-    margin: 9px 0;
-  }
-  .example:before {
-    width: 286px;
-  }
-  .example .scribble {
-    font-size: 1.72rem;
-  }
-  .example small {
-    margin-top: 20px;
-  }
   .step {
     gap: 12px;
     padding: 16px 0;
@@ -307,8 +176,7 @@
   .each .text-link {
     margin-left: 48px;
   }
-  .ledger,
-  .test-bid {
+  .ledger {
     box-shadow: 4px 4px 0 var(--ink);
     padding: 17px;
   }
@@ -411,7 +279,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-stage]:not([hidden]),
-  .device .screen:not([hidden]),
+  .practice [data-slip]:not([hidden]),
   [data-story]:not([hidden]) {
     animation: show-step 0.32s ease-out;
   }

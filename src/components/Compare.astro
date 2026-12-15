@@ -8,28 +8,21 @@ const { pricingPage = false } = Astro.props;
 <section class="compare" id="compare">
   <div class="wrap two">
     <div>
-      <span class="overline">
-        <Mark name="shop" size={19} />
-        For takeaways
-      </span>
       <h2>
-        Could you beat{" "}
-        <em>
-          <span data-headline-rate>15</span>%?
-        </em>
+        Can we beat your <em>Just Eat delivery fees?</em>
       </h2>
       <p class="summary">
-        Pop in your monthly orders and average food order value. See what a percentage costs you, then see
-        what you could pay with EDD.
+        How much extra commission do you pay for delivery? Try <span data-headline-rate>15</span>% or put
+        in your own rate.
       </p>
-      <Guide line="What if you gave the driver an extra £1 on every order? I’ve worked that out too." />
+      <Guide line="Compare both totals. Could you offer drivers an extra £1 per delivery?" />
       <p class="fine mt-6 max-w-md text-sm">
-        One order means one single-drop run here. We assume your customer’s delivery charge covers the
-        driver’s base pay. If they pay £3 and you offer £4, use the £1 top-up row.
+        15% is an example. Use the difference between your commission with delivery and the rate with your
+        own drivers. Leave out fees you’d pay either way.
       </p>
       <p class="fine mt-3 max-w-md text-sm">
-        15% is an example. Check what your agreement includes, such as ordering or advertising. Use food sales
-        before commission, excluding delivery charges. Compare like for like.
+        Each order is one run. We assume the customer’s delivery charge covers the driver’s base pay. If
+        they pay £3 and you offer £4, use the £1 top-up.
       </p>
       <a class="text-link mt-4" href={pricingPage ? "#plans" : "/pricing/#plans"}>
         See all fees <Mark name="arrow" size={18} />
@@ -51,7 +44,7 @@ const { pricingPage = false } = Astro.props;
           />
         </label>
         <label>
-          Average order (£)
+          Avg. food order (£)
           <input
             name="basket"
             type="number"
@@ -64,7 +57,7 @@ const { pricingPage = false } = Astro.props;
           />
         </label>
         <label>
-          Your rate (%)
+          Extra fee (%)
           <input
             name="rate"
             type="number"
@@ -111,6 +104,13 @@ const { pricingPage = false } = Astro.props;
               <td data-sum>£174.99</td>
               <td data-standard>£250.00</td>
             </tr>
+            <tr class="difference">
+              <th scope="row">
+                vs <span data-percent>15%</span>
+              </th>
+              <td data-base-sub>£200.01 less</td>
+              <td data-base-none>£125.00 less</td>
+            </tr>
             <tr class="total extra">
               <th scope="row">
                 With £1 extra
@@ -120,11 +120,9 @@ const { pricingPage = false } = Astro.props;
               <td data-sub-plus>£274.99</td>
               <td data-none-plus>£350.00</td>
             </tr>
-            <tr>
+            <tr class="difference">
               <th scope="row">
-                Compared with <span data-percent>15%</span>
-                <br />
-                after top-up
+                vs <span data-percent>15%</span>
               </th>
               <td data-sub-diff>£100.01 less</td>
               <td data-none-diff>£25.00 less</td>
@@ -132,10 +130,12 @@ const { pricingPage = false } = Astro.props;
           </tbody>
         </table>
         <small data-maths>
-          100 × {pound(subscribedFee)} subscribed or {pound(standardFee)} without a plan. The extra £1 adds
-          £100.00 either way.
+          100 × {pound(subscribedFee)} subscribed or {pound(standardFee)} without a plan. The extra £1
+          adds £100.00 either way.
         </small>
-        <small data-first>First month with subscription waived · £150.00, or £250.00 with the top-up.</small>
+        <small data-first>
+          First 30 days without the subscription charge · £150.00, or £250.00 with the top-up.
+        </small>
       </section>
       <output aria-live="polite" aria-atomic="true" class="sr-only"></output>
       <button type="reset" class="min-h-10 text-sm font-bold underline">
@@ -186,10 +186,15 @@ const { pricingPage = false } = Astro.props;
       set("[data-fees]", pound(launch));
       set("[data-sum]", pound(subscribed));
       set("[data-standard]", pound(standard));
+      set("[data-base-sub]", diff(subscribed));
+      set("[data-base-none]", diff(standard));
       set("[data-sub-plus]", pound(subscribed + topUp));
       set("[data-none-plus]", pound(standard + topUp));
       set("[data-sub-diff]", diff(subscribed + topUp));
       set("[data-none-diff]", diff(standard + topUp));
+      form.querySelectorAll<HTMLElement>(".difference td").forEach((cell) => {
+        cell.dataset.result = cell.textContent?.split(" ").at(-1);
+      });
       set(
         "[data-maths]",
         count +
@@ -203,7 +208,7 @@ const { pricingPage = false } = Astro.props;
       );
       set(
         "[data-first]",
-        "First month with subscription waived · " +
+        "First 30 days without the subscription charge · " +
           pound(launch) +
           ", or " +
           pound(launch + topUp) +
@@ -216,11 +221,15 @@ const { pricingPage = false } = Astro.props;
           pound(alternative) +
           ". Subscribed " +
           pound(subscribed) +
-          ", or " +
+          " (" +
+          diff(subscribed) +
+          "), or " +
           pound(subscribed + topUp) +
           " with the extra pound. No subscription " +
           pound(standard) +
-          ", or " +
+          " (" +
+          diff(standard) +
+          "), or " +
           pound(standard + topUp) +
           " with the extra pound.",
       );
@@ -232,6 +241,7 @@ const { pricingPage = false } = Astro.props;
           );
         } catch {}
     }
+    window.addEventListener("edd-save-figures", () => update(true));
     form.oninput = () => update(true);
     form.onsubmit = (e) => e.preventDefault();
     form.onreset = () => {
@@ -289,8 +299,18 @@ const { pricingPage = false } = Astro.props;
   .extra {
     background: #ffe8ad;
   }
-  tr:last-child td {
+  .difference td {
     font-weight: 800;
+  }
+  .difference {
+    color: #663d26;
+    background: #fff8e9;
+  }
+  .difference td[data-result="less"] {
+    color: #166042;
+  }
+  .difference td[data-result="more"] {
+    color: var(--red);
   }
   output:not(.sr-only) {
     display: block;

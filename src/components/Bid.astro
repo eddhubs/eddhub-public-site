@@ -1,170 +1,311 @@
 ---
 import Mark from "./Mark.astro";
+import Practice from "./Practice.astro";
 ---
 
-<div class="test-bid">
-  <div class="flex justify-between items-center mb-4">
-    <span class="overline">Practice run</span>
-    <Mark name="bike" size={36} />
-  </div>
-  <div class="bid-title">
-    £5.00 <small>posted pay</small>
-  </div>
-  <p>Perth · 1 drop · 2.1 miles</p>
-  <hr class="my-5 border-dashed border-[#bf9a65]" />
-  <div data-stage="start">
-    <p class="font-bold">Would you take it?</p>
-    <div class="actions">
-      <button type="button" class="pill red" data-next="accept">
-        Take £5
-      </button>
-      <button type="button" class="pill outline" data-next="bid">
-        Bid for more
-      </button>
-      <button type="button" class="pass" data-next="pass">
-        Pass
+<Practice driver>
+  <div class="test-bid" data-practice>
+    <div class="row offer-head">
+      <div>
+        <small>Offered pay</small>
+        <b>£5.00</b>
+      </div>
+      <span>
+        Single · K7R4M
+        <br />
+        Weekly earnings
+      </span>
+    </div>
+    <div class="sheet">
+      <div data-stage="start">
+        <div class="stop">
+          <span class="pict">
+            <Mark name="shop" size={20} />
+          </span>
+          <div>
+            <span class="muted">Pickup · Perth</span>
+            <b>Rowan Street Kitchen</b>
+            <small>Ready now</small>
+          </div>
+        </div>
+        <div class="stop">
+          <span class="pict">
+            <Mark name="pin" size={20} />
+          </span>
+          <div>
+            <span class="muted">Drop-off</span>
+            <b>South Street</b>
+          </div>
+        </div>
+        <strong>Est. 2 mi</strong>
+        <details>
+          <summary>Pickup address and instructions</summary>
+          <p>Rowan Street, Perth · Ask at the counter for K7R4M.</p>
+        </details>
+        <b>How soon can you reach the shop?</b>
+        <div class="buttons">
+          <button type="button" data-next="pass">
+            Decline
+          </button>
+          <button type="button" class="primary" data-next="accept" data-arrival="5">
+            Accept
+            <br />5 mins
+          </button>
+          <button type="button" class="primary" data-next="accept" data-arrival="10">
+            Accept
+            <br />
+            10 mins
+          </button>
+        </div>
+        <button class="subtle" type="button" data-next="bid">
+          Counter-offer
+        </button>
+      </div>
+      <div data-stage="bid" hidden>
+        <div class="row">
+          <b>Your total offer</b>
+          <button type="button" class="clear" data-next="back">
+            Close
+          </button>
+        </div>
+        <strong class="sum" aria-live="polite" data-amount>
+          £5.50
+        </strong>
+        <div class="increments">
+          {[25, 50, 75, 100].map((n) => (
+            <button class="subtle" type="button" data-extra={n} aria-pressed={n === 50}>
+              {n === 100 ? "+£1" : "+" + n + "p"}
+            </button>
+          ))}
+        </div>
+        <button type="button" class="subtle" data-extra="custom" aria-pressed="false">
+          Custom amount
+        </button>
+        <label hidden>
+          Total offer (£)
+          <input
+            type="number"
+            step="0.01"
+            min="5.01"
+            max="999.99"
+            required
+            inputmode="decimal"
+            value="6.50"
+          />
+        </label>
+        <b>Time to pickup</b>
+        <div class="buttons">
+          {[5, 10].map((n) => (
+            <button type="button" class="subtle" data-eta={n} aria-pressed={n === 5}>
+              {n} min
+            </button>
+          ))}
+        </div>
+        <button type="button" class="primary" data-next="sent">
+          Send offer
+        </button>
+        <p class="muted">Only bid when safely parked. Another driver can still take £5.</p>
+      </div>
+      <div data-stage="sent" hidden>
+        <strong class="screen-title">
+          Your offer · <span data-amount></span>
+        </strong>
+        <p>
+          Pickup in <span data-time></span> minutes. Try either outcome.
+        </p>
+        <button type="button" class="subtle" data-next="miss">
+          Someone takes £5
+        </button>
+        <button type="button" class="primary" data-next="picked">
+          My bid is picked
+        </button>
+      </div>
+      <div data-stage="picked" hidden>
+        <b class="screen-title">Confirm your offer</b>
+        <p>
+          The takeaway picked your <strong data-amount></strong> bid. Confirm in the app before time runs
+          out.
+        </p>
+        <button type="button" class="primary" data-next="win">
+          Confirm pickup
+        </button>
+        <button type="button" data-next="expire">
+          Let it expire
+        </button>
+      </div>
+      <p data-stage="accept" hidden>
+        You accepted £5.00 with pickup in <strong data-time></strong> minutes. Wait for assignment in the
+        app before setting off.
+      </p>
+      <p data-stage="miss" hidden>
+        You missed this run. Another driver accepted £5 before the takeaway could select your bid.
+      </p>
+      <p data-stage="pass" hidden>
+        Offer declined. You can look for other runs. Work isn’t guaranteed.
+      </p>
+      <p data-stage="win" hidden>
+        You confirmed in time. EDD automatically includes <strong data-amount></strong> in your weekly
+        earnings when you complete the run.
+      </p>
+      <p data-stage="expire" hidden>
+        Time ran out. The run wasn’t assigned to you.
+      </p>
+      <button type="button" data-next="start" hidden>
+        Start again
       </button>
     </div>
   </div>
-  <div data-stage="bid" hidden>
-    <label>
-      Your total bid{" "}
-      <select name="amount" aria-label="Your total bid">
-        <option>£5.25</option>
-        <option selected>£5.50</option>
-        <option>£5.75</option>
-        <option>£6.00</option>
-      </select>
-    </label>
-    <label>
-      Pickup in{" "}
-      <select name="pickup" aria-label="Pickup time">
-        <option>5 minutes</option>
-        <option>10 minutes</option>
-      </select>
-    </label>
-    <p class="mt-2">Another driver could take £5 while you wait.</p>
-    <button type="button" class="pill red mt-4" data-next="sent">
-      Send practice bid <Mark name="arrow" size={18} />
-    </button>
-  </div>
-  <div data-stage="sent" hidden>
-    <p>
-      You bid <strong data-amount></strong> with pickup in <strong data-eta></strong>. Try either outcome.
-    </p>
-    <div class="actions">
-      <button type="button" class="pill outline" data-next="miss">
-        Someone takes £5
-      </button>
-      <button type="button" class="pill red" data-next="picked">
-        My bid is picked
-      </button>
-    </div>
-  </div>
-  <div data-stage="picked" hidden>
-    <p>
-      No one took £5. The takeaway picked your <strong data-amount></strong> bid. Confirm before the app timer
-      ends or you can still lose the run.
-    </p>
-    <div class="actions">
-      <button type="button" class="pill red" data-next="win">
-        Confirm pickup
-      </button>
-      <button type="button" class="pass" data-next="expire">
-        Let it expire
-      </button>
-    </div>
-  </div>
-  <p data-stage="accept" hidden>
-    In this example you got the run at the posted £5. Check it’s in your active jobs before setting off.
-  </p>
-  <p data-stage="miss" hidden>
-    That run went to the driver who took £5. Your bid closed. You can still look out for the next offer.
-  </p>
-  <p data-stage="pass" hidden>
-    You passed. You’re free to look at other offers. There’s no guarantee another will come along.
-  </p>
-  <p data-stage="win" hidden>
-    You confirmed in time. Your agreed pay in this example is <strong data-amount></strong>.
-  </p>
-  <p data-stage="expire" hidden>
-    Time ran out. The job wasn’t assigned to you. Wait for another offer.
-  </p>
-  <button type="button" class="pass mt-3" data-next="start" hidden>
-    Start again
-  </button>
-  <p class="mt-4 text-sm font-semibold">Example only. No real jobs or bids.</p>
-</div>
+</Practice>
 <script>
   document.querySelectorAll<HTMLElement>(".test-bid").forEach((panel) => {
-    const reset = panel.querySelector<HTMLButtonElement>('[data-next="start"]')!;
-    const stages = panel.querySelectorAll<HTMLElement>("[data-stage]");
-    panel.querySelectorAll<HTMLButtonElement>("[data-next]").forEach(
-      (btn) =>
-        (btn.onclick = () => {
-          const step = btn.dataset.next;
-          reset.hidden = step === "start";
-          for (const [name, attr] of [
-            ["amount", "amount"],
-            ["pickup", "eta"],
-          ]) {
-            const value = panel.querySelector<HTMLSelectElement>("[name=" + name + "]")!.value;
-            panel.querySelectorAll("[data-" + attr + "]").forEach((el) => (el.textContent = value));
-          }
-          for (const stage of stages) {
-            stage.hidden = stage.dataset.stage !== step;
-            if (!stage.hidden) {
-              stage.tabIndex = -1;
-              stage.focus({ preventScroll: true });
-            }
-          }
+    const all = (sel: string) => panel.querySelectorAll<HTMLButtonElement>(sel);
+    const custom = panel.querySelector<HTMLInputElement>("input")!;
+    const reset = panel.querySelector<HTMLButtonElement>("[data-next=start]")!;
+    let extra = "50",
+      time = "5";
+    function update() {
+      all("[data-extra]").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.extra === extra)),
+      );
+      all("[data-eta]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.eta === time)));
+      custom.closest("label")!.hidden = extra !== "custom";
+      const amount = extra === "custom" ? custom.valueAsNumber : 5 + Number(extra) / 100;
+      all("[data-amount]").forEach(
+        (el) => (el.textContent = Number.isFinite(amount) ? "£" + amount.toFixed(2) : "—"),
+      );
+      all("[data-time]").forEach((el) => (el.textContent = time));
+    }
+    function stage(next: string, focus = true) {
+      if (next === "sent" && extra === "custom" && !custom.reportValidity()) return;
+      if (next === "back") next = "start";
+      if (next === "start") {
+        time = "5";
+        extra = "50";
+        custom.value = "6.50";
+      }
+      reset.hidden = next === "start" || next === "bid";
+      update();
+      panel.querySelectorAll<HTMLElement>("[data-stage]").forEach((el) => {
+        el.hidden = el.dataset.stage !== next;
+        if (!el.hidden && focus) {
+          el.tabIndex = -1;
+          el.focus({ preventScroll: true });
+        }
+      });
+      panel.dispatchEvent(
+        new CustomEvent("practice-change", {
+          bubbles: true,
+          detail: ["start", "pass", "accept"].includes(next) ? 0 : 1,
         }),
+      );
+    }
+    all("[data-next]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          time = b.dataset.arrival ?? time;
+          stage(b.dataset.next!);
+        }),
+    );
+    all("[data-eta]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          time = b.dataset.eta!;
+          update();
+        }),
+    );
+    all("[data-extra]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          extra = b.dataset.extra!;
+          update();
+          if (extra === "custom") custom.focus();
+        }),
+    );
+    custom.oninput = update;
+    panel.addEventListener("practice-step", (e) =>
+      stage((e as CustomEvent<number>).detail ? "bid" : "start", false),
     );
   });
 </script>
 <style>
-  .bid-title {
-    font: 800 clamp(2.6rem, 4vw, 4rem)/1 var(--display);
-    letter-spacing: -0.05em;
-    margin-bottom: 0.6rem;
+  .test-bid .offer-head {
+    background: #621d29;
+    color: white;
+    border-radius: 17px 17px 0 0;
+    padding: 15px 18px;
   }
-  .bid-title small {
-    font: 700 1rem var(--font-sans);
-    letter-spacing: 0;
-  }
-  .actions {
-    gap: 9px;
-    margin-top: 14px;
-  }
-  .pill {
-    font-size: 1rem;
-    min-height: 48px;
-    padding: 10px 16px;
-  }
-  .pass {
-    font-size: 0.97rem;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .offer-head small {
+    text-transform: uppercase;
     font-weight: 800;
-    min-height: 44px;
-    padding: 0 6px;
+    letter-spacing: 0.09em;
+    font-size: 0.7rem;
   }
-  label {
+  .offer-head b,
+  .sum {
+    display: block;
+    font-size: 1.94rem;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+  .offer-head span {
+    font-size: 0.82rem;
+    text-align: right;
+    font-weight: 600;
+  }
+  .test-bid .sheet {
+    border-radius: 0 0 17px 17px;
+    border-top: 0;
+  }
+  [data-stage] {
+    display: grid;
+    gap: 11px;
+  }
+  .stop {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    margin-bottom: 8px;
+    align-items: flex-start;
+    gap: 12px;
   }
-  select {
-    width: 51%;
-    padding: 10px;
-    border: 1px solid #643828;
-    border-radius: 12px;
-    background: var(--paper);
+  .stop:first-child .pict {
+    position: relative;
+    background: #f3f1ed;
+    color: #621d29;
   }
-  [data-stage]:focus {
-    outline: none !important;
-    box-shadow: none;
+  .stop:first-child .pict:after {
+    content: "";
+    position: absolute;
+    border-left: 2px dotted #b8a49f;
+    height: 26px;
+    top: 41px;
+  }
+  .stop b {
+    display: block;
+    font-size: 1.1rem;
+    line-height: 1.28;
+  }
+  .stop small {
+    color: #165c44;
+    font-weight: 750;
+  }
+  .increments {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .test-bid button[aria-pressed="true"] {
+    background: #621d29;
+    color: white;
+  }
+  details {
+    border-block: 1px solid #e6e1dc;
+    font-size: 0.84rem;
+  }
+  details p {
+    padding-bottom: 10px;
+  }
+  summary {
+    color: #621d29;
+    font-weight: 750;
+    padding: 12px 0;
   }
 </style>

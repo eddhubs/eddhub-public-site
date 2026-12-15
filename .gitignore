@@ -31,3 +31,6 @@ pnpm-debug.log*
 .env.*.local
 *.sqlite
 *.sqlite-*
+
+# Self-hosted browser OCR files copied from npm by the prebuild script
+/public/reader/

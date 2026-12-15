@@ -1,5 +1,7 @@
 # EDD Hub website release · 15 December 2026
 
+See [the follow-up website release](WEBSITE_PRACTICE_RELEASE_2026_12_15.md) for the current deployment and changes to the payment guidance, practice screens and cookie preferences. This document records the initial deployment.
+
 Windows owns branch `codex/edd-fair-deal` in `eddhubs/eddhub-public-site`. The isolated checkout started at `e8239785ca22394e012cf41d4b68b894ae2130ce`. The owner approved publishing this website. The release did not change the delivery apps, app releases, shared Supabase schema, payment configuration or registration workflows.
 
 ## Published changes
@@ -19,7 +21,7 @@ Chat storage uses a separate EU D1 database, `eddhub-public-chat`, with `migrati
 
 ## Cloudflare release
 
-- The active version is `bc5f7941-630b-4ba7-ae1d-e8829d80965c` at 100% from 12:14:16 UTC on 15 December. Both eddhub.co.uk and www.eddhub.co.uk were checked. The approved site uses 99 assets, 18 Worker modules and compatibility date 2026-04-15.
+- The initial release used version `bc5f7941-630b-4ba7-ae1d-e8829d80965c` at 100% from 12:14:16 UTC on 15 December. Both eddhub.co.uk and www.eddhub.co.uk were checked. The approved site uses 99 assets, 18 Worker modules and compatibility date 2026-04-15.
 - An early local shortcut test exposed the first reviewer credential in tool error output. It was replaced. The old credential was rejected twice and the original local copy removed. The database contained only the two synthetic checks. Both were removed by matching the test conversation and exact wording. No customer conversations were present during this check.
 - **Never activate version `7f61ae17-11d7-492f-bf8a-0edbe7ace5d6`** because it used that retired secret. The pre-redesign version was `6b289e8c-741f-481c-83c3-e94a5a1825cf`. Restoring that version removes chat and calculator access. Preserve D1 and review the live bindings before any rollback.
 - Existing encrypted enquiry secrets stayed in place. `scripts/prepare-worker.mjs` preserves the D1 binding EDD_CHAT_DB, EDD_RATE at 30 requests per minute with separate chat and review keys, ASSETS and existing variables. Check for all three encrypted secrets in the candidate version before shifting traffic. Never include secret values in the build.

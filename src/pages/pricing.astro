@@ -12,15 +12,14 @@ import { seo } from "../data/site";
   <main>
     <section class="paper-head">
       <div class="wrap">
-        <span class="overline">Takeaway pricing</span>
         <h1>
           Pay by the run.
           <br />
           <em>Keep the basket.</em>
         </h1>
         <p>
-          Agree a fee with the driver. Pay EDD a separate platform fee based on the number of drops. A bigger
-          food order doesn’t increase that fee.
+          Pay the agreed driver amount plus a flat fee based on the number of drops. EDD collects both
+          automatically.
         </p>
         <div class="actions">
           <a class="pill red" href="#compare">
@@ -35,11 +34,10 @@ import { seo } from "../data/site";
     <section class="detail butter" id="plans">
       <div class="wrap two">
         <div>
-          <span class="overline">Platform fees</span>
-          <h2>Your first month</h2>
+          <h2>Your first 30 days</h2>
           <p class="summary">
-            The first month’s subscription is waived and you get the lower fees. Driver pay, platform fees and
-            any applicable cancellation compensation still apply.
+            Get the lower fees without a subscription charge for 30 days. You still cover driver pay, run
+            fees and any cancellation compensation.
           </p>
           <p class="mt-4">
             After that it’s {pricing.monthlySubscription.amountLabel} unless you cancel. Without a
@@ -83,10 +81,10 @@ import { seo } from "../data/site";
             You keep your orders, your prices and the customer relationship. EDD doesn’t collect food
             payments.
           </p>
-          <h3>The run shows how the driver gets paid</h3>
+          <h3>EDD pays drivers automatically</h3>
           <p>
-            For eligible weekly runs, EDD collects by card and arranges Friday payouts. Some payments need
-            manual settlement. Only pay a driver directly if the run says so.
+            We collect driver pay and fees from your saved card on Mondays, including any subscription
+            due. We submit driver payouts on the following Friday. Bank arrival times vary.
           </p>
           <a class="text-link" href="/contact/#takeaway-enquiry">
             Ask about billing <Mark name="arrow" size={18} />

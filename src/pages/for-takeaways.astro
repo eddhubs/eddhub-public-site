@@ -13,19 +13,12 @@ import { seo } from "../data/site";
     <section class="detail">
       <div class="wrap two">
         <div>
-          <span class="overline">
-            <Mark name="shop" />
-            For takeaways
-          </span>
           <h1>
             Snap the slip.
             <br />
-            <em>Check. Send.</em>
+            <em>Check and send.</em>
           </h1>
-          <p class="summary">
-            Orders piling up? With AI slip scanning switched on, a photo gives you a head start. Check the
-            details, set the driver fee and send the run to local drivers.
-          </p>
+          <p class="summary">AI reads the delivery details. Your saved rates fill in the driver pay.*</p>
           <div class="actions">
             <a class="pill red" href="https://eddhub.app/takeaway/register">
               Register a takeaway <Mark name="up" size={18} />
@@ -34,7 +27,11 @@ import { seo } from "../data/site";
               Compare costs <Mark name="down" size={18} />
             </a>
           </div>
-          <Guide line="Double-check the door number and postcode. You can correct any suggestion or enter everything yourself." />
+          <Guide line="Check the address and pay, then tap Send run." />
+          <p class="fine mt-5 text-sm">
+            * Switch on Document reading and set up Automatic driver pay in Account. Check all suggestions
+            before sending.
+          </p>
         </div>
         <Slip />
       </div>
@@ -43,32 +40,38 @@ import { seo } from "../data/site";
     <section class="detail butter">
       <div class="wrap two">
         <div>
-          <span class="overline">Your orders. Your customers.</span>
+          <img
+            class="mb-5 w-48 max-w-full"
+            src="/images/brand/edd-slip.webp"
+            width="1448"
+            height="1086"
+            alt="EDD scanning an order slip"
+            loading="lazy"
+          />
           <h2>Keep the kitchen moving.</h2>
           <p class="summary">
-            Keep your regular drivers. Use EDD when you need backup. Customers still order from you and pay
-            you directly.
+            Keep your regular drivers. Use EDD when you need backup. Customers still order from you and
+            pay you directly.
           </p>
           <a class="text-link mt-4" href="/how-it-works/">
             Follow a run <Mark name="arrow" size={18} />
           </a>
         </div>
         <div class="facts">
-          <h3>Set a price for the whole run</h3>
+          <h3>Set your rates once</h3>
           <p>
-            Send one delivery or bundle up to four drops. Factor in distance, waiting time and the trip to
-            collect. A low offer might sit unanswered.
+            Choose area prices or a mileage rate and minimum. EDD suggests a total for up to four drops.
+            You can change it before sending.
           </p>
           <h3>Consider a driver’s bid</h3>
           <p>
-            Where bidding is enabled, you can review private bids if nobody takes your original price. Pick a
-            price and pickup time that suit you, then wait for the driver to confirm.
+            Where bidding is enabled, you can review private bids if nobody takes your original price.
+            Pick a price and pickup time that suit you, then wait for the driver to confirm.
           </p>
-          <h3>Let EDD handle weekly pay</h3>
+          <h3>One automatic weekly payment</h3>
           <p>
-            Set up your payment card after approval. For eligible weekly runs, we collect driver pay and EDD
-            fees automatically and arrange the driver’s payout. Some settlements need manual handling. Only
-            pay the driver yourself when the run says so.
+            Add your card after approval. EDD collects driver pay and fees together on Mondays and pays
+            drivers automatically.
           </p>
           <a class="text-link" href="/legal/payment-billing/">
             How payments work <Mark name="arrow" size={18} />

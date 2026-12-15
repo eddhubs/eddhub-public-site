@@ -41,6 +41,11 @@ test("Reject unreasonable counts and incomplete numbers", () => {
     assert.equal(compareCosts(...args), null);
 });
 const topics = {
+  "How do I delete my account?": "Account deletion",
+  "How do I check deletion?": "Account deletion",
+  "Do I need cash for the driver?": "Weekly billing",
+  "Can EDD beat Just Eat fees?": "Cost comparison",
+  "What if I cancel after the driver arrives?": "Cancellations",
   "How does bidding work?": "Bidding",
   "Do I miss the job if I bid?": "Bidding",
   "Can I bid on jobs?": "Bidding",

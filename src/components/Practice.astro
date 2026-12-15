@@ -1,0 +1,195 @@
+---
+const { driver = false } = Astro.props;
+---
+
+<div
+  class:list={["practice", { "driver-mode": driver }]}
+  role="group"
+  aria-label={driver ? "Practise a driver offer" : "Practise creating a run"}
+>
+  <slot />
+  <p class="demo-end">
+    {driver
+      ? "Practice only · No real jobs or bids"
+      : "Practice only · Use fictional slips. Photos stay on this device."}
+  </p>
+</div>
+<style is:global>
+  /* Compact layouts from Driver Next and Takeaway Next (fcd2aa3). */
+  .practice {
+    --app-primary: #621d29;
+    --app-border: #e6e1dc;
+    --app-muted: #685f62;
+    --app-panel: #f3f1ed;
+    max-width: 398px;
+    width: 100%;
+    margin: auto;
+    border: 1px solid #dccbb6;
+    border-radius: 28px;
+    box-shadow:
+      0 13px 0 -6px #66263115,
+      0 16px 30px -14px #592b2944;
+    color: #281d21;
+    background: #f7f6f2;
+    padding: 15px;
+    font:
+      500 0.93rem/1.36 -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI Variable",
+      "Segoe UI",
+      Roboto,
+      Arial,
+      sans-serif;
+    text-align: left;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    letter-spacing: normal;
+    font-variant-numeric: tabular-nums;
+  }
+  .practice :is(p, b, strong) {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .practice b,
+  .practice strong {
+    font-weight: 800;
+  }
+  .practice .row,
+  .practice .buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .practice .sheet {
+    background: white;
+    border: 1px solid var(--app-border);
+    border-radius: 19px;
+    padding: 16px;
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .practice .screen-title {
+    font-size: 1.18rem;
+    line-height: 1.16;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .practice .pict {
+    border-radius: 11px;
+    background: #ffede4;
+    display: inline-grid;
+    place-items: center;
+    padding: 8px;
+    color: #be3c17;
+  }
+  .practice .buttons > * {
+    flex: 1;
+    min-width: 0;
+  }
+  .practice :is(button, input, select) {
+    min-height: 44px;
+    background: white;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    color: inherit;
+    padding: 8px;
+    font-weight: 750;
+    min-width: 0;
+  }
+  .practice :is(input, select) {
+    width: 100%;
+    background: #faf9f6;
+    font-size: 1rem;
+  }
+  .practice button {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    line-height: 1.23;
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .practice button:not(:disabled):active {
+    transform: translateY(2px);
+  }
+  .practice button:not(:disabled):hover {
+    box-shadow: 0 0 0 2px #b9752c;
+  }
+  .practice button.primary,
+  .practice button[aria-pressed="true"] {
+    background: var(--app-primary);
+    color: white;
+    border-color: var(--app-primary);
+  }
+  .practice button.subtle {
+    background: var(--app-panel);
+  }
+  .practice button.clear {
+    color: var(--app-primary);
+    background: transparent;
+    border-color: transparent;
+  }
+  .practice button:disabled {
+    opacity: 0.64;
+    cursor: default;
+  }
+  .practice .muted,
+  .practice .demo-end {
+    color: var(--app-muted);
+    font-size: 0.82rem;
+  }
+  .practice .demo-end {
+    text-align: center;
+    padding: 12px 3px 0;
+    font-size: 0.78rem;
+  }
+  .practice label {
+    display: grid;
+    gap: 5px;
+    font-size: 0.85rem;
+    font-weight: 750;
+    min-width: 0;
+  }
+  .practice [tabindex="-1"]:focus {
+    outline: none !important;
+    box-shadow: none;
+  }
+  .practice .done {
+    padding-block: 32px;
+    text-align: center;
+    justify-items: center;
+  }
+  .practice .done svg {
+    padding: 9px;
+    background: #1c7047;
+    color: white;
+    border-radius: 50%;
+  }
+  @media (max-width: 400px) {
+    .practice {
+      padding: 10px;
+      border-radius: 21px;
+    }
+    .practice .sheet {
+      padding: 12px;
+      gap: 10px;
+    }
+    .practice .buttons {
+      gap: 5px;
+    }
+    .practice button {
+      font-size: 0.85rem;
+      padding: 7px 5px;
+    }
+  }
+</style>

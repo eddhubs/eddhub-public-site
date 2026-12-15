@@ -48,17 +48,25 @@ const answers: Topic[] = [
     name: "Driver pay",
     examples:
       "driver pay|how much do drivers earn|who pays the driver|who pays drivers|how do you pay a driver|how much can i earn as a driver|when will i be paid|what do i get paid|how much do you pay drivers|how are drivers paid|what do i earn|how do you pay drivers|do you take a percentage from drivers|do drivers pay a fee|how much do i get per job|what is the hourly rate|what is the pay|when do i get paid|when will drivers get paid|payday|payout|how much per mile|driver wage|wages|weekly payout|friday|do you take a cut from driver pay",
-    text: "Drivers see the pay for the whole run up front. The takeaway pays the platform fee separately. The week closes Monday at 06:00 UK time. EDD arranges eligible weekly payouts the following Friday. Bank arrival can be later. For direct-payment runs the takeaway pays the driver.",
+    text: "EDD pays drivers automatically. You see the whole run’s pay up front and the takeaway covers EDD’s fee. Add your payout bank account after approval. The week closes Monday at 6am UK time. EDD submits payouts the following Friday. Bank arrival times vary.",
     link: "/legal/payment-billing/",
     label: "Payment arrangements",
   },
   {
     name: "Weekly billing",
     examples:
-      "automatic payments|do you accept cards|pay by card|what cards|would you accept card|does edd automatically pay my drivers|does edd handle driver payments|how do takeaways pay|weekly billing|automatic driver pay|how does automatic driver pay work|how do takeaways pay the driver|payment card|card collection|who pays my delivery drivers automatically|invoice|how are takeaways charged|weekly card payment",
-    text: "Approved takeaways can set up a card. For eligible weekly runs EDD collects driver pay and platform fees automatically, then arranges driver payouts. Some payments need manual handling. Pay a driver directly only when the run says so.",
+      "automatic payments|do you accept cards|pay by card|what cards|would you accept card|does edd automatically pay my drivers|does edd handle driver payments|how do takeaways pay|weekly billing|automatic driver pay|how does automatic driver pay work|how do takeaways pay the driver|payment card|card collection|who pays my delivery drivers automatically|invoice|how are takeaways charged|weekly card payment|is driver pay automatic|do i have to pay drivers directly|do i need cash for the driver|do i pay the driver separately|do i pay the driver in cash|can i pay cash|how do you work out driver pay|are drivers paid automatically|what is automatic driver pay|how do i set area rates|how do i set up driver pay|do i have to pay the driver myself|can i set a mileage rate",
+    text: "Your saved area or mileage rates suggest driver pay. Check it before sending. EDD collects the agreed amount and fees from your saved card on Mondays and pays drivers automatically. There’s no cash handover.",
     link: "/legal/payment-billing/",
     label: "How billing works",
+  },
+  {
+    name: "Cancellations",
+    examples:
+      "cancellation fee|is there a fee for cancellation|what if a takeaway cancels after i arrive|do i get paid if a job is cancelled|what if i cancel after the driver arrives|cancellation pay",
+    text: "If the takeaway cancels after the driver arrives and before collection, the driver normally gets £3 once. The normal completed-run fee doesn’t apply. Contact Support about a specific run.",
+    link: "/legal/payment-billing/#s3",
+    label: "Cancellation policy",
   },
   {
     name: "Costs",
@@ -69,7 +77,7 @@ const answers: Topic[] = [
       pricing.subscribedPlatformFees[0].fee +
       " subscribed or " +
       pricing.noSubscriptionPlatformFees[0].fee +
-      " without a plan, plus driver pay. The first month’s subscription is waived, then it’s " +
+      " without a plan, plus driver pay. The subscription is waived for 30 days, then it’s " +
       pricing.monthlySubscription.amountLabel +
       " unless cancelled. Run fees still apply.",
     link: fees + "#plans",
@@ -78,8 +86,8 @@ const answers: Topic[] = [
   {
     name: "Cost comparison",
     examples:
-      "15 percent|15|is edd cheaper than just eat|can i save money|calculator|calculate my savings|compare costs|how much can my takeaway save|commission|what if i pay an extra pound|extra pound|better than 15 percent|order value",
-    text: "Try your monthly order count, average food order and actual percentage. The calculator compares both EDD plans, including the cost of adding £1 to each driver’s fee. It assumes the customer’s delivery charge covers the base driver pay. Savings vary.",
+      "just eat delivery fees|can edd beat just eat fees|compare just eat|15 percent|15|is edd cheaper than just eat|can i save money|calculator|calculate my savings|compare costs|how much can my takeaway save|commission|what if i pay an extra pound|extra pound|better than 15 percent|order value",
+    text: "Enter your monthly orders, average food order and the extra commission you pay for delivery. 15% is an example. The calculator shows both plans with and without a £1 top-up, assuming the customer’s delivery charge covers the base driver pay.",
     link: fees + "#compare",
     label: "Compare monthly costs",
   },
@@ -87,7 +95,7 @@ const answers: Topic[] = [
     name: "Slip scanning",
     examples:
       "scan|slip|ai|how can i scan an order slip|photo of my slip|can i take a photo|can i turn off slip scanning|how does ai work|can i enter the order manually|how do i send an order|scan a receipt|snap a photo|do i have to use ai|can a takeaway scan a ticket",
-    text: "When slip scanning is on, photograph the order slip. AI suggests details for you to check and correct before sending. You can enter details by hand. Attach a photo wherever the app requires one. Please keep customer information out of this chat.",
+    text: "Snap the slip. With Document reading and Automatic driver pay set up, EDD suggests delivery details and driver pay. Check, edit if needed, then send. Keep customer details out of website chat and use fictional slips for practice.",
     link: shop,
     label: "Try a sample slip",
   },
@@ -142,7 +150,7 @@ const answers: Topic[] = [
   {
     name: "Register",
     examples: "join|register|sign up|how do i apply|how do i get started|create an account",
-    text: "Choose For drivers to apply to drive, or For takeaways to register your business. Both require approval. If you’re unsure which is right for you, send us an enquiry.",
+    text: "Choose Drivers to apply to drive or Takeaways to register your business. Both require approval. If you’re unsure which is right for you, send us an enquiry.",
     link: "/#join",
     label: "Choose how to join",
   },
@@ -163,9 +171,17 @@ const answers: Topic[] = [
     label: "Open enquiries",
   },
   {
+    name: "Account deletion",
+    examples:
+      "delete my account|how do i close my account|how do i delete my account|delete my data|account deletion|how do i delete my driver account|can i erase my account|how do i check deletion|how do i download a deletion receipt|deletion request|can i request account deletion in the app|close account",
+    text: "Finish or cancel active runs first. Open Account, select Request account deletion, tick the confirmation box and tap Request deletion. Save the private reference if offered. Use the link below for receipt checks and help if you can’t use the app.",
+    link: "/legal/account-deletion/",
+    label: "Deletion and receipt help",
+  },
+  {
     name: "Privacy",
     examples:
-      "what do you do with my data|privacy|are chats saved|who sees this chat|who reads chat|delete my data|delete my account|how do i close my account|cookies",
+      "what do you do with my data|privacy|are chats saved|who sees this chat|who reads chat|cookies|what cookies are used|how do i change cookie settings",
     text: "The team can review website questions and answers to improve support. Keep personal, order and payment details out of chat. Cookie settings are in the footer. For your data rights and account closure, see our legal pages.",
     link: "/legal/",
     label: "Privacy and account help",
@@ -236,7 +252,9 @@ function tokens(q: string) {
       .replace(/counter[- ]offers?/g, "bid")
       .match(/[a-z0-9]+/g) ?? [];
   return [
-    ...new Set(words.filter((x) => !skip.has(x)).map((x) => (Object.hasOwn(aliases, x) ? aliases[x] : x))),
+    ...new Set(
+      words.filter((x) => !skip.has(x)).map((x) => (Object.hasOwn(aliases, x) ? aliases[x] : x)),
+    ),
   ];
 }
 

@@ -4,60 +4,77 @@ import Mark from "./Mark.astro";
 
 <aside id="site-choices" aria-labelledby="choices-title" hidden>
   <div class="jar">
-    <Mark name="cookie" size={25} />
+    <Mark name="cookie" size={24} />
   </div>
-  <div>
+  <form>
     <h2 id="choices-title" tabindex="-1">
       Cookie choices
     </h2>
-    <p>
-      We remember your choice. Save calculator figures on this device too?{" "}
-      <a href="/legal/cookie-notice/#website-storage">Details</a>
-    </p>
+    <p>EDD Hub remembers your choices here for 180 days.</p>
+    <label>
+      <input type="checkbox" checked disabled />
+      <span>
+        Essential storage <small>Always on</small>
+      </span>
+    </label>
+    <label>
+      <input type="checkbox" name="figures" />
+      <span>Remember my calculator figures</span>
+    </label>
     <div class="cookie-actions">
       <button type="button" data-answer="no">
         Reject optional
       </button>
-      <button type="button" data-answer="yes">
-        Accept optional
+      <button type="submit" data-answer="save">
+        Save choices
       </button>
     </div>
-  </div>
+  </form>
 </aside>
 <div class="sr-only" role="status" id="choice-status"></div>
 <script>
-  import { readChoice, saveChoice, cookieKey } from "../lib/preferences";
+  import { cookieKey, readChoice, saveChoice } from "../lib/preferences";
   const panel = document.querySelector<HTMLElement>("#site-choices")!;
+  const form = panel.querySelector("form")!;
+  const figures = form.querySelector<HTMLInputElement>("[name=figures]")!;
   const edit = document.querySelector<HTMLButtonElement>("[data-cookie-settings]")!;
   const status = document.querySelector<HTMLElement>("#choice-status")!;
   let editing = false;
   function refresh() {
-    panel.hidden = readChoice() !== null;
+    const stored = readChoice();
+    figures.checked = stored === true;
+    panel.hidden = !editing && stored !== null;
   }
   function close() {
     panel.hidden = true;
     if (editing) edit.focus({ preventScroll: true });
     editing = false;
   }
+  function store(enabled: boolean) {
+    figures.checked = enabled;
+    const ok = saveChoice(enabled);
+    if (ok && enabled) window.dispatchEvent(new Event("edd-save-figures"));
+    status.textContent = ok
+      ? enabled
+        ? "Calculator storage enabled."
+        : "Optional storage off. Saved figures cleared."
+      : "Storage unavailable. No optional figures saved.";
+    close();
+  }
   edit.hidden = false;
   edit.onclick = () => {
     editing = true;
-    panel.hidden = false;
-    document.getElementById("choices-title")?.focus({ preventScroll: true });
+    refresh();
+    figures.focus({ preventScroll: true });
   };
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    store(figures.checked);
+  };
+  form.querySelector<HTMLButtonElement>("[data-answer=no]")!.onclick = () => store(false);
   panel.addEventListener("keydown", (e) => {
     if (e.key === "Escape") close();
   });
-  panel.querySelectorAll<HTMLButtonElement>("[data-answer]").forEach(
-    (btn) =>
-      (btn.onclick = () => {
-        const enabled = btn.dataset.answer === "yes";
-        status.textContent = saveChoice(enabled)
-          ? "Preferences saved."
-          : "Storage unavailable. No optional data saved.";
-        close();
-      }),
-  );
   window.addEventListener("storage", (e) => {
     if (!e.key || e.key === cookieKey) refresh();
   });
@@ -66,3 +83,69 @@ import Mark from "./Mark.astro";
   });
   refresh();
 </script>
+<style>
+  #site-choices form {
+    flex: 1;
+    min-width: 0;
+  }
+  #site-choices label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.25;
+    min-height: 38px;
+    font-size: 0.9rem;
+    font-weight: 750;
+  }
+  #site-choices label:last-of-type {
+    cursor: pointer;
+  }
+  #site-choices input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: var(--red);
+  }
+  #site-choices small {
+    font-size: 0.75rem;
+    font-weight: 650;
+    color: #714f42;
+    margin-left: 5px;
+  }
+  #site-choices p {
+    margin-bottom: 4px;
+  }
+  .cookie-actions {
+    margin-top: 10px;
+  }
+  .cookie-actions button {
+    min-height: 44px;
+  }
+  @media (max-width: 440px) {
+    #site-choices .jar {
+      display: none;
+    }
+  }
+  @media (min-width: 761px) and (max-height: 855px) {
+    #site-choices {
+      width: min(700px, calc(100% - 230px));
+      max-width: none;
+    }
+    #site-choices form {
+      display: grid;
+      grid-template-columns: 1fr minmax(195px, auto);
+      column-gap: 15px;
+    }
+    #site-choices form > * {
+      grid-column: 1;
+    }
+    #site-choices .cookie-actions {
+      grid-column: 2;
+      grid-row: 1/5;
+      display: grid;
+      min-width: unset;
+      align-content: center;
+      margin: 0;
+    }
+  }
+</style>

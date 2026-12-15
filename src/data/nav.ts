@@ -1,6 +1,6 @@
 export const navLinks = [
-  { href: "/for-takeaways", label: "For takeaways" },
-  { href: "/for-drivers", label: "For drivers" },
+  { href: "/for-takeaways", label: "Takeaways" },
+  { href: "/for-drivers", label: "Drivers" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/pricing", label: "Pricing" },
   { href: "/locations", label: "Locations" },

@@ -6,7 +6,14 @@ import { readdirSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import assert from "node:assert/strict";
 const base = "http://127.0.0.1:4339",
   inbox = "http://127.0.0.1:4340";
-const report = { pages: 0, links: 0, widths: [320, 390, 768, 1024, 1440], checks: [], errors: [], axe: [] };
+const report = {
+  pages: 0,
+  links: 0,
+  widths: [320, 390, 768, 1024, 1440],
+  checks: [],
+  errors: [],
+  axe: [],
+};
 const files = readdirSync("dist/client", { recursive: true }).map((path) => path.replaceAll("\\", "/"));
 const paths = files
   .filter((f) => f.endsWith("index.html") && !/^(?:legal-editions|legal-updates|edd-inbox)\//.test(f))
@@ -37,7 +44,8 @@ try {
     if (r.status() >= 400) report.errors.push(r.status() + " " + r.url());
   });
   context.on("request", (r) => {
-    if (![base, inbox].includes(new URL(r.url()).origin)) report.errors.push("External request " + r.url());
+    if (![base, inbox].includes(new URL(r.url()).origin))
+      report.errors.push("External request " + r.url());
   });
   const page = await context.newPage();
   const shot = async (name, p = page) =>
@@ -67,15 +75,34 @@ try {
   await page.keyboard.press("Escape");
   assert.ok(await page.locator("#menu").isHidden());
   await click('[data-role="driver"]');
-  await click('[data-story="driver"] .step:nth-child(2)');
+  await click('[data-story="driver"] .step:nth-of-type(2)');
   assert.equal(await page.locator('[data-story="driver"] .example').getAttribute("data-frame"), "1");
   await page.locator('[name="orders"]').fill("120");
   assert.equal(await page.evaluate(() => localStorage.getItem("eddhub.figures.v1")), null);
   await click("[data-cookie-settings]");
-  await click("[data-answer=yes]");
+  const check = page.locator("#site-choices input[name=figures]");
+  assert.equal(await check.isChecked(), false);
+  const initialURL = page.url();
+  await check.check();
+  await click("[data-answer=save]");
+  assert.equal(page.url(), initialURL);
+  assert.equal(
+    await page.evaluate(() => JSON.parse(localStorage.getItem("eddhub.figures.v1")).orders),
+    "120",
+  );
+  await click("[data-cookie-settings]");
+  assert.equal(await check.isChecked(), true);
+  await check.uncheck();
+  await click("[data-answer=save]");
+  assert.equal(await page.evaluate(() => localStorage.getItem("eddhub.figures.v1")), null);
+  await click("[data-cookie-settings]");
+  await check.check();
+  await click("[data-answer=save]");
   await page.locator('[name="orders"]').fill("100");
   await page.locator('[name="basket"]').fill("25");
   await contains("[data-other]", /£375\.00/);
+  await contains("[data-base-sub]", /£200\.01 less/);
+  await contains("[data-base-none]", /£125\.00 less/);
   await contains("[data-sub-plus]", /£274\.99/);
   await contains("[data-none-plus]", /£350\.00/);
   await page.locator('[name="orders"]').fill("50");
@@ -94,13 +121,93 @@ try {
   await click("[data-answer=no]");
   assert.equal(await page.evaluate(() => localStorage.getItem("eddhub.figures.v1")), null);
   await goto("/for-takeaways/");
-  await click('[data-slip="0"] button');
-  await page.locator('[data-slip="1"] input').fill("36");
-  await page.locator('[data-slip="1"] select').selectOption({ label: "£6.00" });
-  await click('[data-slip="1"] button');
-  await contains('[data-slip="2"] p', /36 Sample Street · £6\.00/);
-  await click('[data-slip="2"] button');
+  assert.equal(await page.locator('a[href*="/login"]').count(), 0);
+  await click("[data-sample]");
+  await page.locator("[data-notice]").waitFor({ timeout: 28000 });
+  await contains("[data-notice]", /Scan complete/);
+  assert.match(await page.locator("[data-address]").inputValue(), /14 Sample Street, Scone/i);
+  assert.equal(await page.locator("[data-pay]").inputValue(), "5.00");
+  await audit(page, "scan review");
+  await shot("slip-review");
+  await page.locator("[data-address]").fill("36 Sample Street, Bridge of Earn");
+  assert.equal(await page.locator("[data-pay]").inputValue(), "6.00");
+  await page.locator("[data-pay]").fill("6.25");
+  await page.locator("[data-address]").fill("18 Sample Street, Scone");
+  assert.equal(await page.locator("[data-pay]").inputValue(), "6.25");
+  await click("[data-send]");
+  await contains('[data-slip="2"] p[role=status]', /£6.25/);
+  await click("[data-again]");
+  const sample = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1100;
+    canvas.height = 420;
+    const pen = canvas.getContext("2d");
+    pen.fillStyle = "white";
+    pen.fillRect(0, 0, 1100, 420);
+    pen.font = "bold 48px Arial";
+    pen.fillStyle = "black";
+    [
+      "PRACTICE KITCHEN",
+      "Order ref: 784",
+      "Delivery address:",
+      "31 Demo Road, Bridge of Earn",
+      "PH2 6AB",
+    ].forEach((row, i) => pen.fillText(row, 30, 80 + i * 67));
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+  const requests = [];
+  const record = (r) => requests.push(r.method());
+  page.on("request", record);
+  await page
+    .locator('input[type="file"]')
+    .last()
+    .setInputFiles({
+      name: "fictional.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(sample, "base64"),
+    });
+  await page.locator("[data-notice]").waitFor({ timeout: 28000 });
+  assert.equal(await page.locator("[data-pay]").inputValue(), "6.00");
+  assert.equal(await page.locator("[data-reference]").inputValue(), "784");
+  assert.match(await page.locator("[data-address]").inputValue(), /Demo Road/i);
+  await click("[data-reset]");
+  assert.equal(await page.locator("[data-address]").inputValue(), "");
+  assert.ok(requests.every((m) => m === "GET"));
+  page.off("request", record);
+  await goto("/how-it-works/");
+  for (const role of ["takeaway", "driver"])
+    assert.equal(await page.locator('[data-story="' + role + '"] .step').count(), 2);
+  await page.locator("[data-sample]").evaluate((button) => {
+    window.scrollBy(0, button.getBoundingClientRect().bottom - innerHeight + 20);
+  });
+  await page.locator(".ask-edd").waitFor({ state: "hidden" });
+  await page.locator("#how-it-works").screenshot({ path: out + "/practice-phone.png" });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.locator(".ask-edd").waitFor({ state: "visible" });
+  await page.locator("[data-story=takeaway] .step").last().click();
+  assert.ok(await page.locator("[data-send]").isVisible());
+  await goto("/legal/account-deletion/");
+  await contains("main", /Request account deletion/);
+  await contains("main", /Save private request reference/);
+  await goto("/legal/payment-billing/");
+  await contains("main aside a[href='#s1']", /Automatic weekly payments/);
+  await contains("main #s1", /automatically collects/);
+  await goto("/legal/privacy-notice/#website-chat");
+  await contains("h2#website-chat", /Website chat with EDD/);
   await goto("/for-drivers/");
+  await click("[data-next=bid]");
+  await click("[data-extra='100']");
+  await click("[data-eta='10']");
+  await contains(".sum", /£6.00/);
+  await click("[data-extra=custom]");
+  await page.locator(".test-bid input").fill("4");
+  await click("[data-next=sent]");
+  assert.ok(await page.locator("[data-stage=bid]").isVisible());
+  await page.locator(".test-bid input").fill("7.25");
+  await click("[data-next=sent]");
+  await contains("[data-stage=sent]", /£7.25/);
+  await contains("[data-stage=sent]", /10 minutes/);
+  await click("[data-next=start]");
   for (const steps of [
     ["accept"],
     ["pass"],
@@ -108,7 +215,11 @@ try {
     ["bid", "sent", "picked", "expire"],
     ["bid", "sent", "picked", "win"],
   ]) {
-    for (const next of steps) await click('[data-next="' + next + '"]');
+    for (const next of steps)
+      await page
+        .locator('[data-next="' + next + '"]')
+        .first()
+        .click();
     assert.ok(await page.locator('[data-stage="' + steps.at(-1) + '"]').isVisible());
     await click('[data-next="start"]');
   }
@@ -167,8 +278,12 @@ try {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (overflow > 1) report.errors.push(path + " " + width + " overflow by " + overflow);
     }
-    if (["/", "/for-drivers/", "/for-takeaways/", "/pricing/", "/perth-driver-launch-bonus/"].includes(path))
+    if (
+      ["/", "/for-drivers/", "/for-takeaways/", "/pricing/", "/perth-driver-launch-bonus/"].includes(path)
+    )
       await shot(path === "/" ? "home-desktop" : path.split("/")[1] + "-desktop");
+    if (path === "/")
+      await page.locator("#how-it-works").screenshot({ path: out + "/practice-desktop.png" });
     if (path === "/pricing/") {
       await page.locator("#compare").evaluate((e) => e.scrollIntoView());
       await shot("calculator");
@@ -196,7 +311,8 @@ try {
   );
   const noStorage = await blocked.newPage();
   await noStorage.goto(base);
-  await noStorage.locator("[data-answer=yes]").click();
+  await noStorage.locator("[name=figures]").check();
+  await noStorage.locator("[data-answer=save]").click();
   assert.ok(await noStorage.locator("#site-choices").isHidden());
   await noStorage.locator('[name="orders"]').fill("100");
   assert.match(await noStorage.locator("[data-other]").innerText(), /£375/);

@@ -15,7 +15,9 @@
     "review": "node scripts/preview.mjs",
     "test": "node --test scripts/website.test.mjs",
     "check:site": "node scripts/check-site.mjs",
-    "check:worker": "node scripts/check-worker.mjs"
+    "check:worker": "node scripts/check-worker.mjs",
+    "prebuild": "node scripts/prepare-reader.mjs",
+    "predev": "node scripts/prepare-reader.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.0.1",
@@ -23,8 +25,10 @@
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/caveat": "^5.3.1",
     "@tailwindcss/vite": "^4.3.1",
+    "@tesseract.js-data/eng": "1.0.0",
     "astro": "^7.0.3",
-    "tailwindcss": "^4.3.1"
+    "tailwindcss": "^4.3.1",
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",

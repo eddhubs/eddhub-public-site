@@ -3,7 +3,6 @@ import Mark from "./Mark.astro";
 interface Props {
   title: string;
   intro: string;
-  eyebrow?: string;
   note?: string;
   primaryLabel?: string;
   primaryHref?: string;
@@ -11,12 +10,11 @@ interface Props {
   secondaryHref?: string;
   mascot?: string;
 }
-const { title, intro, eyebrow, note, primaryLabel, primaryHref, secondaryLabel, secondaryHref } = Astro.props;
+const { title, intro, note, primaryLabel, primaryHref, secondaryLabel, secondaryHref } = Astro.props;
 ---
 
 <section class="paper-head">
   <div class="wrap">
-    {eyebrow && <span class="overline">{eyebrow}</span>}
     <h1>{title}</h1>
     <p>{intro}</p>
     {note && <p>{note}</p>}

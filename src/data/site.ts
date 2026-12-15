@@ -5,7 +5,6 @@ export const site = {
   companyNumber: "SC891642",
   domain: "https://eddhub.co.uk",
   appUrl: "https://eddhub.app",
-  loginUrl: "https://eddhub.app/login",
   email: "info@eddhub.co.uk",
   location: "Perth, Scotland",
   address: {
@@ -26,9 +25,9 @@ export const seo = {
     path: "/"
   },
   takeaways: {
-    title: "For takeaways | EDD Hub overflow delivery support",
+    title: "Takeaways | EDD Hub delivery support",
     description:
-      "Scan an order slip with AI, check the details and offer a run to local drivers. Compare EDD Hub fees with your current delivery costs.",
+      "Scan a slip and check the suggested driver pay before sending a run. EDD handles weekly payments automatically.",
     path: "/for-takeaways"
   },
   drivers: {
@@ -46,7 +45,7 @@ export const seo = {
   pricing: {
     title: "Pricing | EDD Hub delivery support plans",
     description:
-      "Compare EDD Hub launch pricing, subscribed platform fees and no-subscription pricing for takeaway overflow delivery support.",
+      "Compare your delivery commission with EDD Hub run fees, with or without a subscription or a £1 driver top-up.",
     path: "/pricing"
   },
   locations: {
@@ -100,7 +99,7 @@ export const seo = {
   faqs: {
     title: "FAQs | EDD Hub",
     description:
-      "Answers for takeaways and independent drivers about EDD Hub, overflow delivery support, availability, driver approval, and pricing.",
+      "How EDD Hub calculates driver pay, collects weekly payments, pays drivers and charges takeaways per run.",
     path: "/faqs"
   },
   contact: {
