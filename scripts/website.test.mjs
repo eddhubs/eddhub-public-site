@@ -5,26 +5,45 @@ import { readFileSync } from "node:fs";
 import { randomUUID, randomBytes } from "node:crypto";
 import { answer } from "../src/lib/edd.ts";
 import { chatService } from "../src/lib/chat-service.ts";
-import { compareCosts } from "../src/lib/costs.ts";
+import { compareCosts, weeklyServiceFee } from "../src/lib/costs.ts";
 
 test("Monthly food sales, both tariffs, first month and a pound per order", () => {
   const result = compareCosts(100, 2500);
   assert.deepEqual(result, {
     sales: 250000,
     alternative: 37500,
-    launch: 15000,
-    subscribed: 17499,
-    standard: 25000,
-    topUp: 10000,
+    subscribedRunFees: 15000,
+    standardRunFees: 25000,
+    subscribedService: 1300,
+    standardService: 1500,
+    launch: 16300,
+    subscribed: 18799,
+    standard: 26500,
+    topUp: 10200,
   });
-  assert.equal(result.subscribed + result.topUp, 27499);
-  assert.equal(result.standard + result.topUp, 35000);
+  assert.equal(result.subscribed + result.topUp, 28999);
+  assert.equal(result.standard + result.topUp, 36700);
   const small = compareCosts(10, 1955);
   assert.equal(small.alternative, 2933);
   assert.ok(small.standard + small.topUp > small.alternative);
-  const same = compareCosts(25, 2000, 1750);
+  const same = compareCosts(25, 2000, 1835);
   assert.equal(same.standard + same.topUp, same.alternative);
-  assert.equal(same.standard - same.subscribed, 1);
+  assert.equal(same.standard - same.subscribed, 51);
+});
+test("Round the service fee once per positive weekly subtotal", () => {
+  assert.equal(weeklyServiceFee(4742), 95);
+  assert.equal(weeklyServiceFee(65000), 1300);
+  assert.equal(weeklyServiceFee(0), 0);
+  assert.equal(weeklyServiceFee(-200), 0);
+  assert.equal(weeklyServiceFee(24), 0);
+  assert.equal(weeklyServiceFee(25), 1);
+  // 5 runs at £3.25 gross split 2,1,1,1. Rounding each run gives 35p,
+  // rounding the month gives 33p. Actual weekly rounding gives 34p.
+  assert.equal(compareCosts(5, 2500, 1500, 175).subscribedService, 34);
+  const largeBasket = compareCosts(5, 5600, 1500, 175);
+  assert.equal(largeBasket.subscribedService, 34);
+  assert.equal(largeBasket.subscribed - largeBasket.launch, 2499);
+  assert.equal(largeBasket.topUp, 510);
 });
 test("Reject unreasonable counts and incomplete numbers", () => {
   for (const args of [
@@ -37,10 +56,21 @@ test("Reject unreasonable counts and incomplete numbers", () => {
     [2, 2500, -1],
     [1, 1e8],
     [1e8, 100],
+    [1, 500, 1500, 0],
+    [1, 500, 1500, 12.4],
+    [1, 500, 1500, 1000001],
+    [1, 500, 1500, NaN],
   ])
     assert.equal(compareCosts(...args), null);
 });
 const topics = {
+  "When is the Direct Debit collected?": "Direct Debit",
+  "How do I set up Bacs Direct Debit?": "Direct Debit",
+  "Can I pay by card?": "Backup card",
+  "When is my card charged?": "Backup card",
+  "What is the 2% service fee?": "Service fee",
+  "Do drivers pay the service fee?": "Driver pay",
+  "Do drivers pay payout fees?": "Driver pay",
   "How do I delete my account?": "Account deletion",
   "How do I check deletion?": "Account deletion",
   "Do I need cash for the driver?": "Weekly billing",
@@ -75,6 +105,37 @@ const topics = {
 };
 for (const [question, topic] of Object.entries(topics))
   test(question, () => assert.equal(answer(question).topic, topic));
+test("Answers distinguish payment authorisations and protect driver pay", () => {
+  assert.match(answer("How do I set up direct debit?").text, /authorise bacs direct debit through stripe/i);
+  const backup = answer("backup card").text;
+  assert.match(backup, /never charge it while .* pending/i);
+  assert.match(backup, /once after .*insufficient funds.*confirms cancellation/i);
+  assert.match(backup, /other failures go to review/i);
+  assert.match(answer("Who pays the extra £1?").text, /costs the takeaway £1\.02/);
+  assert.match(answer("Do drivers pay payout fees?").text, /deducts no service or payout fee/i);
+  for (const q of ["how much does it cost", "how much for 3 drops", "service fee"])
+    assert.match(answer(q).text, /2%/);
+});
+test("Current and historical legal downloads are available, and the tariff matches the calculator", () => {
+  const edition = JSON.parse(readFileSync("src/data/legal-edition.json", "utf8"));
+  assert.equal(edition.version, "2.1");
+  assert.equal(edition.documents.length, 12);
+  for (const version of ["2.0", edition.version]) {
+    for (const slug of ["index", ...edition.documents.map((doc) => doc.slug)]) {
+      const path = "public/legal-editions/" + version + "/" + slug;
+      assert.equal(readFileSync(path + ".pdf").subarray(0, 5).toString(), "%PDF-");
+      assert.match(readFileSync(path + ".html", "utf8"), /EDD HUB|EDD Hub/);
+    }
+  }
+  const billing = edition.documents.find((doc) => doc.slug === "payment-billing");
+  const tariff = billing.sections[1].body.find((p) => p.table).table.slice(1);
+  const quote = compareCosts(1, 2500);
+  assert.equal(tariff[0][1], "£" + (quote.subscribedRunFees / 100).toFixed(2));
+  assert.equal(tariff[0][2], "£" + (quote.standardRunFees / 100).toFixed(2));
+  assert.match(JSON.stringify(billing), /2% service fee/);
+  assert.match(JSON.stringify(billing), /insufficient funds and cancellation/);
+  assert.match(JSON.stringify(billing), /backup attempt is never automatically repeated/);
+});
 test("Scope is limited to company answers, including mixed requests", () => {
   for (const question of [
     "carbonara recipe",

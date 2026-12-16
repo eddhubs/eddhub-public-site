@@ -3,72 +3,58 @@ import LegalDocumentPage from "../../components/LegalDocumentPage.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import edition from "../../data/legal-edition.json";
 import { getLegalDocument } from "../../data/legalDocuments";
-import { currentPaymentText, paymentUpdateSlugs } from "../../data/payment-pilot-update";
 
 export function getStaticPaths() {
   return edition.documents.map(doc => ({params:{slug:doc.slug},props:{doc}}));
 }
 const { doc } = Astro.props;
 const document = getLegalDocument(doc.slug);
-const hasReadingUpdate = ["privacy-notice", "order-slips"].includes(doc.slug);
-const hasPaymentUpdate = paymentUpdateSlugs.includes(doc.slug);
-const sections = doc.sections.map(original => {
-  if (doc.slug === "data-rights-deletion" && original.heading === "Sending a request") return { ...original, body: [
-    "In Driver or Takeaway, finish or cancel active deliveries first. Open Account, choose Request account deletion under Account deletion, tick the confirmation box and tap Request deletion. Once the request is accepted, new deliveries stop while Support processes it.",
-    "Where available, save the private request reference and use Check completion. The receipt shows the outcome and records kept for review. Keep the reference file and receipt code private.",
-    ...original.body.map(part => typeof part === "string" ? part.replace("Write to privacy@eddhub.co.uk, contact Support or use the available Account controls.", "For other rights requests, or if you cannot use the app, contact Support or privacy@eddhub.co.uk.") : part)
-  ] };
-  const section = hasPaymentUpdate ? { ...original, heading: original.heading === "Which arrangement applies" ? "Automatic weekly payments" : original.heading, body: original.body.map(part => typeof part === "string" ? currentPaymentText(part) : part) } : original;
-  if (doc.slug !== "privacy-notice" || section.heading !== "Image reading and human review") return section;
-  return { ...section, body: [
-    "When you enable Document reading, EDD Hub may send your selected document or attached order slip to OpenAI to suggest entries. A Driver document may include your name, address, licence number, vehicle details and expiry dates. A Takeaway slip may include the customer’s address, telephone number, order reference and delivery notes. Only share material you are authorised to use. Remove unrelated information such as payment details or other customers’ orders.",
-    "You can complete registration with reading off and enter details manually. Apps with this setting remember the choice for your role and account. Open Account, then Password & privacy, then Document reading to stop future assisted reads or enable them again. You can also contact Support. For earlier versions, follow the controls shown when uploading.",
-    "Check and correct suggested entries before submitting. Support decides application eligibility. An image-quality or inconsistency flag does not establish fraud. You may ask Support for human review or correction. The retention rules below also apply to evidence and delivery records already held."
-  ] };
-});
+const sections = doc.sections;
+const guarantee = "https://stripe.com/legal/bacs-direct-debit-guarantee";
+const downloads = "/legal-editions/" + edition.version + "/" + doc.slug;
 const contents = sections.map((section,i) => [`s${i+1}`, section.heading] as const);
 ---
 <BaseLayout title={doc.title + " | EDD Hub"} description={document.summary} path={`/legal/${doc.slug}/`}>
   <main>
     <LegalDocumentPage document={document} documentCode={`EDD-LEGAL-${doc.id}`} contents={contents}>
+      {["takeaway-terms", "takeaway-declaration", "payment-billing"].includes(doc.slug) &&
+        <aside aria-label="When the new pricing starts">
+          <h2>When the new pricing starts</h2>
+          <p>The 2% service fee applies from the first full billing week after you accept the new terms.
+            Earlier weeks and issued invoices keep their original prices. Setting up a Direct Debit
+            and authorising a card are separate choices.</p>
+          <p><a href="/pricing/#weekly-fee">See an example invoice</a></p>
+        </aside>}
       {doc.slug==="data-rights-deletion" && <p><a href="/legal/account-deletion/">How to request account deletion in the app and check completion</a></p>}
       {doc.slug==="cookie-notice" && <aside id="website-storage" aria-label="Website cookie settings">
         <h2>Website cookie choices</h2>
-        <p>We remember your choice in this browser for up to 180 days. Only the preference itself is stored by default. Tick Remember my calculator figures and save your choices to let the calculator remember your monthly order count, average order value and comparison rate here. It never sends your figures to EDD Hub. Rejecting optional storage clears saved figures. You can change your choice using Cookie settings in the footer. If your browser blocks storage, the calculator still works.</p>
+        <p>We remember your choice in this browser for up to 180 days. Only the preference itself is stored by default. Tick Remember my calculator figures and save your choices to let the calculator remember your monthly order count, average order value, comparison rate and base driver pay here. It never sends your figures to EDD Hub. Rejecting optional storage clears saved figures. You can change your choice using Cookie settings in the footer. If your browser blocks storage, the calculator still works.</p>
       </aside>}
-      {doc.slug==="privacy-notice" && <aside aria-label="Maps, practice slips and website chat">
-        <h2>Routes, maps and optional feedback</h2>
-        <p>EDD uses Postcodes.io for approximate postcode positions and Geoapify for route estimates, directions and maps. For assigned runs, address matching may use the building number, street and postcode. Flat details, notes, names, phone numbers and order references are excluded. Map tiles indicate the area viewed.</p>
-        <p>Start navigation uses the driver’s precise position and sends starting and rerouting points to Geoapify. One-off planning uses a rounded position or postcode. End route stops guidance. Drivers can adjust a pin while parked for this leg. The pin does not change the delivery address, pay or proof of arrival.</p>
-        <p>Drivers can skip feedback without affecting pay or offers. Optional ratings and corrected entrances are used for up to 90 days, with coded references and no copy of location history. A suggested entrance needs two independent matching corrections. Conflicting reports suspend it. Contact privacy@eddhub.co.uk for correction or removal.</p>
+      {doc.slug==="privacy-notice" && <aside aria-label="Practice slips and website chat">
         <h2>Website practice slips</h2>
-        <p>The practice scanner reads images in this browser. The photo and details stay on your device. The website sends no delivery request. Use fictional details and clear the example when finished. Document reading in the app works differently, as explained below.</p>
+        <p>The practice scanner reads images in this browser. The photo and details stay on your device. The website sends no delivery request. Use fictional details and clear the example when finished. The app has separate controls for Document reading.</p>
         <h2 id="website-chat" class="scroll-mt-24">Website chat with EDD</h2>
         <p>EDD matches your question to prepared answers about EDD Hub. Authorised staff may review your question, the answer, its topic and time with a random conversation reference to identify gaps in our guidance. The website review inbox shows the last 30 days. Older entries are removed on the next chat or inbox visit.</p>
         <p>Do not include names, addresses, payment details, documents or information from a delivery. We try to remove obvious personal details, but cannot catch everything. Starting a new chat clears the conversation on screen. It does not delete the team’s copy. Opening enquiries does not send your conversation. For privacy requests, see the contact details below.</p>
       </aside>}
-      {hasReadingUpdate && (
-        <aside aria-label="Privacy update">
-          <h2>Optional document reading</h2>
-          <p>In apps with the Document reading setting, you can make one choice at registration and change it later in Account. This supplement explains what EDD Hub sends to OpenAI when the setting is on, how to enter details manually and how to withdraw permission for future scans.</p>
-          <p><a href="/legal-updates/2026-12-08/document-reading.html">Read the 8 December 2026 supplement</a> · <a href="/legal-updates/2026-12-08/document-reading.pdf">Download the supplement (PDF)</a></p>
-        </aside>
-      )}
-      {doc.slug==="order-slips" && <aside><h2>Website practice scans</h2><p>Use a fictional slip to practise. Practice images and results stay in your browser and do not create a run. The app uses the separate Document reading setting described above.</p></aside>}
-      {hasPaymentUpdate && <aside aria-label="Payment setup update">
-        <h2>Automatic payments from 15 December 2026</h2>
-        <p>After approval, takeaways authorise a card in Account. EDD Hub collects the weekly total automatically and arranges driver payouts. Drivers enter their bank details in the app for verification through Stripe.</p>
-        <p>These payment instructions replace earlier guidance for new runs. The original documents record the earlier terms.</p>
-      </aside>}
-      {hasPaymentUpdate || hasReadingUpdate || doc.slug==="data-rights-deletion" || doc.slug==="cookie-notice"
-        ? <details><summary>Previous edition</summary>
-          <p><a href={"/legal-editions/" + edition.version + "/" + doc.slug + ".pdf"}>Original edition 2.0 (PDF, historical)</a></p>
-          </details>
-        : <p><a href={"/legal-editions/" + edition.version + "/" + doc.slug + ".pdf"}>Download this edition as a PDF</a></p>}
+      {doc.slug==="order-slips" && <aside><h2>Website practice scans</h2><p>Use a fictional slip to practise. Practice images and results stay in your browser and do not create a run. The app has a separate Document reading setting.</p></aside>}
+      <p>
+        <a href={downloads + ".pdf"}>Download edition {edition.version} (PDF)</a>
+        {" · "}<a href={downloads + ".html"}>Open the standalone document</a>
+      </p>
+      <details>
+        <summary>Earlier documents</summary>
+        <p><a href={"/legal-editions/2.0/" + doc.slug + ".pdf"}>Original edition 2.0 (PDF, historical)</a></p>
+        {["privacy-notice", "order-slips"].includes(doc.slug) &&
+          <p><a href="/legal-updates/2026-12-08/document-reading.html">8 December 2026 document reading supplement</a>
+            {" · "}<a href="/legal-updates/2026-12-08/document-reading.pdf">Download supplement (PDF)</a></p>}
+      </details>
       {sections.map((section,i) => (
         <section id={`s${i+1}`} class="scroll-mt-24">
           <h2>{i+1}. {section.heading}</h2>
-          {section.body.map(part => typeof part === "string" ? <p>{part}</p> :
+          {section.body.map(part => typeof part === "string" ? <p>{part.split(guarantee).map((segment, index) => (
+            <>{index > 0 && <a href={guarantee}>{guarantee}</a>}{segment}</>
+          ))}</p> :
             <div class="overflow-x-auto"><table><thead><tr>{part.table[0].map(cell => <th scope="col">{cell}</th>)}</tr></thead>
               <tbody>{part.table.slice(1).map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody></table></div>)}
         </section>

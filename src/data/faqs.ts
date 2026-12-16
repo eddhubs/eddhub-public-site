@@ -4,12 +4,12 @@ export const faqs = [
   {
     question: "Do I need to pay the driver at the counter?",
     answer:
-      "No. Save a card after approval. EDD collects the agreed driver pay and fees automatically each week and pays the driver. You don’t need cash or a separate transfer.",
+      "No. Authorise a Bacs Direct Debit through Stripe. EDD requests the agreed driver pay and fees each week and pays the driver automatically. A cash payment or separate transfer would pay the driver twice.",
   },
   {
     question: "When will I get paid as a driver?",
     answer:
-      "Add your payout bank account after approval. The earnings week closes at 6am on Monday, UK time. EDD automatically submits your payout the following Friday. Your bank may take longer to credit it.",
+      "Complete your payout checks through Stripe. The earnings week closes at 6am on Monday, UK time. EDD submits eligible payouts the following Friday even if a takeaway payment is delayed. Your bank may take longer to credit it.",
   },
   {
     question: "How does automatic driver pay work?",
@@ -23,29 +23,44 @@ export const faqs = [
       pricing.subscribedPlatformFees[0].fee +
       " with a subscription or " +
       pricing.noSubscriptionPlatformFees[0].fee +
-      " without one to the agreed driver pay. The fee depends on the number of drops, so a larger food bill doesn’t increase it.",
+      " without one to the agreed driver pay. Under the new terms there’s also a 2% weekly service fee. Your food prices don’t affect either fee.",
   },
   {
     question: "When does a subscription make sense?",
     answer:
-      "The first 30 days have no subscription charge and you get the lower run fees. After that, " +
+      "You get the lower run fees without the subscription charge for 30 days from your first successful live request. After that, " +
       pricing.monthlySubscription.amountLabel +
-      " saves £1 on each qualifying run. At 25 runs a month you cover the subscription. A bundle counts once. Contact Support before renewal to change plans.",
+      " saves £1 on each qualifying run fee, plus 2p on the service fee under the new terms. At 25 runs a month you cover the subscription. A bundle counts once. Contact Support before renewal to change plans.",
   },
   {
-    question: "When is my card charged?",
+    question: "When does the 2% service fee apply?",
     answer:
-      "On Mondays, after the week closes at 6am UK time. The collection includes driver pay, run fees, adjustments and any subscription due. Review your invoice in Billing. Contact Support there if anything looks wrong.",
+      "From the first full billing week after accepting the new terms. Add driver pay, run fees and relevant cancellation or return charges, then subtract delivery credits. The fee is 2% of the positive weekly subtotal before VAT, rounded once to the nearest penny. The subscription is excluded. The rate is the same for all payment methods. Earlier invoices stay unchanged.",
+  },
+  {
+    question: "When will my Direct Debit leave the bank?",
+    answer:
+      "The week closes at 6am on Monday, UK time. EDD submits the weekly total on Monday. Check Billing and the advance notice for the amount and debit date. With an active mandate that’s usually Wednesday. First payments and bank holidays can take longer.",
+  },
+  {
+    question: "What happens to my saved card?",
+    answer:
+      "Your original arrangement continues until the new one takes effect. A stored card needs new, separate permission. EDD may use it if there is no active mandate when collection starts. After a Direct Debit fails for insufficient funds, EDD may try the card once, only when Stripe confirms the original payment has been cancelled. Other failures go to review. EDD never charges a card while the debit is pending.",
+  },
+  {
+    question: "What if a collection looks wrong?",
+    answer:
+      "If there is a Direct Debit error, you can contact your bank immediately under the Direct Debit Guarantee. You can also cancel the mandate with your bank. Valid unpaid charges remain due. Contact Support with the invoice reference, keeping bank and card details out of messages.",
   },
   {
     question: "How do I compare EDD with Just Eat delivery?",
     answer:
-      "Use the extra commission you pay to have orders delivered. Exclude any ordering fees you’d still pay. The calculator uses 15% as an example and compares both plans with and without an extra £1 for the driver.",
+      "Use the extra commission you pay to have orders delivered. Exclude any ordering fees you’d still pay. The calculator uses 15% as an example. It compares both plans with and without an extra £1 from the takeaway to the driver. That adds £1.02 to the takeaway’s costs under the new terms.",
   },
   {
     question: "Do drivers pay EDD’s run fee?",
     answer:
-      "No. The takeaway covers the platform fee. Drivers see the pay for the whole run up front, including all the drops in a bundle.",
+      "No. The takeaway pays the run and service fees. EDD deducts no payout fee from driver earnings. Drivers see the pay for the whole run up front, including every drop in a bundle.",
   },
   {
     question: "Can I ask for more than the posted pay?",
@@ -55,7 +70,7 @@ export const faqs = [
   {
     question: "What if the takeaway cancels after the driver arrives?",
     answer:
-      "If the takeaway cancels after the driver arrives and before pickup, the driver normally gets £3 once. EDD handles it in the weekly payments. The normal completed-run fee doesn’t apply.",
+      "If the takeaway cancels after the driver arrives and before pickup, the driver normally gets £3 once. EDD handles it in the weekly payments. There is no completed-run fee. Under the new terms the £3 counts towards the takeaway’s weekly service fee.",
   },
   {
     question: "Who can get the £50 Perth bonus?",

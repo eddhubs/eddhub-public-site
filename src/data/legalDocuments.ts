@@ -1,14 +1,11 @@
 import edition from "./legal-edition.json";
 
-import { paymentRevision, paymentUpdateSlugs } from "./payment-pilot-update";
-
-const revised = [...paymentUpdateSlugs, "data-rights-deletion", "cookie-notice", "order-slips"];
 const privacyIds = new Set(["03","04","07","10"]);
 export const legalDocuments = edition.documents.map(doc => ({
   title: doc.title, slug: doc.slug, category: privacyIds.has(doc.id) ? "privacy-data" : "core-terms",
-  summary: doc.slug === "payment-billing" ? "Automatic weekly collections, driver payouts, fees and corrections." : doc.summary,
-  version: "Version " + edition.version + (revised.includes(doc.slug) ? " with website update" : ""),
-  effectiveDate: revised.includes(doc.slug) ? paymentRevision : edition.editionDate,
+  summary: doc.summary,
+  version: "Version " + edition.version,
+  effectiveDate: edition.editionDate,
   contactEmail: privacyIds.has(doc.id) ? "privacy@eddhub.co.uk" : "support@eddhub.co.uk",
   classification: "PUBLIC"
 }));
@@ -19,7 +16,7 @@ export const accountDeletionResource = {
   summary:
     "How to request deletion in Account, check completion and get help if you cannot use the app.",
   version: "Request procedure",
-  effectiveDate: paymentRevision,
+  effectiveDate: "15 December 2026",
   contactEmail: "privacy@eddhub.co.uk",
   classification: "PUBLIC"
 } as const;

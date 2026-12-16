@@ -47,24 +47,48 @@ const answers: Topic[] = [
   {
     name: "Driver pay",
     examples:
-      "driver pay|how much do drivers earn|who pays the driver|who pays drivers|how do you pay a driver|how much can i earn as a driver|when will i be paid|what do i get paid|how much do you pay drivers|how are drivers paid|what do i earn|how do you pay drivers|do you take a percentage from drivers|do drivers pay a fee|how much do i get per job|what is the hourly rate|what is the pay|when do i get paid|when will drivers get paid|payday|payout|how much per mile|driver wage|wages|weekly payout|friday|do you take a cut from driver pay",
-    text: "EDD pays drivers automatically. You see the whole run’s pay up front and the takeaway covers EDD’s fee. Add your payout bank account after approval. The week closes Monday at 6am UK time. EDD submits payouts the following Friday. Bank arrival times vary.",
+      "driver pay|how much do drivers earn|who pays the driver|who pays drivers|how do you pay a driver|how much can i earn as a driver|when will i be paid|what do i get paid|how much do you pay drivers|how are drivers paid|what do i earn|how do you pay drivers|do you take a percentage from drivers|do drivers pay a fee|how much do i get per job|what is the hourly rate|what is the pay|when do i get paid|when will drivers get paid|payday|payout|how much per mile|driver wage|wages|weekly payout|friday|do you take a cut from driver pay|do drivers pay payout fees|do drivers pay the service fee|do drivers pay 2 percent|do you charge for payouts|are payouts free",
+    text: "Drivers see the whole run’s pay up front. EDD deducts no service or payout fee. Complete your payout checks through Stripe. The week closes Monday at 6am UK time. We submit eligible payouts the following Friday even if a takeaway payment is delayed. Bank arrival times vary.",
     link: "/legal/payment-billing/",
     label: "Payment arrangements",
   },
   {
     name: "Weekly billing",
     examples:
-      "automatic payments|do you accept cards|pay by card|what cards|would you accept card|does edd automatically pay my drivers|does edd handle driver payments|how do takeaways pay|weekly billing|automatic driver pay|how does automatic driver pay work|how do takeaways pay the driver|payment card|card collection|who pays my delivery drivers automatically|invoice|how are takeaways charged|weekly card payment|is driver pay automatic|do i have to pay drivers directly|do i need cash for the driver|do i pay the driver separately|do i pay the driver in cash|can i pay cash|how do you work out driver pay|are drivers paid automatically|what is automatic driver pay|how do i set area rates|how do i set up driver pay|do i have to pay the driver myself|can i set a mileage rate",
-    text: "Your saved area or mileage rates suggest driver pay. Check it before sending. EDD collects the agreed amount and fees from your saved card on Mondays and pays drivers automatically. There’s no cash handover.",
+      "automatic payments|does edd automatically pay my drivers|does edd handle driver payments|how do takeaways pay|weekly billing|automatic driver pay|how does automatic driver pay work|how do takeaways pay the driver|who pays my delivery drivers automatically|invoice|how are takeaways charged|is driver pay automatic|do i have to pay drivers directly|do i need cash for the driver|do i pay the driver separately|do i pay the driver in cash|can i pay cash|how do you work out driver pay|are drivers paid automatically|what is automatic driver pay|how do i set area rates|how do i set up driver pay|do i have to pay the driver myself|can i set a mileage rate",
+    text: "Area or mileage rates suggest driver pay. Check the offer before sending. We request driver pay and fees by Direct Debit on Mondays under the new terms. EDD pays drivers automatically. Please don’t pay again at pickup.",
     link: "/legal/payment-billing/",
     label: "How billing works",
+  },
+  {
+    name: "Direct Debit",
+    examples:
+      "bacs|direct debit|mandate|bacs direct debit|how do i pay by direct debit|how do i set up direct debit|how do i set up my mandate|when does the direct debit leave my bank|when is the direct debit collected|when are direct debits taken|how do i authorise bacs|when do you take payment|when is the money taken|when is my takeaway charged",
+    text: "Authorise Bacs Direct Debit through Stripe for variable weekly payments. The week closes at 6am UK time on Monday. EDD submits the collection on Monday. Check the advance notice for your debit date, usually Wednesday. Allow longer for new mandates and bank holidays.",
+    link: "/legal/payment-billing/",
+    label: "Direct Debit terms",
+  },
+  {
+    name: "Backup card",
+    examples:
+      "backup card|saved card|payment card|card collection|weekly card payment|do you accept cards|pay by card|what cards|would you accept card|can i use a card|when will my card be charged|can i keep my card|will you charge my card too|do i need a card|when is my card charged",
+    text: "A card needs separate permission. We can use it without an active mandate at the start, or once after a debit fails for insufficient funds and Stripe confirms cancellation of that payment. Other failures go to review. We never charge it while the same Direct Debit is pending.",
+    link: "/legal/payment-billing/",
+    label: "Collection terms",
+  },
+  {
+    name: "Service fee",
+    examples:
+      "2%|2 percent|two percent fee|service fee|2% service fee|is there a service fee|how does the 2% work|how is the service fee calculated|who pays the 2% service fee|does the subscription count|what does the service fee cover|is the service fee on food|is the service fee on the subscription|is there a card fee|is it a card surcharge",
+    text: "From the first full billing week after accepting the new terms, takeaways pay 2% on driver pay and run charges after delivery credits, before VAT. We round once each week. The rate is the same for all payment methods. Food, the subscription and earlier invoices are excluded.",
+    link: fees + "#weekly-fee",
+    label: "See a sample week",
   },
   {
     name: "Cancellations",
     examples:
       "cancellation fee|is there a fee for cancellation|what if a takeaway cancels after i arrive|do i get paid if a job is cancelled|what if i cancel after the driver arrives|cancellation pay",
-    text: "If the takeaway cancels after the driver arrives and before collection, the driver normally gets £3 once. The normal completed-run fee doesn’t apply. Contact Support about a specific run.",
+    text: "If the takeaway cancels after the driver arrives and before collection, the driver normally gets £3 once. There is no completed-run fee. Under the new terms the £3 is included when calculating the takeaway’s 2% weekly service fee.",
     link: "/legal/payment-billing/#s3",
     label: "Cancellation policy",
   },
@@ -77,17 +101,17 @@ const answers: Topic[] = [
       pricing.subscribedPlatformFees[0].fee +
       " subscribed or " +
       pricing.noSubscriptionPlatformFees[0].fee +
-      " without a plan, plus driver pay. The subscription is waived for 30 days, then it’s " +
+      " without a plan, plus driver pay. The new terms add a 2% weekly service fee on those amounts. The subscription is waived for 30 days, then it’s " +
       pricing.monthlySubscription.amountLabel +
-      " unless cancelled. Run fees still apply.",
+      " unless cancelled. The 2% excludes the subscription.",
     link: fees + "#plans",
     label: "All run fees",
   },
   {
     name: "Cost comparison",
     examples:
-      "just eat delivery fees|can edd beat just eat fees|compare just eat|15 percent|15|is edd cheaper than just eat|can i save money|calculator|calculate my savings|compare costs|how much can my takeaway save|commission|what if i pay an extra pound|extra pound|better than 15 percent|order value",
-    text: "Enter your monthly orders, average food order and the extra commission you pay for delivery. 15% is an example. The calculator shows both plans with and without a £1 top-up, assuming the customer’s delivery charge covers the base driver pay.",
+      "just eat delivery fees|can edd beat just eat fees|compare just eat|15 percent|15|is edd cheaper than just eat|can i save money|calculator|calculate my savings|compare costs|how much can my takeaway save|commission|what if i pay an extra pound|who pays the extra £1|extra pound|better than 15 percent|order value",
+    text: "Enter your monthly orders, average food order, extra delivery commission and the base driver pay covered by the customer’s delivery charge. We compare both plans including the new 2% fee. A £1 increase for the driver costs the takeaway £1.02.",
     link: fees + "#compare",
     label: "Compare monthly costs",
   },
@@ -213,7 +237,7 @@ const unrelated =
 const personal =
   /@|(?:\d[ .()+-]?){6,}|\b[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{2}\b|\b(?:my name is|i live at|sort code|card number|my address|password is|my number|bank details|otp)\b|https?:|[<>]/i;
 const domain =
-  /\b(?:edd|hub|driver\w*|takeaway\w*|delivery|deliveries|dispatch|slip|pilot|support|billing|payout|account|app|job\w*|payment\w*|registration|onboarding|vehicle|company|fees?|subscription|order\w*|bids?|bidding|counter.offers?|insurance|licen[sc]e|drops?|bonus|runs?|mobile|ios|android|iphone|uniform|weekly|commission|perth|charge\w*|prices?|pay|customers?|registration|are you in|work in)\b/i;
+  /\b(?:edd|hub|driver\w*|takeaway\w*|delivery|deliveries|dispatch|slip|pilot|support|billing|bacs|direct debit|mandate|payout|account|app|job\w*|payment\w*|registration|onboarding|vehicle|company|fees?|subscription|order\w*|bids?|bidding|counter.offers?|insurance|licen[sc]e|drops?|bonus|runs?|mobile|ios|android|iphone|uniform|weekly|commission|perth|charge\w*|prices?|pay|customers?|registration|are you in|work in)\b/i;
 const skip = new Set(
   "a am an and are as at be by can could did do does for from have hi hey how i if in is it me my of on or our please should tell that the there this to what when where which who will with would you your edd hub".split(
     " ",
@@ -316,7 +340,7 @@ export function answer(question: string): Reply {
           .slice(1)
           .map((f) => f.fee)
           .join(", ") +
-        ". Add driver pay for the whole run. Check the price in the app before sending.",
+        ". Add driver pay for the whole run and, under the new terms, a 2% weekly service fee on driver pay and run charges.",
       link: fees + "#plans",
       label: "Compare plans",
     };

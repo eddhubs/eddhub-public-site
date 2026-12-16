@@ -18,8 +18,8 @@ import { seo } from "../data/site";
           <em>Keep the basket.</em>
         </h1>
         <p>
-          Pay the agreed driver amount plus a flat fee based on the number of drops. EDD collects both
-          automatically.
+          You set the driver pay. Add the run fee below and a 2% weekly service fee. The price of the
+          food never enters the calculation.
         </p>
         <div class="actions">
           <a class="pill red" href="#compare">
@@ -36,14 +36,14 @@ import { seo } from "../data/site";
         <div>
           <h2>Your first 30 days</h2>
           <p class="summary">
-            Get the lower fees without a subscription charge for 30 days. You still cover driver pay, run
-            fees and any cancellation compensation.
+            Get the lower run fees with no subscription charge for 30 days from your first successful live request. Driver pay, run fees,
+            cancellation compensation and the weekly service fee still apply.
           </p>
           <p class="mt-4">
             After that it’s {pricing.monthlySubscription.amountLabel} unless you cancel. Without a
-            subscription each qualifying run costs £1 more.
+            subscription the run fee is £1 higher per qualifying run.
           </p>
-          <Guide line="At 25 qualifying runs a month the £1 per run saving covers the £24.99 subscription. A four-drop bundle counts as one run." />
+          <Guide line="At 25 qualifying runs a month, you save £25 on run fees and 50p on service fees. That covers the £24.99 subscription. A bundle counts once." />
         </div>
         <div class="ledger">
           <table>
@@ -66,7 +66,31 @@ import { seo } from "../data/site";
             </tbody>
           </table>
           <p class="mt-5 text-sm">
-            Add the agreed driver pay to the fee above. Check the quote in your app before you send.
+            The table shows run fees only. Add driver pay and the 2% weekly service fee for both plans.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="detail" id="weekly-fee">
+      <div class="wrap two">
+        <div>
+          <h2>How the 2% works</h2>
+          <p class="summary">
+            The service fee starts with the first full billing week after you accept the new terms.
+            Existing invoices and earlier weeks keep their original prices.
+          </p>
+        </div>
+        <div class="facts">
+          <h3>One fee per week</h3>
+          <p>
+            We add driver pay, run fees and any cancellation or return charges, then subtract delivery credits.
+            We take 2% of the positive balance before VAT and round once to the nearest penny.
+            The subscription is excluded. The same rate applies whichever payment method you use.
+          </p>
+          <h3>A sample week</h3>
+          <p>
+            £500 in driver pay plus £150 in run fees makes £650. The service fee is £13,
+            bringing the invoice to £663 before any subscription or VAT. Drivers keep the full £500.
           </p>
         </div>
       </div>
@@ -81,10 +105,24 @@ import { seo } from "../data/site";
             You keep your orders, your prices and the customer relationship. EDD doesn’t collect food
             payments.
           </p>
+          <h3>Authorise Bacs Direct Debit once</h3>
+          <p>
+            In Billing, set up a Direct Debit through Stripe for your variable weekly total. The week closes on Monday
+            at 6am UK time. We submit the collection on Monday. Check the advance notice for the amount
+            and debit date. With an active mandate, money usually leaves on Wednesday.
+            New mandates and bank holidays can take longer.
+          </p>
+          <h3>Choose whether to authorise a card</h3>
+          <p>
+            With separate permission, we can use your card if you have no active mandate when collection
+            starts. If a debit fails for insufficient funds, we can try the card once after Stripe
+            confirms cancellation of the original payment. Other failures go to review.
+            We never charge the card while the debit is pending.
+          </p>
           <h3>EDD pays drivers automatically</h3>
           <p>
-            We collect driver pay and fees from your saved card on Mondays, including any subscription
-            due. We submit driver payouts on the following Friday. Bank arrival times vary.
+            We submit eligible payouts on Friday without a payout fee. Bank arrival times vary.
+            Please don’t pay the driver again at pickup.
           </p>
           <a class="text-link" href="/contact/#takeaway-enquiry">
             Ask about billing <Mark name="arrow" size={18} />

@@ -32,7 +32,9 @@ try {
       throw Error("QA server failed");
     }),
   ]);
-  browser = await chromium.launch({ channel: process.env.EDD_BROWSER || "chrome" });
+  browser = await chromium.launch(process.env.EDD_BROWSER_PATH
+    ? { executablePath: process.env.EDD_BROWSER_PATH }
+    : { channel: process.env.EDD_BROWSER || "chrome" });
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
@@ -101,16 +103,22 @@ try {
   await page.locator('[name="orders"]').fill("100");
   await page.locator('[name="basket"]').fill("25");
   await contains("[data-other]", /£375\.00/);
-  await contains("[data-base-sub]", /£200\.01 less/);
-  await contains("[data-base-none]", /£125\.00 less/);
-  await contains("[data-sub-plus]", /£274\.99/);
-  await contains("[data-none-plus]", /£350\.00/);
+  await contains("[data-base-sub]", /£187\.01 less/);
+  await contains("[data-base-none]", /£110\.00 less/);
+  await contains("[data-sub-plus]", /£289\.99/);
+  await contains("[data-none-plus]", /£367\.00/);
+  await contains("[data-service]", /£13\.00/);
+  await contains("[data-standard-service]", /£15\.00/);
+  await page.locator('[name="driver"]').fill("4");
+  await contains("[data-service]", /£11\.00/);
+  await contains("[data-base-none]", /£112\.00 less/);
+  await page.locator('[name="driver"]').fill("5");
   await page.locator('[name="orders"]').fill("50");
   await goto("/pricing/#compare");
   assert.equal(await page.locator('[name="orders"]').inputValue(), "50");
-  await contains("[data-sub-diff]", /£37\.51 less/);
+  await contains("[data-sub-diff]", /£30\.01 less/);
   await page.locator('[name="basket"]').fill("10");
-  await contains("[data-none-diff]", /£100\.00 more/);
+  await contains("[data-none-diff]", /£108\.50 more/);
   await page.locator('[name="orders"]').fill("0");
   assert.ok(await page.locator(".cost").isHidden());
   await click('form.ledger button[type="reset"]');
@@ -190,8 +198,17 @@ try {
   await contains("main", /Request account deletion/);
   await contains("main", /Save private request reference/);
   await goto("/legal/payment-billing/");
-  await contains("main aside a[href='#s1']", /Automatic weekly payments/);
-  await contains("main #s1", /automatically collects/);
+  await contains("main aside a[href='#s1']", /Which terms apply/);
+  await contains("main #s1", /first full billing week/);
+  await contains("main #s4", /2% service fee/);
+  await contains("main #s4", /£663.00/);
+  await contains("main #s5", /Bacs Direct Debit/);
+  await contains("main #s6", /no payout or processing fee/);
+  await contains("main #s9", /pending/);
+  await contains("main #s9", /insufficient funds and cancellation/);
+  await contains("main #s9", /never automatically repeated/);
+  await contains('main a[href="/legal-editions/2.1/payment-billing.pdf"]', /Download edition 2.1/);
+  assert.equal(await page.locator('main a[href="https://stripe.com/legal/bacs-direct-debit-guarantee"]').count(), 1);
   await goto("/legal/privacy-notice/#website-chat");
   await contains("h2#website-chat", /Website chat with EDD/);
   await goto("/for-drivers/");

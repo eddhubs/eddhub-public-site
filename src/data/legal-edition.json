@@ -1,10 +1,10 @@
 {
-  "version": "2.0",
-  "editionDate": "8 December 2026",
+  "version": "2.1",
+  "editionDate": "15 December 2026",
   "company": "EDD HUB LTD",
   "companyNumber": "SC891642",
   "registeredOffice": "1D Cross Street, Perth PH2 8JQ",
-  "applicability": "For applicants shown this edition. Existing agreements and completed runs retain their applicable terms. Weekly collection requires separate enrolment and card authority.",
+  "applicability": "This edition applies to new agreements when accepted. For weekly billing, the new price starts with the first full week beginning at 06:00 UK time on a Monday after separate acceptance. Earlier runs and issued invoices keep their original terms. Registration alone gives no payment authority.",
   "documents": [
     {
       "id": "01",
@@ -21,7 +21,7 @@
         },
         {
           "section": 11,
-          "text": "Weekly-settlement earnings close on Monday at 06:00 UK time. Payouts are submitted the following Friday."
+          "text": "The week closes Monday at 06:00 UK time. We submit eligible payouts on Friday, with no driver processing fee. Your bank may credit you later."
         },
         {
           "section": 13,
@@ -36,7 +36,7 @@
         {
           "heading": "Parties and scope",
           "body": [
-            "EDD HUB LTD, registered in Scotland under SC891642 at 1D Cross Street, Perth PH2 8JQ, operates the marketplace. These terms govern your use of it. The takeaway offers to engage you for the collection and delivery described in its run. You and the takeaway enter into that delivery agreement when the service confirms assignment. EDD Hub provides matching, record keeping and, for enrolled runs, payment administration. EDD Hub remains answerable for its own services. See the Payment and Billing policy for the applicable payment arrangement."
+            "EDD HUB LTD, registered in Scotland under SC891642 at 1D Cross Street, Perth PH2 8JQ, operates the marketplace. These terms govern your use of it. The takeaway offers to engage you for the collection and delivery described in its run. You and the takeaway enter into that delivery agreement when the service confirms assignment. EDD Hub provides matching, record keeping and weekly payment administration. EDD Hub remains answerable for its own services. See the Payment and Billing policy for the applicable payment arrangement."
           ]
         },
         {
@@ -69,7 +69,8 @@
           "heading": "Accepting an offer",
           "body": [
             "Review the pickup, drop count, offered pay and pickup estimate while safely parked. The offer may show destination streets and estimated distance from the takeaway through the drops in order. The first acceptance confirmed by the service assigns the run at the posted price. You may decline or allow the offer to expire. An attempted or offline acceptance does not reserve it.",
-            "Selecting a collection time on an offer such as ‘5 mins’ or ‘10 mins’ accepts the displayed pay and supplies your estimated arrival. Wait for assignment in the app before setting out. The recorded run reference identifies the job if a price or assignment is disputed."
+            "Selecting a collection time on an offer such as ‘5 mins’ or ‘10 mins’ accepts the displayed pay and supplies your estimated arrival. Wait for assignment in the app before setting out. The recorded run reference identifies the job if a price or assignment is disputed.",
+            "Finish other delivery jobs before accepting a run or confirming a selected bid. Check you can meet the pickup estimate. Mileage is an estimate from the pickup through the stops in order. Follow the address and local road rules even if the map suggests a different route."
           ]
         },
         {
@@ -99,7 +100,9 @@
         {
           "heading": "Remuneration and cancellation",
           "body": [
-            "For direct-payment runs the takeaway pays you the agreed amount. For eligible runs in weekly settlement, Stripe sends payment to your verified payout account under the Payment and Billing policy. Add that account after driver approval, through Profile → Payout bank account. The earnings week runs from Monday 06:00 to the following Monday 06:00, UK time. We submit eligible payouts on the Friday after close. Your bank may credit you later. A qualifying cancellation by the takeaway after genuine arrival and before pickup earns the run’s cancellation amount once, normally £3. Never collect cash for an amount already included in weekly settlement."
+            "Set up your payout account in Earnings after approval. Complete any identity, bank verification or agreement steps requested by Stripe. The earnings week closes each Monday at 06:00 UK time. Check your earnings statement for agreed pay, adjustments and the amount due.",
+            "EDD Hub submits eligible payouts through Stripe on the Friday after the week closes. Bank processing, holidays or incomplete verification can delay receipt. EDD Hub funds eligible driver earnings even if the takeaway’s collection is delayed or fails. Drivers pay no payout or processing fee.",
+            "The 2% service fee is payable by the takeaway. It does not reduce your agreed pay. A qualifying cancellation by the takeaway after genuine arrival and before pickup earns the quoted cancellation amount once, normally £3. Do not take cash or a separate transfer for a run included in weekly payment. Earlier runs keep their agreed payment arrangements."
           ]
         },
         {
@@ -129,7 +132,7 @@
         {
           "heading": "Evidence of agreement and a challenge",
           "body": [
-            "Registration records your acceptance of the Driver Terms and acknowledgement of the Privacy Notice. For a run, the assignment record identifies the driver, run, time and collection estimate. EDD Hub keeps an agreed-price record for enrolled runs. Ask Support for a copy or correction using the run reference. A change of terms applies prospectively and does not reprice work already accepted."
+            "Registration records your acceptance of the Driver Terms and acknowledgement of the Privacy Notice. For a run, the assignment record identifies the driver, run, time and collection estimate. EDD Hub keeps an agreed-price record for each run. Ask Support for a copy or correction using the run reference. A change of terms applies prospectively and does not reprice work already accepted."
           ]
         }
       ]
@@ -141,23 +144,27 @@
       "quickSummary": [
         {
           "section": 2,
-          "text": "Check every drop, the agreed driver pay and the pickup point before sending."
+          "text": "Check every drop, driver pay and pickup point before sending."
         },
         {
           "section": 4,
-          "text": "A delivery is agreed when the service records assignment to a driver."
+          "text": "Your agreement with a driver starts when the service confirms assignment."
         },
         {
           "section": 7,
-          "text": "After approval and enrolment, the owner authorises the saved card for weekly collections."
+          "text": "The takeaway pays 2% on the weekly delivery subtotal including driver pay and run charges. This excludes the monthly subscription and VAT."
+        },
+        {
+          "section": 7,
+          "text": "Set up Bacs Direct Debit separately after approval. Any primary or backup card needs explicit permission."
         },
         {
           "section": 8,
-          "text": "A qualifying cancellation after arrival and before pickup pays the driver once, normally £3."
+          "text": "A qualifying £3 cancellation costs £3.06 including the service fee, before any VAT."
         }
       ],
       "shortTitle": "Takeaway Terms",
-      "summary": "Terms for the business requesting a delivery and authorising staff to use its account.",
+      "summary": "What your business agrees to when requesting deliveries, including the 2% service fee and separate weekly payment authorisations.",
       "filename": "02_EDD_Hub_Takeaway_Restaurant_Terms_and_Conditions.pdf",
       "title": "Takeaway terms and conditions",
       "sections": [
@@ -201,20 +208,25 @@
         {
           "heading": "Fees and settlement",
           "body": [
-            "The Payment Policy states the tariff, billing events and treatment of subscriptions. A platform fee applies once per qualifying run. Driver remuneration is separate. For a direct-payment run you remain liable to pay the driver as quoted. For a run enrolled in weekly settlement, follow its collection instruction and do not make a duplicate cash payment. A card may be charged only under a separately accepted authority.",
-            "Registration does not authorise a payment. After Support approves and enrols the business in weekly settlement, an authorised representative opens Profile → Payment card, re-enters the account password, reviews the collection authority and adds a debit or credit card on Stripe. EDD Hub does not need the takeaway’s sort code or bank-account number. The business must ensure the cardholder has authorised its use."
+            "The Payment, Billing and Invoicing Policy forms part of these terms. A platform charge applies once per qualifying run. Driver pay is separate. Do not make a separate payment to a driver for work included in an EDD Hub invoice.",
+            "We charge the takeaway a 2% service fee on the weekly delivery subtotal, after applicable credits and before VAT. It covers the use of EDD Hub for dispatch, job records, support and weekly administration. The rate is the same for all payment methods.",
+            "The fee base includes the agreed driver pay, chargeable cancellations, authorised returns and EDD Hub’s per-run charges. It excludes the monthly subscription, the service fee itself and VAT.",
+            "The fee starts with the first full billing week beginning at 06:00 UK time on a Monday after the business accepts the new weekly terms. It never reprices a previously agreed run or an issued invoice.",
+            "Registration alone gives no authority to collect money. After approval, an authorised representative must accept the weekly terms separately. The default method is Bacs Direct Debit. Only an authorised signatory can set up the mandate through Stripe.",
+            "A saved card requires separate permission from the cardholder. We may use it if there is no active mandate at the start of collection. If a Direct Debit has started, we may try the card once only after Stripe confirms insufficient funds and cancellation of that payment request. We never charge the card while a debit is pending, uncertain or disputed.",
+            "Each week we submit one variable collection after Monday’s 06:00 close. The debit date is in the advance notice. Your account must have enough funds on that date. See the payment policy for cancellation, corrections, retries and the Direct Debit Guarantee."
           ]
         },
         {
           "heading": "Cancellation and disputes",
           "body": [
-            "Before genuine driver arrival, cancellation normally incurs no driver compensation. After arrival and before pickup, the cancellation amount quoted for that run is payable once to the driver, ordinarily £3. After pickup, contact Support for instructions. Allow for work already undertaken and any authorised return. Report a no-show or inaccurate arrival with the run reference. A food complaint alone does not reverse earned driver pay."
+            "Before genuine driver arrival, cancellation normally incurs no driver compensation. After arrival and before pickup, the cancellation amount quoted for that run is payable once to the driver, ordinarily £3. The 2% fee also applies to that amount under the new weekly terms. A £3 cancellation on its own costs the business £3.06 before any VAT. After pickup, contact Support for instructions. Allow for work already undertaken and any authorised return. Report a no-show or inaccurate arrival with the run reference. A food complaint alone does not reverse earned driver pay."
           ]
         },
         {
           "heading": "Restrictions and ending the account",
           "body": [
-            "A confirmed failed weekly collection may suspend new requests until payment is resolved. The business must retain access to billing records, card correction and Support. Safety risks, dishonest submissions or material breach may justify restriction. Seek review through Support. You may end future use or request closure. Outstanding debts survive. Material commercial changes apply to future quotes after notice and any required acceptance."
+            "A confirmed failed weekly collection may suspend new requests until payment is resolved. The business must retain access to billing records, payment settings and Support. Safety risks, dishonest submissions or material breach may justify restriction. Seek review through Support. You may end future use or request closure. Outstanding debts survive. Material commercial changes apply to future quotes after notice and any required acceptance."
           ]
         },
         {
@@ -247,6 +259,10 @@
         {
           "section": 6,
           "text": "Service providers process data for tasks such as routing, reading documents and taking payments."
+        },
+        {
+          "section": 7,
+          "text": "Stripe processes bank and card details. We record payment permissions, masked details, outcomes and references for billing and disputes."
         },
         {
           "section": 8,
@@ -286,20 +302,27 @@
         {
           "heading": "Image reading and human review",
           "body": [
-            "When an image or document is submitted for assisted reading, a third-party AI service receives the submitted content and instructions to extract relevant fields. Applicants and staff can correct suggestions. Support assesses anomalies and decides eligibility. An image-quality or inconsistency flag does not establish fraud. Request a human review or correction through Support. Avoid uploading unrelated identity papers, payment details or information about another person. Any separate permission requested for transmission applies to that reading.",
-            "For registration this can include submitted licence or insurance images, vehicle or identification details. For a slip it can include a third party’s address, telephone number and order notes. Use the manual route where available or ask Support. Withdraw any separate permission for future scans through Support. An earlier disclosure cannot be undone. We do not use document flags to make a solely automated final approval or rejection."
+            "With Document reading enabled, EDD Hub may send selected evidence or order slips to OpenAI for suggested entries. A driver document can show a name, address, licence number, vehicle details and expiry dates. An order slip might show the customer’s address, phone number, order reference and delivery instructions. Send only material you are entitled to use. Remove unrelated information, including payment details or other orders.",
+            "You may register with reading off and enter the details manually. Apps with the Document reading setting remember your choice for your role and account. To change it for future reads, use Account, Password & privacy, then Document reading, or contact Support. Older versions may offer this choice at upload. Changing it does not undo a previous disclosure.",
+            "Correct suggested entries before submitting. An inconsistency flag is a reason to check the evidence. Support decides eligibility and can review or correct a decision. The retention rules below cover evidence and delivery records already held."
           ]
         },
         {
           "heading": "Providers and international transfers",
           "body": [
-            "Recipients include the assigned delivery participants, authorised Support staff, providers of hosting, authentication and storage, transactional email, mobile push, document reading, routing and payment services, and authorities where lawfully required. We use Supabase and Cloudflare to operate the service, Brevo for transactional email, Firebase and Apple for mobile notifications, and Stripe for payment processing and identity checks. For relevant car applications, the registration number is used to request MOT history from DVSA. A routing provider receives relevant locations and travel mode. Stripe also processes information for its own legal and financial compliance. For international transfers we rely on applicable UK adequacy regulations or appropriate safeguards, such as the UK IDTA or UK Addendum where applicable. Ask privacy@eddhub.co.uk for further details, including how to obtain a copy of the safeguards."
+            "Recipients include the assigned delivery participants, authorised Support staff, providers of hosting, authentication and storage, transactional email, mobile push, document reading, routing and payment services, and authorities where lawfully required. We use Supabase and Cloudflare to operate the service, Brevo for transactional email, Firebase and Apple for mobile notifications, and Stripe for payment processing and identity checks. For relevant car applications, the registration number is used to request MOT history from DVSA. A routing provider receives relevant locations and travel mode. Stripe also processes information for its own legal and financial compliance. For international transfers we rely on applicable UK adequacy regulations or appropriate safeguards, such as the UK IDTA or UK Addendum where applicable. Ask privacy@eddhub.co.uk for further details, including how to obtain a copy of the safeguards.",
+            "Postcodes.io gives approximate postcode positions. Geoapify receives coordinates and travel mode for estimated mileage, directions and maps. For an assigned run, address matching may include building number, street and postcode. We exclude flat details, notes, names, phone numbers and order references from these requests. Map tiles reveal the area viewed.",
+            "Starting navigation uses precise location and sends the start and rerouting points to Geoapify. One-off planning uses a rounded location or postcode. End route stops guidance. Adjusting a pin while parked changes directions for that leg only. It cannot change the address, agreed pay or arrival record.",
+            "You can skip map feedback without affecting offers, status or pay. We use optional ratings and submitted entrance corrections for up to 90 days to improve directions. We use coded references and exclude location history from this feedback. Two independent matching corrections are needed to suggest an entrance. Conflicting reports suspend it. Contact privacy@eddhub.co.uk for correction or removal."
           ]
         },
         {
           "heading": "Finances and service records",
           "body": [
-            "We record the agreed quote, accepted price, event times, invoice references, payment status, earnings and adjustments for settlement, disputes and legal record-keeping. EDD Hub uses provider references and masked payment details. Enter bank or card credentials only in the designated provider flow. Security logs and device tokens support sign-in, account recovery and service alerts. Marketing requires a separate lawful basis and an effective opt-out."
+            "For weekly billing we record the business and authorised representative, agreement version and time, invoice, run references, agreed pay, fees, subscription, credits, collection attempts and outcomes. We use these details to perform our contracts, keep legally required accounts and resolve disputes or prevent duplicate or unauthorised charges in our legitimate interests.",
+            "Takeaways enter bank or card details on Stripe’s secure setup page. Stripe uses account, contact and authorisation details to manage mandates, send required notices and process payments. EDD Hub uses Stripe references, mandate status, masked details, card authority and payment status to collect the correct amount and track refunds and disputes. Banks and payment networks receive information needed for processing and fraud checks.",
+            "Drivers may supply identity and bank details in Stripe’s verification flow. Where the app collects your name, UK sort code and account number, our server passes them to Stripe for verification and payout setup. Our payout record uses provider references, verification status and masked account details. Check Stripe’s privacy policy at https://stripe.com/privacy. Never give bank credentials or security codes to Support.",
+            "Security logs and device tokens support sign-in, recovery and service alerts. Marketing requires a separate lawful basis and an effective opt-out."
           ]
         },
         {
@@ -369,7 +392,7 @@
           "heading": "Sign-in and security",
           "body": [
             "The service uses session information, security tokens and verification technology to authenticate users, protect forms and maintain authorised access. Device registration enables a notification to reach the correct signed-in account. An account password check may be required again before opening sensitive payment settings.",
-            "Supabase authentication and security verification, including Cloudflare Turnstile on relevant public forms, help establish a session and prevent automated submissions. Stripe can use necessary security and fraud-prevention storage when you open its hosted payment page. The camera opens only when you choose capture. Permission for push notifications can be withdrawn in system settings."
+            "Supabase authentication and security verification, including Cloudflare Turnstile on relevant public forms, help establish a session and prevent automated submissions. Stripe can use necessary security and fraud-prevention storage when you open its hosted bank, card or verification page. The camera opens only when you choose capture. Permission for push notifications can be withdrawn in system settings."
           ]
         },
         {
@@ -388,7 +411,7 @@
         {
           "heading": "Your controls",
           "body": [
-            "Browser storage can be cleared in browser settings. Notification and camera permissions can be changed in device settings. Clearing local data may end a session or remove a draft. It does not withdraw a payment authority or close an account. Questions about a device identifier or preference can be sent to privacy@eddhub.co.uk."
+            "Browser storage can be cleared in browser settings. Notification and camera permissions can be changed in device settings. Clearing local data may end a session or remove a draft. It does not cancel a Direct Debit, withdraw a card authority or close an account. Questions about a device identifier or preference can be sent to privacy@eddhub.co.uk."
           ]
         }
       ]
@@ -406,7 +429,8 @@
           "heading": "Permitted use",
           "body": [
             "Use the service only for genuine applications, delivery requests, performance of assigned runs and related administration. The business account holder is responsible for persons it authorises. Drivers must use their own approved identity and vehicle.",
-            "Use the separate sandbox for fictional financial activity. Use a live payment method only with authority for an actual service. Do not arrange a fictitious delivery to transfer money, create delivery history or claim a promotion."
+            "Use the separate sandbox for fictional financial activity. Use a live payment method only with authority for an actual service. Do not arrange a fictitious delivery to transfer money, create delivery history or claim a promotion.",
+            "Only set up a Direct Debit or approve a backup card with the required authority. Never share passwords or bank security codes. Report any payment instruction you do not recognise to your bank and Support promptly."
           ]
         },
         {
@@ -449,6 +473,10 @@
           "text": "Include the relevant reference and what outcome you want."
         },
         {
+          "section": 4,
+          "text": "You may raise a Direct Debit error directly with your bank under the Direct Debit Guarantee."
+        },
+        {
           "section": 5,
           "text": "You can ask for reconsideration or make a privacy complaint."
         }
@@ -467,7 +495,7 @@
         {
           "heading": "Information needed",
           "body": [
-            "Give the run, invoice or application reference, relevant dates, what occurred and the outcome you seek. Send only the evidence needed. Do not send full card numbers, passwords or unrelated slips. If someone is in immediate danger, contact the emergency services first."
+            "Give the run, invoice or application reference, relevant dates, what occurred and the outcome you seek. Send only the evidence needed. Do not send full card or bank numbers, authentication codes, passwords or unrelated slips. If someone is in immediate danger, contact the emergency services first."
           ]
         },
         {
@@ -479,7 +507,8 @@
         {
           "heading": "Financial resolution",
           "body": [
-            "Where a charge requires correction, the business receives an explanation and a credit or other linked adjustment. A credit note reduces or reverses an identified billed amount. Any bank refund is recorded separately. Eligible weekly driver earnings remain payable despite a failed business collection. Disputed extra work, deductions or returns require their own decision."
+            "Where a charge requires correction, the business receives an explanation and a credit or other linked adjustment. A credit note reduces or reverses an identified billed amount. Any bank refund is recorded separately. Eligible weekly driver earnings remain payable despite a failed business collection. Disputed extra work, deductions or returns require their own decision.",
+            "Contact billing@eddhub.co.uk with an invoice or statement reference if the amount, service fee or payment status is wrong. If you suspect an error in a Direct Debit, you can contact your bank immediately under the Direct Debit Guarantee. You do not have to wait for our review. A valid underlying debt can remain due after a refund. Tell us about any bank refund so we can reconcile it before any further collection."
           ]
         },
         {
@@ -517,7 +546,8 @@
         {
           "heading": "Sending a request",
           "body": [
-            "Write to privacy@eddhub.co.uk, contact Support or use the available Account controls. Identify the account or delivery sufficiently for us to locate it. A customer can make a request without an EDD Hub account. An authorised representative may apply on behalf of an individual. We may seek proportionate evidence of identity or an agent’s authority. Never supply a password."
+            "Write to privacy@eddhub.co.uk, contact Support or use the available Account controls. Identify the account or delivery sufficiently for us to locate it. A customer can make a request without an EDD Hub account. An authorised representative may apply on behalf of an individual. We may seek proportionate evidence of identity or an agent’s authority. Never supply a password.",
+            "To close your account in a supported app, finish or cancel any active deliveries. Open Account, choose Request account deletion, tick the confirmation and submit the request. Once accepted, the request stops new deliveries while Support processes it. Save any private request reference and use Check completion where available. Keep the reference and receipt code private."
           ]
         },
         {
@@ -531,7 +561,8 @@
           "heading": "Closure and outstanding work",
           "body": [
             "A closure request initiates a review of active runs, unpaid amounts, legal duties and justified holds. The weekly statement or invoice records amounts already earned or owed. Closure does not discharge them. Support must give the requester an available route to complete closure, verify the outcome and explain any restricted records which remain.",
-            "If the in-app route is unavailable, contact privacy@eddhub.co.uk with the role and account email. Do not send a password or an identity document by ordinary email. A deletion request is open to both Driver and Takeaway users. You can still request access to records after you lose access to the app."
+            "If the in-app route is unavailable, contact privacy@eddhub.co.uk with the role and account email. Do not send a password or an identity document by ordinary email. A deletion request is open to both Driver and Takeaway users. You can still request access to records after you lose access to the app.",
+            "For urgent cancellation of a Direct Debit, contact your bank or building society directly and tell us. You can withdraw your separate backup card authority through Support. A deletion request alone may arrive too late to stop an instruction already submitted. Closing an account does not remove your right to dispute an incorrect collection."
           ]
         },
         {
@@ -578,7 +609,7 @@
         {
           "heading": "Agreement",
           "body": [
-            "I agree to the Driver Terms and confirm this declaration. I acknowledge receipt of the Privacy Notice. If I participate in weekly settlement, I will complete payout setup after approval and submit my bank details directly through Stripe. I understand the Monday 06:00 UK cutoff and the following Friday submission date. This declaration does not authorise deductions for insurance or payment processing."
+            "I agree to the Driver Terms, confirm this declaration and acknowledge the Privacy Notice. I will complete the required payout and verification steps in Earnings after approval. I understand that the earnings week closes at 06:00 UK time on Monday and eligible payments are submitted on Friday. The bank may credit me later. EDD Hub charges me no payout or processing fee. This declaration gives no authority for deductions for insurance or processing."
           ]
         }
       ]
@@ -595,7 +626,7 @@
         {
           "heading": "Before you submit",
           "body": [
-            "Check the business identity, collection point and contact details. Before each run, confirm the destination, driver amount and any order or relay reference. Verify the run reference at handover. A cancellation after genuine arrival and before pickup normally attracts £3 driver compensation, payable once under the run’s recorded settlement instruction."
+            "Check the business identity, collection point and contact details. Before each run, confirm the destination, driver amount and any order or relay reference. Verify the run reference at handover. A cancellation after genuine arrival and before pickup normally attracts £3 driver compensation, included once in the weekly total. Under the new weekly terms, £3 attracts a 6p service fee payable by the business."
           ]
         },
         {
@@ -613,8 +644,8 @@
         {
           "heading": "Agreement",
           "body": [
-            "I agree to the Takeaway Terms on behalf of the business and confirm this declaration. I acknowledge receipt of the Privacy Notice. Saving a card and authorising variable weekly collection require a separate action by an authorised representative. This declaration alone does not authorise a charge.",
-            "The business can add its payment card after approval and enrolment. I understand that a due subscription is included on the first applicable Monday and that the authority may be withdrawn for future collections through Support. Amounts already earned or owed remain due."
+            "I agree to the Takeaway Terms and the Payment, Billing and Invoicing Policy on behalf of the business. I confirm this declaration and acknowledge the Privacy Notice. I understand the per-run tariff and the 2% fee on the weekly delivery subtotal, including driver pay and EDD Hub run charges. The fee excludes any monthly subscription and VAT. It applies to all methods from the first full Monday billing week after separate acceptance of the new weekly terms.",
+            "A subscription may be due on the first applicable Monday. After approval, a signatory can set up Bacs Direct Debit through Stripe. A primary or backup card requires separate permission. Registration does not authorise a payment. We can withdraw payment authority for future collections. Outstanding sums remain payable."
           ]
         }
       ]
@@ -637,7 +668,8 @@
         {
           "heading": "Check the result",
           "body": [
-            "Compare the suggested full address, postcode, order reference, phone or relay number, connection code and visible delivery instructions with the original. Handwriting and printed text can both be misread. A telephone access code is for the call after dialling. Enter a gate code only when the order actually identifies it as an entry code."
+            "Compare the suggested full address, postcode, order reference, phone or relay number, connection code and visible delivery instructions with the original. Handwriting and printed text can both be misread. A telephone access code is for the call after dialling. Enter a gate code only when the order actually identifies it as an entry code.",
+            "If Document reading is on, OpenAI can receive the selected image to suggest entries. Check the Privacy Notice before enabling it. You can turn it off for future scans in the available account controls or through Support. Exclude bank and card details from any upload."
           ]
         },
         {
@@ -680,36 +712,42 @@
       "quickSummary": [
         {
           "section": 1,
-          "text": "Check the payment arrangement for your run to avoid paying a driver twice."
+          "text": "Existing invoices and agreed runs keep their original terms."
         },
         {
           "section": 4,
-          "text": "The billing week closes on Monday at 06:00 UK time."
+          "text": "The takeaway pays 2% on the weekly delivery subtotal including driver pay and run charges, before VAT and excluding the subscription."
         },
         {
           "section": 5,
-          "text": "An authorised cardholder approves weekly collections after takeaway enrolment."
+          "text": "We normally submit Bacs after Monday’s 06:00 UK close. Check the notice for the date of the debit."
+        },
+        {
+          "section": 9,
+          "text": "A card needs separate consent. It can be the primary method without a mandate, or a one-off backup after a confirmed insufficient-funds failure and cancellation of that payment."
         },
         {
           "section": 6,
-          "text": "Eligible driver payouts are submitted on Friday. Your bank may credit you later."
+          "text": "Eligible driver payouts are submitted Friday with no driver processing fee. Bank arrival may be later."
         }
       ],
       "shortTitle": "Payment and Billing",
-      "summary": "Which party pays, what the service costs, and how collections, earnings and corrections work.",
+      "summary": "Weekly invoices, the 2% takeaway service fee, Bacs Direct Debit, optional backup cards and Friday driver payouts.",
       "filename": "11_EDD_Hub_Payment_Billing_and_Invoicing_Policy.pdf",
       "title": "Payments billing and invoicing",
       "sections": [
         {
-          "heading": "Which arrangement applies",
+          "heading": "Which terms apply",
           "body": [
-            "Your business’s enrolment and the recorded run determine how the driver is paid. For a direct-payment run, the takeaway pays the driver under their agreed arrangement. For a run recorded under weekly settlement, EDD Hub collects the eligible driver amount as part of the takeaway’s invoice and arranges the driver payout through Stripe. Paying that amount in cash as well would pay it twice. If the route is unclear, contact Support with the run reference before paying. Earlier runs keep their original arrangement and issued invoices keep their original details."
+            "EDD Hub arranges weekly collections from approved takeaways and payments to eligible drivers through Stripe. The takeaway pays the agreed driver amount, run charges and any other amounts due under its agreed plan. Do not also pay a driver directly for work included in the weekly invoice.",
+            "The fee starts with the first full billing week beginning at 06:00 UK time on a Monday after the business accepts the new weekly terms. It never reprices a previously agreed run or an issued invoice.",
+            "An existing card arrangement continues on its original terms until the new arrangement takes effect. An earlier run explicitly agreed for direct payment keeps that arrangement. An invoice requiring investigation can be held for review. Give Support its reference before making another payment."
           ]
         },
         {
           "heading": "Platform tariff",
           "body": [
-            "The following amounts are the platform fee per qualifying run, according to its number of drops. The driver amount is additional. The subscribed tariff also applies in the launch month.",
+            "The following amounts are the platform fee per qualifying run, according to its number of drops. Driver pay and the service fee are additional. The subscribed tariff also applies in the launch month.",
             {
               "table": [
                 [
@@ -739,38 +777,78 @@
                 ]
               ]
             },
-            "The launch subscription is free for the first 30 days. The advertised continuing pilot subscription is £24.99 per month. The non-subscription plan has no monthly charge. The applicable amount, renewal information and how to change or cancel must be disclosed before enrolment. A due monthly fee is charged once on the first applicable Monday. We hold a charge for review if the free period or a part-month entitlement makes the amount uncertain. Contact Support about your plan before renewal. Changes apply prospectively."
+            "The launch subscription is free for the first 30 days from the first successful live request. Run charges, driver pay and the applicable service fee still apply. The advertised continuing pilot subscription is £24.99 per month. The non-subscription plan has no monthly charge. The applicable amount, renewal information and how to change or cancel must be disclosed before enrolment. A due monthly fee is charged once on the first applicable Monday. We hold a charge for review if the free period or a part-month entitlement makes the amount uncertain. Contact Support about your plan before renewal. Changes apply prospectively."
           ]
         },
         {
           "heading": "Cancellation and corrections",
           "body": [
-            "The quoted after-arrival compensation, normally £3 before pickup, is earned once by the driver. No ordinary completed-run fee is charged for that cancellation. A food complaint alone does not cancel an earned delivery amount. After pickup, Support determines any adjustment by reference to work undertaken and authorised return instructions."
+            "The quoted after-arrival compensation, normally £3 before pickup, is earned once by the driver. No ordinary completed-run fee is charged for that cancellation. A food complaint alone does not cancel an earned delivery amount. After pickup, Support determines any adjustment by reference to work undertaken and authorised return instructions.",
+            "A chargeable cancellation or authorised return is included in the service fee base. For instance, if the only item is £3 of cancellation pay, the takeaway owes £3.06 before any VAT and the driver earns £3."
           ]
         },
         {
-          "heading": "Weekly calculation and collection",
+          "heading": "Weekly calculation and service fee",
           "body": [
-            "Where activated, the billing week starts at 06:00 on Monday, UK local time, and closes at 06:00 the following Monday. After close, one collection is requested on the authorised card for the platform charges, eligible driver amounts, due subscription and supported adjustments. A due monthly subscription is included once on the first applicable Monday. The pickup and driver earning may fall in different periods."
+            "The billing week runs from Monday at 06:00 UK time until the following Monday at 06:00. An event exactly at the cutoff belongs to the new week. Pickup and driver earnings can fall in different weeks. We total the items due, include any monthly subscription due once and normally request one variable collection after close on Monday.",
+            "We charge the takeaway a 2% service fee on the weekly delivery subtotal, after applicable credits and before VAT. It covers the use of EDD Hub for dispatch, job records, support and weekly administration. The rate is the same for all payment methods.",
+            "The fee base includes the agreed driver pay, chargeable cancellations, authorised returns and EDD Hub’s per-run charges. It excludes the monthly subscription, the service fee itself and VAT.",
+            "We calculate the fee once on the non-negative eligible weekly subtotal, rounded to the nearest penny with half a penny rounded up. A linked credit after issue includes any corresponding service fee correction. A retry or a statement never attracts another fee.",
+            {
+              "table": [
+                [
+                  "One weekly invoice",
+                  "Amount"
+                ],
+                [
+                  "Driver earnings",
+                  "£500.00"
+                ],
+                [
+                  "Per-run charges",
+                  "£150.00"
+                ],
+                [
+                  "Eligible subtotal",
+                  "£650.00"
+                ],
+                [
+                  "Service fee at 2%",
+                  "£13.00"
+                ],
+                [
+                  "Total before subscription and any VAT",
+                  "£663.00"
+                ]
+              ]
+            },
+            "For this example, if a £24.99 subscription is also due, the total before any VAT is £687.99. The service fee stays £13.00."
           ]
         },
         {
-          "heading": "Authority to charge",
+          "heading": "Bacs Direct Debit and your rights",
           "body": [
-            "After approval and enrolment, the takeaway’s authorised cardholder opens Profile → Payment card and completes the Stripe-hosted card setup. The authority covers one variable Monday collection of the disclosed weekly total. No card authority arises merely from registration. The business can withdraw it for future collections through Support. Amounts already owed remain payable. If the issuer requests further authentication, complete it using the secure link or account screen. A confirmed failed collection may pause new runs. Billing records and payment correction remain available."
+            "Registration alone gives no authority to collect money. After approval, an authorised representative must accept the weekly terms separately. The default method is Bacs Direct Debit. Only an authorised signatory can set up the mandate through Stripe.",
+            "Open Billing after approval. Use an eligible UK bank account in GBP and a signatory who can authorise the Direct Debit alone. Review the mandate, statement name and email address on Stripe. Keep the confirmation and ensure your billing contact remains current. A previous card agreement cannot create a Direct Debit.",
+            "The bank debit normally occurs two working days after submission on an active mandate. Stripe sends advance notice of the amount and date under the agreed two-working-day notice period. In an ordinary week a Monday submission usually debits on Wednesday. New mandates, bank holidays and delays can move the date. Use the date on the notice. A processing status means the result is still pending.",
+            "You may cancel a Direct Debit at any time with your bank or building society. Please tell us as well. You can also ask Support to cancel it. The Direct Debit Guarantee protects against errors in collection. If your bank, building society or the collecting organisation makes an error in payment, you can request a full and immediate refund from your bank or building society. Repay a refund received in error when requested. Read the full Guarantee at https://stripe.com/legal/bacs-direct-debit-guarantee.",
+            "Cancelling an instruction stops future use of that mandate. It does not discharge an outstanding debt. Contact Support if an instruction is already in progress. A replacement mandate needs fresh authorisation."
           ]
         },
         {
           "heading": "Driver settlement",
           "body": [
-            "After approval, a driver using weekly settlement opens Profile → Payout bank account, confirms their account password and completes Stripe’s identity and bank checks. We submit eligible payouts on the Friday after the Monday close. Bank processing, holidays or an ineligible payout account can delay receipt. EDD Hub funds eligible driver pay even if the takeaway collection fails. For this pilot the separate card-processing surcharge and the driver payout-processing deduction are both £0. Earnings show gross amounts, authorised adjustments and net pay. A later change requires advance disclosure and any necessary agreement."
+            "After approval, use Earnings to complete payout setup and any identity, bank or agreement checks required by Stripe. Use a bank account you are authorised to use. Saving it does not initiate a payout.",
+            "EDD Hub submits eligible payouts through Stripe on the Friday after the week closes. Bank processing, holidays or incomplete verification can delay receipt. EDD Hub funds eligible driver earnings even if the takeaway’s collection is delayed or fails. Drivers pay no payout or processing fee.",
+            "The business’s service fee never reduces driver pay. The statement shows gross earnings, any separately authorised adjustments and the amount due. Contact Support about a missing or failed payout. Never request duplicate payment from the takeaway."
           ]
         },
         {
           "heading": "Invoices and credits",
           "body": [
             "Each issued invoice has a stable reference. A later download reproduces its issue details. A correction references the original by credit note or adjustment. A credit and a cash refund must be traceable separately. The calendar-month statement summarises the weekly records without creating a second debt. A filtered driver-fee statement should distinguish money owed, recorded as paid, and actually settled. Earnings and dues screens are records of activity, not accounts on which users may deposit funds.",
-            "Check Billing or Earnings in your account for the current document and status. An invoice being issued, a card collection succeeding, a payout being sent and a bank credit arriving are distinct events. Contact billing@eddhub.co.uk with the reference if anything is missing."
+            "Check Billing or Earnings in your account for the current document and status. An invoice being issued, a collection succeeding, a payout being sent and a bank credit arriving are distinct events. Contact billing@eddhub.co.uk with the reference if anything is missing.",
+            "The 2% weekly service fee appears separately on the business invoice. When we correct the eligible subtotal after issue we use the amended weekly calculation to determine the corresponding fee correction and link it to the original document. A bank refund or chargeback is reconciled separately before further collection. A disputed or refunded debit does not by itself authorise a backup card charge."
           ]
         },
         {
@@ -778,6 +856,16 @@
           "body": [
             "The invoice must identify its supplier and the tax treatment applicable to the transaction. No document may be described as a VAT invoice without the necessary status and particulars. Refer a disputed item to Support with the invoice, run and amount. Do not send card or banking credentials.",
             "The EDD Hub platform fee is distinct from the driver’s delivery remuneration. A weekly earnings statement is not, solely by its description, a VAT self-billing invoice. Each supplier remains responsible for its applicable tax and invoice obligations. Handle a charge dispute, a refund or a failed payout with Support without charging the same run again."
+          ]
+        },
+        {
+          "heading": "Card authority and failed payments",
+          "body": [
+            "A saved card requires separate permission from the cardholder. We may use it if there is no active mandate at the start of collection. If a Direct Debit has started, we may try the card once only after Stripe confirms insufficient funds and cancellation of that payment request. We never charge the card while a debit is pending, uncertain or disputed.",
+            "The permission covers saving your card with Stripe and charging it while you are offline for the weekly balance calculated under section 4. A primary card collection is normally requested on Monday. A backup attempt can come several days later. The backup attempt is never automatically repeated. An old saved card does not enrol you in this arrangement.",
+            "If Bacs is temporarily unavailable or fails for another reason, we hold the collection for review. We do not retry a Direct Debit on the same day. We notify you about failed payments. A failed primary card collection may be retried only as set out in the authority for that card.",
+            "Withdraw card permission in Billing or contact Support. Cancelling one method leaves any separate authority for the other in place. To stop both, cancel both. Check Billing for authentication requests. Never give Support a bank code or full card number.",
+            "After an unsuccessful collection we may pause new requests. Billing, payment correction and Support remain available. Contact Support with the invoice reference for review and reactivation after resolution."
           ]
         }
       ]
@@ -794,7 +882,8 @@
         {
           "heading": "Responding safely",
           "body": [
-            "View, accept, decline or counter only when safely parked. It is acceptable to let an offer expire. Never handle a phone while driving to beat a timer. On a cycle, stop safely before using the app. Route estimates do not override road restrictions, local conditions or your own judgement."
+            "View, accept, decline or counter only when safely parked. It is acceptable to let an offer expire. Never handle a phone while driving to beat a timer. On a cycle, stop safely before using the app. Route estimates do not override road restrictions, local conditions or your own judgement.",
+            "Finish other delivery jobs before accepting a run or confirming a bid. Adjust any route pin only while safely parked. Skipping optional map feedback has no effect on your pay or future offers."
           ]
         },
         {

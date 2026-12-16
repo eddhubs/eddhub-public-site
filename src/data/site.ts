@@ -45,7 +45,7 @@ export const seo = {
   pricing: {
     title: "Pricing | EDD Hub delivery support plans",
     description:
-      "Compare your delivery commission with EDD Hub run fees, with or without a subscription or a £1 driver top-up.",
+      "Compare EDD Hub run fees and the 2% weekly service fee for both plans. See the cost of adding £1 to driver pay.",
     path: "/pricing"
   },
   locations: {

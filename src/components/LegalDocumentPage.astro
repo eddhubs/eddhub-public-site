@@ -40,7 +40,7 @@ const { document, documentCode, contents } = Astro.props;
           <dt>Document</dt><dd>{document.title}</dd>
           <dt>Document code</dt><dd>{documentCode}</dd>
           <dt>Version</dt><dd>{document.version.replace("Version ", "")}</dd>
-          <dt>Effective date</dt><dd>{document.effectiveDate}</dd>
+          <dt>Edition date</dt><dd>{document.effectiveDate}</dd>
           <dt>Company</dt><dd>EDD HUB LTD (company number SC891642)</dd>
           <dt>Registered office</dt><dd>1D Cross Street, Perth, PH2 8JQ</dd>
           <dt>Website</dt><dd><a href="https://www.eddhub.co.uk">www.eddhub.co.uk</a></dd>
@@ -101,6 +101,7 @@ const { document, documentCode, contents } = Astro.props;
   }
 
   .legal-prose :global(a:not(.premium-button)) {
+    overflow-wrap: anywhere;
     color: #601d1d;
     font-weight: 700;
     text-decoration-color: rgba(251, 176, 64, 0.8);

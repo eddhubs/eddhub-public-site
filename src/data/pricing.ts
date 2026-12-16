@@ -1,4 +1,5 @@
 export const pricing = {
+  weeklyServiceBps: 200,
   launchMonthSubscriptionWaived: true,
   monthlySubscription: {
     confirmed: true,
