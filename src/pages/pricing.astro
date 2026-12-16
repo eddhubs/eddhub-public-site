@@ -36,12 +36,13 @@ import { seo } from "../data/site";
         <div>
           <h2>Your first 30 days</h2>
           <p class="summary">
-            Get the lower run fees with no subscription charge for 30 days from your first successful live request. Driver pay, run fees,
+            Get the lower run fees with no subscription charge for 30 days from your first successful live request, even if no driver accepts. Driver pay, run fees,
             cancellation compensation and the weekly service fee still apply.
           </p>
           <p class="mt-4">
-            After that it’s {pricing.monthlySubscription.amountLabel} unless you cancel. Without a
-            subscription the run fee is £1 higher per qualifying run.
+            The trial converts automatically to {pricing.monthlySubscription.amountLabel} unless you
+            opt out in your account during the trial. If the control is missing or your plan is active, contact Support before renewal.
+            Without a subscription the run fee is £1 higher per qualifying run.
           </p>
           <Guide line="At 25 qualifying runs a month, you save £25 on run fees and 50p on service fees. That covers the £24.99 subscription. A bundle counts once." />
         </div>
@@ -66,7 +67,9 @@ import { seo } from "../data/site";
             </tbody>
           </table>
           <p class="mt-5 text-sm">
-            The table shows run fees only. Add driver pay and the 2% weekly service fee for both plans.
+            The run fee applies once at recorded pickup. Add driver pay for the completed run
+            and any agreed fee for a completed return. Under the new weekly agreement,
+            both plans include the 2% service fee.
           </p>
         </div>
       </div>
@@ -78,6 +81,7 @@ import { seo } from "../data/site";
           <p class="summary">
             The service fee starts with the first full billing week after you accept the new terms.
             Existing invoices and earlier weeks keep their original prices.
+            Registering alone does not start the fee or authorise a payment.
           </p>
         </div>
         <div class="facts">
@@ -87,6 +91,9 @@ import { seo } from "../data/site";
             We take 2% of the positive balance before VAT and round once to the nearest penny.
             The subscription is excluded. The same rate applies whichever payment method you use.
           </p>
+          <h3>Cancellations</h3>
+          <p>If you cancel after the driver arrives and before pickup, a £3 payment to the driver
+            may apply after review. There is no pickup fee. The 2% fee includes any approved £3 charge.</p>
           <h3>A sample week</h3>
           <p>
             £500 in driver pay plus £150 in run fees makes £650. The service fee is £13,
@@ -105,16 +112,20 @@ import { seo } from "../data/site";
             You keep your orders, your prices and the customer relationship. EDD doesn’t collect food
             payments.
           </p>
-          <h3>Authorise Bacs Direct Debit once</h3>
+          <h3>Weekly payment setup</h3>
           <p>
-            In Billing, set up a Direct Debit through Stripe for your variable weekly total. The week closes on Monday
+            Check your account for available payment methods. If Bacs Direct Debit is available,
+            you can authorise a mandate through Stripe for the variable weekly total.
+            The week closes on Monday
             at 6am UK time. We submit the collection on Monday. Check the advance notice for the amount
             and debit date. With an active mandate, money usually leaves on Wednesday.
             New mandates and bank holidays can take longer.
           </p>
           <h3>Choose whether to authorise a card</h3>
           <p>
-            With separate permission, we can use your card if you have no active mandate when collection
+            After accepting the updated weekly agreement, you must authorise a payment method before
+            sending more runs. A saved card needs fresh permission. With that permission, we can use
+            your card if you have no active mandate when collection
             starts. If a debit fails for insufficient funds, we can try the card once after Stripe
             confirms cancellation of the original payment. Other failures go to review.
             We never charge the card while the debit is pending.

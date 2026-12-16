@@ -107,6 +107,10 @@ for (const [question, topic] of Object.entries(topics))
   test(question, () => assert.equal(answer(question).topic, topic));
 test("Answers distinguish payment authorisations and protect driver pay", () => {
   assert.match(answer("How do I set up direct debit?").text, /authorise bacs direct debit through stripe/i);
+  assert.match(answer("direct debit").text, /where available/i);
+  assert.match(answer("automatic payments").text, /authorised card/i);
+  assert.match(answer("subscription").text, /automatically.*opt out/i);
+  assert.match(answer("cancellation fee").text, /after review/i);
   const backup = answer("backup card").text;
   assert.match(backup, /never charge it while .* pending/i);
   assert.match(backup, /once after .*insufficient funds.*confirms cancellation/i);
@@ -118,9 +122,10 @@ test("Answers distinguish payment authorisations and protect driver pay", () => 
 });
 test("Current and historical legal downloads are available, and the tariff matches the calculator", () => {
   const edition = JSON.parse(readFileSync("src/data/legal-edition.json", "utf8"));
-  assert.equal(edition.version, "2.1");
+  assert.equal(edition.version, "2.2");
+  assert.equal(edition.editionDate, "16 December 2026");
   assert.equal(edition.documents.length, 12);
-  for (const version of ["2.0", edition.version]) {
+  for (const version of ["2.0", "2.1", edition.version]) {
     for (const slug of ["index", ...edition.documents.map((doc) => doc.slug)]) {
       const path = "public/legal-editions/" + version + "/" + slug;
       assert.equal(readFileSync(path + ".pdf").subarray(0, 5).toString(), "%PDF-");

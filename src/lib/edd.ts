@@ -56,7 +56,7 @@ const answers: Topic[] = [
     name: "Weekly billing",
     examples:
       "automatic payments|does edd automatically pay my drivers|does edd handle driver payments|how do takeaways pay|weekly billing|automatic driver pay|how does automatic driver pay work|how do takeaways pay the driver|who pays my delivery drivers automatically|invoice|how are takeaways charged|is driver pay automatic|do i have to pay drivers directly|do i need cash for the driver|do i pay the driver separately|do i pay the driver in cash|can i pay cash|how do you work out driver pay|are drivers paid automatically|what is automatic driver pay|how do i set area rates|how do i set up driver pay|do i have to pay the driver myself|can i set a mileage rate",
-    text: "Area or mileage rates suggest driver pay. Check the offer before sending. We request driver pay and fees by Direct Debit on Mondays under the new terms. EDD pays drivers automatically. Please don’t pay again at pickup.",
+    text: "Area or mileage rates suggest driver pay. Check the offer before sending. We request driver pay and fees on Mondays by authorised card or Bacs Direct Debit where available. EDD pays drivers automatically. Please don’t pay again at pickup.",
     link: "/legal/payment-billing/",
     label: "How billing works",
   },
@@ -64,7 +64,7 @@ const answers: Topic[] = [
     name: "Direct Debit",
     examples:
       "bacs|direct debit|mandate|bacs direct debit|how do i pay by direct debit|how do i set up direct debit|how do i set up my mandate|when does the direct debit leave my bank|when is the direct debit collected|when are direct debits taken|how do i authorise bacs|when do you take payment|when is the money taken|when is my takeaway charged",
-    text: "Authorise Bacs Direct Debit through Stripe for variable weekly payments. The week closes at 6am UK time on Monday. EDD submits the collection on Monday. Check the advance notice for your debit date, usually Wednesday. Allow longer for new mandates and bank holidays.",
+    text: "Where available, authorise Bacs Direct Debit through Stripe for variable weekly payments. The week closes at 6am UK time on Monday. EDD submits the collection on Monday. Check the advance notice for your debit date, usually Wednesday. Allow longer for new mandates and bank holidays.",
     link: "/legal/payment-billing/",
     label: "Direct Debit terms",
   },
@@ -88,7 +88,7 @@ const answers: Topic[] = [
     name: "Cancellations",
     examples:
       "cancellation fee|is there a fee for cancellation|what if a takeaway cancels after i arrive|do i get paid if a job is cancelled|what if i cancel after the driver arrives|cancellation pay",
-    text: "If the takeaway cancels after the driver arrives and before collection, the driver normally gets £3 once. There is no completed-run fee. Under the new terms the £3 is included when calculating the takeaway’s 2% weekly service fee.",
+    text: "If the takeaway cancels after the driver arrives and before collection, the driver may receive £3 after review. There is no pickup fee. Under the new terms the £3 is included when calculating the takeaway’s 2% weekly service fee.",
     link: "/legal/payment-billing/#s3",
     label: "Cancellation policy",
   },
@@ -101,9 +101,9 @@ const answers: Topic[] = [
       pricing.subscribedPlatformFees[0].fee +
       " subscribed or " +
       pricing.noSubscriptionPlatformFees[0].fee +
-      " without a plan, plus driver pay. The new terms add a 2% weekly service fee on those amounts. The subscription is waived for 30 days, then it’s " +
+      " without a plan, plus driver pay. The new terms add a 2% weekly service fee on those amounts. The 30-day trial converts automatically to " +
       pricing.monthlySubscription.amountLabel +
-      " unless cancelled. The 2% excludes the subscription.",
+      " unless you opt out during the trial. The 2% excludes the subscription.",
     link: fees + "#plans",
     label: "All run fees",
   },

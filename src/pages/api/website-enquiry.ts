@@ -196,10 +196,8 @@ export async function POST({ request }: { request: Request }) {
   const data = validation.data;
   const metadata = {
     deliveryExperience: optional(data.deliveryExperience),
-    referrer: request.headers.get("referer"),
     roughUsage: optional(data.roughUsage),
     submittedPath: new URL(request.url).pathname,
-    userAgent: request.headers.get("user-agent"),
     vehicleType: optional(data.vehicleType)
   };
   const insertBody = {

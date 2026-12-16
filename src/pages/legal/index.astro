@@ -23,10 +23,13 @@ const documentsByGroup = legalGroups
     />
 
     <div class="mx-auto max-w-6xl px-5 py-3">
-      <p>{edition.applicability}</p>
+      <p><strong>Edition {edition.version} · {edition.editionDate}</strong></p>
+      <p class="mt-3">{edition.applicability}</p>
+      <p class="mt-3">Ordering from a takeaway? <a class="font-bold underline" href="/legal/privacy-notice/#delivery-customers">How we use your delivery details</a></p>
       <p class="mt-3"><a class="font-bold underline" href={"/legal-editions/" + edition.version + "/index.html"}>Edition {edition.version} register and downloads</a></p>
       <details class="mt-3">
         <summary>Earlier documents</summary>
+        <p><a class="font-bold underline" href="/legal-editions/2.1/index.html">Edition 2.1</a></p>
         <p><a class="font-bold underline" href="/legal-editions/2.0/index.html">Edition 2.0</a></p>
         <p><a class="font-bold underline" href="/legal-updates/2026-12-08/document-reading.html">8 December 2026 document reading supplement</a></p>
         <p><a class="font-bold underline" href="/legal-updates/2026-12-09/payment-setup.html">9 December 2026 payment guidance</a></p>

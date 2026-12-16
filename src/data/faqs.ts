@@ -4,7 +4,7 @@ export const faqs = [
   {
     question: "Do I need to pay the driver at the counter?",
     answer:
-      "No. Authorise a Bacs Direct Debit through Stripe. EDD requests the agreed driver pay and fees each week and pays the driver automatically. A cash payment or separate transfer would pay the driver twice.",
+      "No. For weekly payments, authorise Bacs Direct Debit where available or give separate permission for card payments. EDD requests the agreed driver pay and fees each week and pays the driver automatically. A cash payment or separate transfer would pay the driver twice.",
   },
   {
     question: "When will I get paid as a driver?",
@@ -26,16 +26,21 @@ export const faqs = [
       " without one to the agreed driver pay. Under the new terms there’s also a 2% weekly service fee. Your food prices don’t affect either fee.",
   },
   {
-    question: "When does a subscription make sense?",
+    question: "What happens after the 30-day trial?",
     answer:
-      "You get the lower run fees without the subscription charge for 30 days from your first successful live request. After that, " +
+      "You get the lower run fees without the subscription charge for 30 days from your first successful live request. Unless you opt out during the trial, it automatically converts to " +
       pricing.monthlySubscription.amountLabel +
-      " saves £1 on each qualifying run fee, plus 2p on the service fee under the new terms. At 25 runs a month you cover the subscription. A bundle counts once. Contact Support before renewal to change plans.",
+      ". The plan saves £1 on each qualifying run fee, plus 2p on the service fee under the new terms. At 25 runs a month you cover the subscription. A bundle counts once. Contact Support before renewal to change plans.",
   },
   {
     question: "When does the 2% service fee apply?",
     answer:
       "From the first full billing week after accepting the new terms. Add driver pay, run fees and relevant cancellation or return charges, then subtract delivery credits. The fee is 2% of the positive weekly subtotal before VAT, rounded once to the nearest penny. The subscription is excluded. The rate is the same for all payment methods. Earlier invoices stay unchanged.",
+  },
+  {
+    question: "When do run charges start?",
+    answer:
+      "The run fee applies once at recorded pickup. Driver pay is due on completion of the run. An agreed return fee applies separately when the return is completed.",
   },
   {
     question: "When will my Direct Debit leave the bank?",
@@ -70,7 +75,7 @@ export const faqs = [
   {
     question: "What if the takeaway cancels after the driver arrives?",
     answer:
-      "If the takeaway cancels after the driver arrives and before pickup, the driver normally gets £3 once. EDD handles it in the weekly payments. There is no completed-run fee. Under the new terms the £3 counts towards the takeaway’s weekly service fee.",
+      "If the takeaway cancels after arrival and before pickup, a £3 payment to the driver may apply after review. There is no pickup fee. Under the new terms the £3 counts towards the takeaway’s weekly service fee.",
   },
   {
     question: "Who can get the £50 Perth bonus?",

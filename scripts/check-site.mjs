@@ -207,10 +207,17 @@ try {
   await contains("main #s9", /pending/);
   await contains("main #s9", /insufficient funds and cancellation/);
   await contains("main #s9", /never automatically repeated/);
-  await contains('main a[href="/legal-editions/2.1/payment-billing.pdf"]', /Download edition 2.1/);
+  await contains('main a[href="/legal-editions/2.2/payment-billing.pdf"]', /Download edition 2\.2/);
+  await contains("footer .imprint", /Registered in Scotland.*SC891642/);
+  await click("main article details summary");
+  await contains("main article details", /Edition 2\.1.*2\.0/s);
   assert.equal(await page.locator('main a[href="https://stripe.com/legal/bacs-direct-debit-guarantee"]').count(), 1);
   await goto("/legal/privacy-notice/#website-chat");
   await contains("h2#website-chat", /Website chat with EDD/);
+  await contains("h2#delivery-customers", /takeaway arranges your delivery/);
+  await contains("h2#work-location", /Location during an assigned run/);
+  await contains("h2#document-reading", /Image reading and human review/);
+  await contains("h2#website-enquiries", /website chat/);
   await goto("/for-drivers/");
   await click("[data-next=bid]");
   await click("[data-extra='100']");

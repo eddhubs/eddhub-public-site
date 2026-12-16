@@ -12,6 +12,9 @@ const document = getLegalDocument(doc.slug);
 const sections = doc.sections;
 const guarantee = "https://stripe.com/legal/bacs-direct-debit-guarantee";
 const downloads = "/legal-editions/" + edition.version + "/" + doc.slug;
+const privacyAnchor = (index: number) => doc.slug === "privacy-notice"
+  ? ({3:"delivery-customers",5:"document-reading",13:"work-location",14:"website-enquiries"} as Record<number, string>)[index]
+  : undefined;
 const contents = sections.map((section,i) => [`s${i+1}`, section.heading] as const);
 ---
 <BaseLayout title={doc.title + " | EDD Hub"} description={document.summary} path={`/legal/${doc.slug}/`}>
@@ -20,22 +23,28 @@ const contents = sections.map((section,i) => [`s${i+1}`, section.heading] as con
       {["takeaway-terms", "takeaway-declaration", "payment-billing"].includes(doc.slug) &&
         <aside aria-label="When the new pricing starts">
           <h2>When the new pricing starts</h2>
-          <p>The 2% service fee applies from the first full billing week after you accept the new terms.
+          <p>The 2% service fee applies from the first full billing week after you separately accept the updated weekly agreement.
             Earlier weeks and issued invoices keep their original prices. Setting up a Direct Debit
-            and authorising a card are separate choices.</p>
+            and authorising a card are separate choices. Check your account for the available methods.</p>
           <p><a href="/pricing/#weekly-fee">See an example invoice</a></p>
         </aside>}
       {doc.slug==="data-rights-deletion" && <p><a href="/legal/account-deletion/">How to request account deletion in the app and check completion</a></p>}
       {doc.slug==="cookie-notice" && <aside id="website-storage" aria-label="Website cookie settings">
         <h2>Website cookie choices</h2>
-        <p>We remember your choice in this browser for up to 180 days. Only the preference itself is stored by default. Tick Remember my calculator figures and save your choices to let the calculator remember your monthly order count, average order value, comparison rate and base driver pay here. It never sends your figures to EDD Hub. Rejecting optional storage clears saved figures. You can change your choice using Cookie settings in the footer. If your browser blocks storage, the calculator still works.</p>
+        <p>Open Cookie settings in the footer to stop saving and clear your calculator figures. You can still use the calculator without saving anything. <a href="#s4">What this website stores</a></p>
       </aside>}
-      {doc.slug==="privacy-notice" && <aside aria-label="Practice slips and website chat">
+      {doc.slug==="privacy-notice" && <aside aria-label="Website and app privacy">
+        <h2>Find your notice</h2>
+        <ul>
+          <li><a href="#delivery-customers">A takeaway is arranging my delivery</a></li>
+          <li><a href="#document-reading">I use Document reading in the app</a></li>
+          <li><a href="#work-location">I use location sharing as a driver</a></li>
+          <li><a href="#website-enquiries">I sent a website enquiry or joined a waiting list</a></li>
+        </ul>
         <h2>Website practice slips</h2>
-        <p>The practice scanner reads images in this browser. The photo and details stay on your device. The website sends no delivery request. Use fictional details and clear the example when finished. The app has separate controls for Document reading.</p>
+        <p>The practice scanner reads images in this browser. The photo and details stay on your device. Use fictional details and clear the example when finished. The app has separate controls for Document reading.</p>
         <h2 id="website-chat" class="scroll-mt-24">Website chat with EDD</h2>
-        <p>EDD matches your question to prepared answers about EDD Hub. Authorised staff may review your question, the answer, its topic and time with a random conversation reference to identify gaps in our guidance. The website review inbox shows the last 30 days. Older entries are removed on the next chat or inbox visit.</p>
-        <p>Do not include names, addresses, payment details, documents or information from a delivery. We try to remove obvious personal details, but cannot catch everything. Starting a new chat clears the conversation on screen. It does not delete the team’s copy. Opening enquiries does not send your conversation. For privacy requests, see the contact details below.</p>
+        <p>EDD matches your question to prepared answers. Please leave out names, addresses, payments and order details. Our team may review chats. Cloudflare uses the connection IP address to limit repeated requests. We store website enquiries in Supabase, separately from chat. <a href="#website-enquiries">What we keep and why</a></p>
       </aside>}
       {doc.slug==="order-slips" && <aside><h2>Website practice scans</h2><p>Use a fictional slip to practise. Practice images and results stay in your browser and do not create a run. The app has a separate Document reading setting.</p></aside>}
       <p>
@@ -44,6 +53,7 @@ const contents = sections.map((section,i) => [`s${i+1}`, section.heading] as con
       </p>
       <details>
         <summary>Earlier documents</summary>
+        <p><a href={"/legal-editions/2.1/" + doc.slug + ".pdf"}>Edition 2.1 (PDF, historical)</a></p>
         <p><a href={"/legal-editions/2.0/" + doc.slug + ".pdf"}>Original edition 2.0 (PDF, historical)</a></p>
         {["privacy-notice", "order-slips"].includes(doc.slug) &&
           <p><a href="/legal-updates/2026-12-08/document-reading.html">8 December 2026 document reading supplement</a>
@@ -51,7 +61,7 @@ const contents = sections.map((section,i) => [`s${i+1}`, section.heading] as con
       </details>
       {sections.map((section,i) => (
         <section id={`s${i+1}`} class="scroll-mt-24">
-          <h2>{i+1}. {section.heading}</h2>
+          <h2 id={privacyAnchor(i+1)} class="scroll-mt-24">{i+1}. {section.heading}</h2>
           {section.body.map(part => typeof part === "string" ? <p>{part.split(guarantee).map((segment, index) => (
             <>{index > 0 && <a href={guarantee}>{guarantee}</a>}{segment}</>
           ))}</p> :

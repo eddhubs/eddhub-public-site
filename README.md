@@ -29,7 +29,7 @@ The contact forms use `/api/website-enquiry` and the existing Supabase `website_
 
 ## Maintaining the site
 
-See [weekly delivery pricing and collection](docs/WEBSITE_BACS_PRICING_2026_12_15.md) for the new agreement, calculator assumptions and controlled edition 2.1. The previous December release notes describe the earlier website.
+See [edition 2.2](docs/WEBSITE_LEGAL_2026_12_16.md) for the current website terms, privacy changes and release checks. [The earlier weekly billing release](docs/WEBSITE_BACS_PRICING_2026_12_15.md) explains the calculator assumptions.
 
 Update charges in `src/data/pricing.ts`. Check the calculator, example text, FAQs, relevant terms and EDD answers together. Keep bidding, payment eligibility and driver bonus availability aligned with current terms.
 

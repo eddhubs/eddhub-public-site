@@ -6,7 +6,7 @@ export const legalDocuments = edition.documents.map(doc => ({
   summary: doc.summary,
   version: "Version " + edition.version,
   effectiveDate: edition.editionDate,
-  contactEmail: privacyIds.has(doc.id) ? "privacy@eddhub.co.uk" : "support@eddhub.co.uk",
+  contactEmail: privacyIds.has(doc.id) ? "privacy@eddhub.co.uk" : doc.id === "11" ? "billing@eddhub.co.uk" : "support@eddhub.co.uk",
   classification: "PUBLIC"
 }));
 export const accountDeletionResource = {
@@ -16,7 +16,7 @@ export const accountDeletionResource = {
   summary:
     "How to request deletion in Account, check completion and get help if you cannot use the app.",
   version: "Request procedure",
-  effectiveDate: "15 December 2026",
+  effectiveDate: edition.editionDate,
   contactEmail: "privacy@eddhub.co.uk",
   classification: "PUBLIC"
 } as const;
