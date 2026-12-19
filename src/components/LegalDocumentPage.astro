@@ -20,7 +20,7 @@ const { document, documentCode, contents } = Astro.props;
 
 <Section tone="white" class="legal-document-section is-visible">
   <div class="grid items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
-    <aside class="glass-panel rounded-lg p-5 lg:sticky lg:top-24" aria-label={`${document.title} contents`}>
+    <aside class="glass-panel rounded-lg p-5 lg:sticky lg:top-[calc(var(--header-height)+1rem)] lg:max-h-[calc(100dvh-var(--header-height)-2rem)] lg:overflow-auto" aria-label={`${document.title} contents`}>
       <h2 class="text-lg font-extrabold text-[#601d1d]">On this page</h2>
       <ol class="mt-4 grid gap-2 text-sm leading-5 text-[#5d4c43]">
         {contents.map(([id, label]) => (

@@ -14,6 +14,7 @@ interface Props {
 }
 
 const { title, description, path, ogImage } = Astro.props;
+const chatInHeader = path === "/contact";
 const canonical = canonicalUrl(path);
 const socialImage = canonicalUrl(ogImage ?? "/images/brand/edd-logo-full.png");
 const structuredData = {
@@ -69,12 +70,12 @@ const structuredData = {
     <a class="skip-link" href="#main-content">
       Skip to main content
     </a>
-    <Header />
+    <Header chatInHeader={chatInHeader} />
     <div id="main-content" tabindex="-1">
       <slot />
     </div>
     <Footer />
-    <AskEdd />
+    <AskEdd chatInHeader={chatInHeader} />
     <CookieChoices />
     <script>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {

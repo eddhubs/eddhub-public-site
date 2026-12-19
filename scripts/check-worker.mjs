@@ -16,16 +16,21 @@ const modules = [
   build.main,
   ...readdirSync(root, { recursive: true }).filter((f) => f.endsWith(".mjs") && f !== build.main),
 ];
+const enquiryRows = [];
+const store = "https://enquiry-storage.example.test";
 const mf = new Miniflare({
   modulesRoot: root,
   modules: modules.map((f) => ({ type: "ESModule", path: resolve(root, f) })),
   compatibilityDate: build.compatibility_date,
   compatibilityFlags: build.compatibility_flags,
-  bindings: { EDD_REVIEW_TOKEN: token },
+  bindings: { EDD_REVIEW_TOKEN: token, SUPABASE_URL: store, SUPABASE_SERVICE_ROLE_KEY: "fixture-only" },
   d1Databases: ["EDD_CHAT_DB"],
   ratelimits: { EDD_RATE: { simple: build.ratelimits[0].simple } },
-  outboundService: () => {
-    throw Error("Unexpected external request");
+  outboundService: async (request) => {
+    assert.equal(request.url, store + "/rest/v1/website_enquiries");
+    assert.equal(request.method, "POST");
+    enquiryRows.push(await request.json());
+    return new Response(null, { status: 201 });
   },
 });
 const origin = "https://example.test";
@@ -36,6 +41,24 @@ const send = (path, data, key = "") =>
     body: JSON.stringify(data),
   });
 try {
+  const fixture = {
+    name: "Website Example", email: "demo@example.test", message: "Fictional enquiry", website: "",
+    startedAt: String(Date.now() - 5000),
+  };
+  for (const enquiryType of ["general", "driver", "takeaway", "partnership"]) {
+    const res = await send("/api/website-enquiry", { ...fixture, enquiryType });
+    assert.equal(res.status, 201);
+    assert.equal((await res.json()).ok, true);
+    const row = enquiryRows.at(-1);
+    assert.equal(row.enquiry_type, enquiryType);
+    assert.equal(row.email, fixture.email);
+    assert.equal(row.message, fixture.message);
+    assert.ok(!("userAgent" in row.metadata || "referrer" in row.metadata));
+  }
+  const invalid = await send("/api/website-enquiry", { ...fixture, enquiryType: "general", message: " " });
+  assert.equal(invalid.status, 400);
+  assert.equal(enquiryRows.length, 4);
+  console.log("All four enquiry types passed through the Worker to a local stand-in for storage.");
   const db = await mf.getD1Database("EDD_CHAT_DB");
   const sql = readFileSync("migrations/0001_website_chat.sql", "utf8").replace(/^--.*$/gm, "");
   for (const stmt of sql.split(";")) if (stmt.trim()) await db.prepare(stmt.trim()).run();

@@ -8,13 +8,15 @@ const questions = [
 ];
 ---
 
-<button class="ask-edd" type="button" aria-controls="ask-panel" aria-haspopup="dialog" aria-label="Ask EDD">
-  <span class="portrait" aria-hidden="true">
-    <img src="/images/brand/edd-logo-full.png" alt="" width="1000" height="1000" />
-  </span>
-  <span>Ask EDD</span>
-  <Mark name="chat" size={20} />
-</button>
+{!Astro.props.chatInHeader && (
+  <button class="ask-edd" type="button" aria-controls="ask-panel" aria-haspopup="dialog" aria-label="Ask EDD">
+    <span class="portrait" aria-hidden="true">
+      <img src="/images/brand/edd-logo-full.png" alt="" width="1000" height="1000" />
+    </span>
+    <span>Ask EDD</span>
+    <Mark name="chat" size={20} />
+  </button>
+)}
 <dialog id="ask-panel" aria-labelledby="ask-title" aria-describedby="ask-note">
   <header>
     <span class="portrait" aria-hidden="true">

@@ -1,0 +1,68 @@
+<svg class="desk" viewBox="0 0 480 300" fill="none" aria-hidden="true" stroke="#601d1d" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="desk-dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <circle cx="1" cy="1" r="1.1" fill="#e58626" stroke="none" />
+    </pattern>
+  </defs>
+  <circle cx="219" cy="149" r="134" fill="#ffbf42" stroke="none" />
+  <path d="M87 126A134 134 0 0 1 277 28Q143 19 87 126" fill="url(#desk-dots)" stroke="none" />
+  <path d="M351 130A134 134 0 0 1 146 261Q303 268 351 130" fill="url(#desk-dots)" stroke="none" />
+  <g stroke-width="2">
+    <path fill="#fff9eb" stroke="#dc8826" d="M37 146h89q-1-13-17-12c-12-25-41-19-46 0q-21-6-26 12Z"/>
+    <path stroke="#dc8826" d="M60 154h30m-41 0h3M364 115h57m-46 8h14"/>
+    <path stroke-dasharray="5 7" d="M258 148c22-6 74-18 86-44s-22-38-32-18c-13 27 43 27 71-16"/>
+    <g class="plane">
+      <path d="M352 52 441 22 403 87 385 63Z" fill="#fff9eb" stroke-width="3.3"/>
+      <path d="m385 63 1 20 55-61Z" fill="#ffc551" stroke-width="3"/>
+      <path d="m386 83 9-10-7-7Z" fill="#ad2821"/>
+      <path d="m351 35 13-4m-26 11 5-2m12 24-17 5"/>
+    </g>
+  </g>
+  <g stroke-width="3.8">
+    <path fill="#bd7747" d="m160 87 53-22 14 35 21 12-18 5 21 63-70 18-22-79Z"/>
+    <path d="M230 131q-11 3-18-8" stroke-width="3.6"/>
+    <ellipse cx="216" cy="98" rx="3.3" ry="4.6" transform="rotate(-13 216 98)" fill="#601d1d" stroke="none"/>
+    <path fill="#b42922" d="M145 129C111 54 202 26 224 72l25 2-71 8 10 37Z"/>
+    <path d="M162 106q-17-60 32-54" stroke-width="9"/>
+    <path d="M162 106q-17-60 32-54" stroke-width="3" stroke="#fff0cc"/>
+    <path fill="#ffbf42" d="M195 105q-2-10-13-7l-13 4q-10 4-6 15l6 16q3 8 14 5l12-4q9-4 6-13Z"/>
+    <rect x="151" y="105" width="34" height="40" rx="13" fill="#ad2821" transform="rotate(-18 151 105)" />
+    <path d="M173 129q7 31 62 15" stroke-width="4.6"/>
+    <rect x="220" y="140" width="22" height="10" rx="5" fill="#601d1d" transform="rotate(-10 220 140)" />
+    <path d="M263 98l11-8m-11 18 18-3m-17 13 10 3" stroke-width="3"/>
+    <path fill="#ffb441" d="M111 244c-3-49 23-79 65-84q14 17 64-5 30 7 51 51l19 38Z"/>
+    <path fill="#bd7747" d="m240 224 15-3q8-4 15-1l19 9v15h-48Z"/>
+    <path d="M137 206q1 24 10 32t25 6h72v-19l-61-7-9-25" fill="#ffb441"/>
+    <path d="m189 219-5-1m-40 19 12-8" stroke="#dc862a" stroke-width="2.2"/>
+    <path fill="#fff9eb" d="M224 237h165v9H232q-8 0-8-9Z"/>
+    <path fill="#b42922" d="M274 239l13-60q1-9 10-9h106q9 0 6 11l-14 58Z"/>
+    <g transform="translate(344 204) skewX(-12)" stroke="#ffd172" stroke-width="3.6">
+      <path d="M-16-4q0-11 16-11T16-4M-16 2h32M-16 9q5-7 11-1t11 0q5-5 10 0M-16 15h32"/>
+    </g>
+    <path d="M61 210c-32-11-29 24 1 21" stroke-width="10"/>
+    <path d="M61 210c-32-11-29 24 1 21" stroke="#fff9eb" stroke-width="4"/>
+    <path d="M55 200h46l-3 32q-1 12-10 12H69q-10 0-11-11Z" fill="#fff9eb"/>
+    <path d="M72 220h12" stroke="#b42922" stroke-width="5"/>
+    <g class="steam" stroke-width="2.5" stroke="#c87131">
+      <path d="M75 189c-12-8 9-13-1-22m13 20q-5-4 0-11"/>
+    </g>
+    <path d="M22 246h421m9 0h11"/>
+    <path d="M69 255h331m-50 8h28M177 275h46m-84-12h-27" stroke-width="2" />
+  </g>
+</svg>
+
+<style>
+  .desk { width: 100%; height: auto; display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .plane { animation: fly-in 850ms cubic-bezier(0.2, 0.8, 0.35, 1.15) both; }
+    .steam { animation: rise 2s ease-out 2; }
+    @keyframes fly-in {
+      from { transform: translate(-25px, 26px); opacity: 0; }
+    }
+    @keyframes rise {
+      0% { transform: translateY(5px); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: translateY(-7px); opacity: 0; }
+    }
+  }
+</style>

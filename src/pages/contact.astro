@@ -1,328 +1,295 @@
 ---
-import ContactForm from "../components/ContactForm.astro";
-import Button from "../components/Button.astro";
-import PageHero from "../components/PageHero.astro";
-import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import ContactScene from "../components/ContactScene.astro";
+import Mark from "../components/Mark.astro";
 import { seo, site } from "../data/site";
 
-const basicFields = [
-  { name: "name", label: "Name", autocomplete: "name", required: true },
-  { name: "email", label: "Email", type: "email", autocomplete: "email", required: true },
-  { name: "phone", label: "Phone", type: "tel", autocomplete: "tel" },
-  { name: "subject", label: "Subject", autocomplete: "off" },
-  { name: "message", label: "Message", textarea: true, autocomplete: "off", required: true }
-] as const;
-
-const takeawayFields = [
-  { name: "name", label: "Contact name", autocomplete: "name", required: true },
-  { name: "businessName", label: "Business or takeaway name", autocomplete: "organization" },
-  { name: "email", label: "Email", type: "email", autocomplete: "email", required: true },
-  { name: "phone", label: "Phone", type: "tel", autocomplete: "tel" },
-  { name: "city", label: "Town/city", autocomplete: "address-level2" },
-  { name: "postcode", label: "Postcode or delivery area", autocomplete: "postal-code" },
-  { name: "roughUsage", label: "Expected usage or notes", autocomplete: "off" },
-  { name: "message", label: "Message", textarea: true, autocomplete: "off", required: true }
-] as const;
-
-const driverFields = [
-  { name: "name", label: "Full name", autocomplete: "name", required: true },
-  { name: "email", label: "Email", type: "email", autocomplete: "email", required: true },
-  { name: "phone", label: "Phone", type: "tel", autocomplete: "tel" },
-  { name: "city", label: "Town/city", autocomplete: "address-level2" },
-  { name: "vehicleType", label: "Vehicle type", autocomplete: "off" },
-  { name: "deliveryExperience", label: "Delivery experience", autocomplete: "off" },
-  { name: "message", label: "Message", textarea: true, autocomplete: "off", required: true }
-] as const;
-
-const partnerFields = [
-  { name: "name", label: "Name", autocomplete: "name", required: true },
-  { name: "organisationName", label: "Organisation name", autocomplete: "organization" },
-  { name: "email", label: "Email", type: "email", autocomplete: "email", required: true },
-  { name: "phone", label: "Phone", type: "tel", autocomplete: "tel" },
-  { name: "subject", label: "Subject or enquiry reason", autocomplete: "off" },
-  { name: "message", label: "Message", textarea: true, autocomplete: "off", required: true }
-] as const;
-
-const enquiryCards = [
+const topics = [
   {
-    id: "takeaway-enquiry",
-    title: "Takeaway enquiry",
-    label: "Register takeaway interest",
-    text: "For takeaway owners or managers who want to use EDD Hub for overflow delivery support.",
-    href: "#takeaway-enquiry",
-    tone: "brand"
+    type: "general",
+    label: "General",
+    icon: "chat",
+    prompt: "What would you like to know?",
+    extras: "Add a phone number or subject",
+    fields: ["phone", "subject"],
   },
   {
-    id: "driver-enquiry",
-    title: "Driver enquiry",
-    label: "Register driver interest",
-    text: "For independent drivers who want to hear about local EDD Hub rollout and driver onboarding.",
-    href: "#driver-enquiry",
-    tone: "copper"
+    type: "takeaway",
+    label: "Takeaway",
+    icon: "shop",
+    prompt: "How can we help your takeaway?",
+    extras: "Add your takeaway details",
+    fields: ["businessName", "phone", "city", "postcode", "roughUsage"],
   },
   {
-    id: "general-enquiry",
-    title: "General enquiry",
-    label: "General enquiry",
-    text: "For general questions about EDD Hub, local rollout or how the service works.",
-    href: "#general-enquiry",
-    tone: "gold"
+    type: "driver",
+    label: "Driver",
+    icon: "helmet",
+    prompt: "What would you like to ask about driving with EDD?",
+    extras: "Add your driver details",
+    fields: ["phone", "city", "vehicleType", "deliveryExperience"],
   },
   {
-    id: "partnership-enquiry",
-    title: "Partnership or media enquiry",
-    label: "Partnership or media enquiry",
-    text: "For partnerships, local press, insurance, councils, business support or other external enquiries.",
-    href: "#partnership-enquiry",
-    tone: "plum"
-  }
+    type: "partnership",
+    label: "Press & partners",
+    icon: "press",
+    prompt: "Tell us about your story or partnership idea.",
+    extras: "Add your organisation or contact details",
+    fields: ["organisationName", "phone", "subject"],
+  },
 ] as const;
-
-const toneClasses = {
-  brand: "from-[#fffaf3]/92 to-[#f6f1e8]/74",
-  copper: "from-[#fffaf3]/92 to-[#f2e0ce]/78",
-  gold: "from-[#fffaf3]/94 to-[#fff0cc]/78",
-  plum: "from-[#fffaf3]/92 to-[#efe3ea]/78"
-};
 ---
 
-<BaseLayout title={seo.contact.title} description={seo.contact.description} path={seo.contact.path}>
+<BaseLayout {...seo.contact}>
   <main>
-    <PageHero
-      title="Contact EDD Hub"
-      intro="Contact EDD Hub about takeaway support, driver opportunities, general questions or partnerships."
-    />
-
-    <Section title="Choose the right enquiry" intro="Select the option that best matches what you need." tone="white">
-      <div class="grid gap-4 md:grid-cols-2">
-        {enquiryCards.map((card) => (
-          <a
-            class:list={[
-              "enquiry-option gold-edge lift-card rounded-lg border border-[#a97c50]/22 bg-gradient-to-br p-5 shadow-[0_16px_38px_rgba(48,29,20,0.09)] transition hover:border-[#fbb040]/55 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2",
-              toneClasses[card.tone]
-            ]}
-            href={card.href}
-            data-enquiry-trigger
-            data-enquiry-target={card.id}
-            aria-controls={card.id}
-            aria-expanded="false"
-          >
-            <h2 class="text-xl font-extrabold text-[#601d1d]">{card.title}</h2>
-            <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{card.text}</p>
-            <span class="option-action premium-button mt-4 min-h-10 border border-[#601d1d] bg-[#601d1d] px-4 py-2 text-sm text-[#fffaf3]">
-              {card.label}
-            </span>
-          </a>
-        ))}
+    <div class="wrap contact-layout">
+      <div class="hello">
+        <h1>
+          Get in <em>touch.<svg aria-hidden="true" viewBox="0 0 270 20" preserveAspectRatio="none">
+            <path d="M5 12Q104 -4 264 9Q277 11 262 14Q127 8 11 18Q-5 20 5 12Z" />
+            <path d="M90 15Q188 7 253 18L153 14Z" />
+          </svg></em>
+        </h1>
+        <div class="scene-holder"><ContactScene /></div>
+        <p class="hello-copy">
+          Send our Perth team a message. We aim to reply within <strong>48 hours.</strong>
+        </p>
+        <a class="email" href={"mailto:" + site.email}>
+          <Mark name="mail" size={21} /> {site.email}
+        </a>
+        <p class="live-help">
+          <strong>On a live delivery?</strong> Use Support in the app.
+        </p>
       </div>
-    </Section>
-
-    <Section id="contact-form-area" title="Selected enquiry" intro="Choose an option above to open the matching form." tone="warm">
-      <div data-contact-placeholder class="glass-panel gold-edge rounded-lg p-5 text-sm font-bold leading-6 text-[#5d4c43]">
-        Choose an enquiry option above and the right form will open here.
-      </div>
-      <div class="grid gap-5">
-        <ContactForm id="takeaway-enquiry" enquiryType="takeaway" title="Takeaway enquiry form" intro="For takeaway owners or managers who want to use EDD Hub for overflow delivery support." fields={takeawayFields} hidden />
-        <ContactForm id="driver-enquiry" enquiryType="driver" title="Driver enquiry form" intro="For independent drivers who want to hear about local EDD Hub rollout and driver onboarding." fields={driverFields} hidden />
-        <ContactForm id="general-enquiry" enquiryType="general" title="General enquiry form" intro="For general questions about EDD Hub, local rollout or how the service works." fields={basicFields} hidden />
-        <ContactForm id="partnership-enquiry" enquiryType="partnership" title="Partnership or media enquiry form" intro="For partnerships, local press, insurance, councils, business support or other external enquiries." fields={partnerFields} hidden />
-      </div>
-    </Section>
-
-    <Section title="Direct contact" intro="You can also contact EDD Hub directly by email." tone="warm">
-      <div class="premium-card gold-edge rounded-lg p-5 text-sm font-bold leading-6 text-[#4a3731]">
-        <p>Email: <a class="text-[#601d1d] underline" href={`mailto:${site.email}`}>{site.email}</a></p>
-        <p class="mt-2">Location: Perth, Scotland</p>
-        <Button href={`mailto:${site.email}`} class="mt-5">Email EDD Hub</Button>
-      </div>
-    </Section>
+      <section class="contact-sheet" id="contact-form-area" aria-labelledby="topic-title" tabindex="-1">
+        <h2 id="topic-title">What’s it about?</h2>
+        <div class="topics" role="group" aria-labelledby="topic-title">
+          {topics.map((topic) => (
+            <button
+              type="button"
+              data-enquiry-trigger
+              aria-controls={topic.type + "-enquiry"}
+              aria-pressed={topic.type === "general"}
+            >
+              <Mark name={topic.icon} size={18} />
+              {topic.label}
+            </button>
+          ))}
+        </div>
+        {topics.map((topic) => <ContactForm {...topic} />)}
+        <noscript>
+          <p>To send a message without JavaScript, email <a href={"mailto:" + site.email}>{site.email}</a>.</p>
+          <style is:inline>
+            .contact-sheet :is(.topics, form) { display: none; }
+          </style>
+        </noscript>
+      </section>
+    </div>
+    <div class="checkers" aria-hidden="true"></div>
   </main>
-
-  <style>
-    .enquiry-option[aria-expanded="true"] {
-      border-color: #601d1d;
-      background: linear-gradient(135deg, rgba(255, 250, 243, 0.96), rgba(255, 240, 204, 0.84));
-      box-shadow: 0 18px 42px rgba(96, 29, 29, 0.14);
-      transform: translateY(-2px);
-    }
-
-    .enquiry-option[aria-expanded="true"] .option-action {
-      border-color: #fbb040;
-      background: #fbb040;
-      color: #601d1d;
-    }
-
-    [data-form-status][data-tone="success"] {
-      border-color: rgba(169, 111, 64, 0.3);
-      background: #fff0cc;
-      color: #5b331c;
-    }
-
-    [data-form-status][data-tone="error"] {
-      border-color: rgba(170, 39, 39, 0.2);
-      background: #fff4ee;
-      color: #7a1c1c;
-    }
-  </style>
-
-  <script>
-    type EnquiryOptions = { updateHash?: boolean; scroll?: boolean };
-    type EnquiryType = "takeaway" | "driver" | "general" | "partnership";
-
-    const enquiryIds = ["takeaway-enquiry", "driver-enquiry", "general-enquiry", "partnership-enquiry"];
-    const triggers = Array.from(document.querySelectorAll<HTMLElement>("[data-enquiry-trigger]"));
-    const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-enquiry-panel]"));
-    const placeholder = document.querySelector<HTMLElement>("[data-contact-placeholder]");
-    const contactForms = Array.from(document.querySelectorAll<HTMLFormElement>("[data-contact-form]"));
-    const successMessages: Record<EnquiryType, string> = {
-      takeaway: "Thanks. Your takeaway interest has been received. We'll review it and get back to you.",
-      driver: "Thanks. Your driver interest has been received. We'll review it and get back to you.",
-      general: "Thanks. Your enquiry has been received.",
-      partnership: "Thanks. Your partnership/media enquiry has been received."
-    };
-
-    function openEnquiry(id: string | null, options: EnquiryOptions = {}) {
-      const selectedId = typeof id === "string" && enquiryIds.includes(id) ? id : "";
-
-      triggers.forEach((trigger) => {
-        const isSelected = trigger.getAttribute("data-enquiry-target") === selectedId;
-        trigger.setAttribute("aria-expanded", String(isSelected));
-      });
-
-      panels.forEach((panel) => {
-        panel.toggleAttribute("hidden", panel.id !== selectedId);
-      });
-
-      if (placeholder) {
-        placeholder.toggleAttribute("hidden", Boolean(selectedId));
-      }
-
-      if (!selectedId) {
-        return;
-      }
-
-      if (options.updateHash && window.location.hash !== `#${selectedId}`) {
-        history.pushState(null, "", `#${selectedId}`);
-      }
-
-      const selectedPanel = document.getElementById(selectedId);
-
-      if (options.scroll && selectedPanel) {
-        window.requestAnimationFrame(() => {
-          selectedPanel.scrollIntoView({ block: "start", behavior: "auto" });
-          selectedPanel.focus({ preventScroll: true });
-        });
-      }
-    }
-
-    function openFromHash(shouldScroll = false) {
-      const id = window.location.hash.slice(1);
-      openEnquiry(id, { scroll: shouldScroll });
-    }
-
-    triggers.forEach((trigger) => {
-      trigger.addEventListener("click", (event) => {
-        event.preventDefault();
-        openEnquiry(trigger.getAttribute("data-enquiry-target"), { updateHash: true, scroll: true });
-      });
-    });
-
-    function statusForForm(form: HTMLFormElement) {
-      return form.querySelector<HTMLElement>("[data-form-status]");
-    }
-
-    function submitButtonForForm(form: HTMLFormElement) {
-      return form.querySelector<HTMLButtonElement>("button[type='submit']");
-    }
-
-    function setFormStatus(form: HTMLFormElement, message: string, tone: "default" | "error" | "success" = "default") {
-      const status = statusForForm(form);
-
-      if (!status) {
-        return;
-      }
-
-      status.textContent = message;
-      status.dataset.tone = tone;
-    }
-
-    function formPayload(form: HTMLFormElement) {
-      const data = new FormData(form);
-      return Object.fromEntries(data.entries());
-    }
-
-    function resetStartedAt(form: HTMLFormElement) {
-      const startedAt = form.querySelector<HTMLInputElement>("[data-started-at]");
-
-      if (startedAt) {
-        startedAt.value = String(Date.now());
-      }
-    }
-
-    contactForms.forEach((form) => {
-      resetStartedAt(form);
-
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-
-        const submitButton = submitButtonForForm(form);
-        const enquiryType = form.dataset.enquiryType as EnquiryType | undefined;
-
-        if (!form.reportValidity()) {
-          setFormStatus(form, "Please complete the required fields before sending.", "error");
-          return;
-        }
-
-        if (!enquiryType || !(enquiryType in successMessages)) {
-          setFormStatus(form, "Please choose an enquiry type and try again.", "error");
-          return;
-        }
-
-        if (submitButton) {
-          submitButton.disabled = true;
-          submitButton.textContent = "Sending...";
-        }
-
-        setFormStatus(form, "Sending your enquiry...", "default");
-
-        try {
-          const response = await fetch("/api/website-enquiry", {
-            body: JSON.stringify(formPayload(form)),
-            headers: {
-              "Content-Type": "application/json"
-            },
-            method: "POST"
-          });
-          const result = await response.json().catch(() => ({}));
-
-          if (!response.ok || result?.ok !== true) {
-            throw new Error(
-              typeof result?.message === "string"
-                ? result.message
-                : "Your enquiry could not be sent. Please try again."
-            );
-          }
-
-          form.reset();
-          resetStartedAt(form);
-          setFormStatus(form, successMessages[enquiryType], "success");
-        } catch (error) {
-          const errorMessage =
-            error instanceof Error
-              ? error.message
-              : "Your enquiry could not be sent. Please try again.";
-          setFormStatus(form, errorMessage, "error");
-        } finally {
-          if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.textContent = submitButton.dataset.submitLabel ?? "Send enquiry";
-          }
-        }
-      });
-    });
-
-    window.addEventListener("hashchange", () => openFromHash(true));
-    openFromHash(Boolean(window.location.hash));
-  </script>
 </BaseLayout>
+
+<script>
+  const sheet = document.querySelector<HTMLElement>(".contact-sheet")!;
+  const triggers = sheet.querySelectorAll<HTMLButtonElement>("[data-enquiry-trigger]");
+  const panels = sheet.querySelectorAll<HTMLFormElement>("[data-contact-form]");
+
+  function selectTopic(id: string) {
+    for (const trigger of triggers)
+      trigger.setAttribute("aria-pressed", String(trigger.getAttribute("aria-controls") === id));
+    for (const panel of panels) panel.hidden = panel.id !== id;
+  }
+
+  function followLink() {
+    const hash = location.hash.slice(1);
+    const target = Array.from(panels).find((panel) => panel.id === hash);
+    if (!hash) selectTopic("general-enquiry");
+    if (!target) return;
+    selectTopic(target.id);
+    // An enquiry link should show the topic controls too, even on a short screen.
+    requestAnimationFrame(() => {
+      sheet.scrollIntoView({ block: "start", behavior: "instant" });
+      sheet.focus({ preventScroll: true });
+    });
+  }
+
+  for (const trigger of triggers) {
+    trigger.addEventListener("click", () => {
+      const id = trigger.getAttribute("aria-controls")!;
+      selectTopic(id);
+      if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+    });
+  }
+  window.addEventListener("hashchange", followLink);
+  followLink();
+</script>
+
+<style>
+  .contact-layout {
+    max-width: 1170px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    align-items: start;
+    gap: clamp(32px, 6vw, 104px);
+    padding-block: clamp(28px, 3vw, 60px) clamp(64px, 6vw, 108px);
+  }
+  .hello {
+    display: grid;
+    grid-template-areas: "title" "copy" "email" "scene" "live";
+    justify-items: start;
+    padding-block-start: 12px;
+  }
+  h1 {
+    grid-area: title;
+    font-size: clamp(3rem, 5.6vw, 5.1rem);
+    line-height: 0.99;
+  }
+  h1 em {
+    position: relative;
+    white-space: nowrap;
+    color: var(--red);
+    font-style: normal;
+  }
+  h1 svg {
+    position: absolute;
+    width: 103%;
+    height: 0.23em;
+    left: -1%;
+    bottom: -0.05em;
+    fill: var(--gold);
+  }
+  .hello-copy {
+    grid-area: copy;
+    margin: 26px 0 7px;
+    max-width: 23em;
+    font-size: clamp(1rem, 1.35vw, 1.19rem);
+  }
+  .email {
+    grid-area: email;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    color: var(--red);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  .email:hover { color: var(--ink); }
+  .scene-holder {
+    grid-area: scene;
+    width: min(100%, 410px);
+    margin: 20px 0 14px;
+  }
+  .live-help {
+    grid-area: live;
+    border-left: 4px solid var(--gold);
+    padding-left: 12px;
+    font-size: 0.96rem;
+  }
+  .contact-sheet {
+    min-width: 0;
+    position: relative;
+    background: white;
+    padding: clamp(24px, 2.5vw, 36px);
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--ink);
+    border: 2px solid var(--ink);
+  }
+  .contact-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0 13px auto;
+    height: 8px;
+    border-radius: 12px 12px 0 0;
+    background: repeating-linear-gradient(-55deg, transparent 0 9px, var(--red) 9px 21px, transparent 21px 30px, var(--gold) 30px 42px);
+  }
+  h2 {
+    font-size: clamp(1.5rem, 2vw, 1.9rem);
+    margin: 4px 0 16px;
+  }
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 23px;
+  }
+  .topics button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1.5px solid #967d6b;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-weight: 750;
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+  }
+  .topics button:hover { background: #ffefcb; }
+  .topics button[aria-pressed="true"] {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  .topics button[aria-pressed="true"] :global(svg) { color: var(--gold); }
+  @media (min-width: 861px) and (max-width: 1199px), (max-width: 625px) {
+    .topics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .topics button { padding-inline: 6px; }
+  }
+  @media (min-width: 861px) and (max-height: 830px) {
+    .contact-layout { padding-top: 22px; }
+    .contact-sheet { padding-block: 24px; }
+    .topics { margin-bottom: 15px; }
+    .scene-holder { max-width: 370px; margin-block: 10px; }
+    h1 { font-size: min(5.5vw, 4.7rem); }
+  }
+  @media (max-width: 860px) {
+    .contact-layout {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 640px;
+      gap: 22px;
+      padding-block: 20px 52px;
+    }
+    .hello {
+      padding: 0;
+      grid-template-areas: "title scene" "copy scene" "email scene" "live live";
+      grid-template-columns: 1fr 36%;
+      align-items: center;
+      gap: 0 6px;
+    }
+    h1 { font-size: clamp(3rem, 8vw, 4.2rem); }
+    .scene-holder { width: 100%; margin: 0; }
+    .hello-copy { margin: 19px 0 1px; }
+    .email { font-size: 1rem; }
+    .live-help { margin-top: 6px; }
+    .contact-sheet { padding: 23px 20px 22px; box-shadow: 4px 4px 0 var(--ink); }
+  }
+  @media (max-width: 550px) {
+    .hello {
+      grid-template-areas: "title scene" "copy copy" "email email" "live live";
+      grid-template-columns: 1fr 47%;
+    }
+    h1 { font-size: clamp(2.65rem, 12.4vw, 3.8rem); }
+    h1 em { display: block; width: max-content; }
+    .hello-copy { margin: 12px 0 0; max-width: none; }
+    .live-help { margin-top: 3px; font-size: 0.9rem; }
+    .contact-sheet { padding-inline: 16px; border-radius: 19px; }
+    .topics { margin-bottom: 17px; }
+    .topics button { font-size: 0.85rem; }
+    h2 { margin-bottom: 12px; }
+  }
+  @media (max-width: 375px) {
+    .topics button { font-size: 0.8rem; gap: 4px; }
+    .topics button :global(svg) { display: none; }
+    .contact-sheet { padding-inline: 12px; }
+  }
+</style>

@@ -5,52 +5,69 @@ const links = [...navLinks.slice(0, 4), { href: "/faqs", label: "FAQs" }];
 const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
-<div class="bonus-bar">
-  <a href="/perth-driver-launch-bonus/">
-    <Mark name="gift" size={18} />
-    <strong>£50 Perth driver bonus</strong>
-    <span>First 20 to qualify · 10 eligible runs</span>
-    <b>
-      See the deal <Mark name="arrow" size={17} />
-    </b>
-  </a>
-  <a href="/perth-driver-launch-bonus/terms/">Terms</a>
-</div>
-<header class="mast">
-  <div class="wrap mast-row">
-    <a href="/" class="wordmark" aria-label="EDD Hub home">
-      <img src="/images/brand/edd-logo-text.png" alt="EDD Hub" width="800" height="400" />
+<header class="site-head">
+  <div class="bonus-bar">
+    <a href="/perth-driver-launch-bonus/">
+      <Mark name="gift" size={18} />
+      <strong>£50 Perth driver bonus</strong>
+      <span>First 20 to qualify · 10 eligible runs</span>
+      <b>
+        See the deal <Mark name="arrow" size={17} />
+      </b>
     </a>
-    <nav aria-label="Main" class="main-nav">
-      {links.map((link) => (
-        <a href={link.href + "/"} aria-current={here === link.href ? "page" : undefined}>
+    <a href="/perth-driver-launch-bonus/terms/">Terms</a>
+  </div>
+  <div class="mast">
+    <div class="wrap mast-row">
+      <a href="/" class="wordmark" aria-label="EDD Hub home">
+        <img src="/images/brand/edd-logo-text.png" alt="EDD Hub" width="800" height="400" />
+      </a>
+      <nav aria-label="Main" class="main-nav">
+        {links.map((link) => (
+          <a href={link.href + "/"} aria-current={here === link.href ? "page" : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <div class="head-actions">
+        {Astro.props.chatInHeader ? (
+          <button class="pill red compact ask-edd" type="button" aria-controls="ask-panel" aria-haspopup="dialog">
+            Ask EDD <Mark name="chat" size={18} />
+          </button>
+        ) : (
+          <a class="pill red compact" href="/contact/">
+            Get in touch <Mark name="up" size={17} />
+          </a>
+        )}
+        <button type="button" id="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+          <Mark name="menu" />
+          <Mark name="close" />
+        </button>
+      </div>
+    </div>
+    <nav id="menu" aria-label="Mobile" hidden>
+      {[...links, navLinks[4], navLinks[5], { href: "/contact", label: "Enquiries" }].map((link) => (
+        <a href={link.href === "/contact" && here === "/contact" ? "#contact-form-area" : link.href + "/"} aria-current={here === link.href ? "page" : undefined}>
           {link.label}
+          <Mark name="arrow" />
         </a>
       ))}
-    </nav>
-    <div class="head-actions">
-      <a class="pill red compact" href="/contact/">
-        Get in touch <Mark name="up" size={17} />
-      </a>
-      <button type="button" id="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Open menu">
-        <Mark name="menu" />
-        <Mark name="close" />
+      <button type="button" id="menu-chat">
+        Ask EDD <Mark name="chat" />
       </button>
-    </div>
+    </nav>
   </div>
-  <nav id="menu" aria-label="Mobile" hidden>
-    {[...links, navLinks[4], navLinks[5], { href: "/contact", label: "Enquiries" }].map((link) => (
-      <a href={link.href + "/"}>
-        {link.label}
-        <Mark name="arrow" />
-      </a>
-    ))}
-    <button type="button" id="menu-chat">
-      Ask EDD <Mark name="chat" />
-    </button>
-  </nav>
 </header>
 <script>
+  // Reserve the actual height of both rows for anchors, focus and the mobile menu.
+  const head = document.querySelector<HTMLElement>(".site-head")!;
+  function measureHeader() {
+    document.documentElement.style.setProperty("--header-height", head.offsetHeight + "px");
+  }
+  measureHeader();
+  if (typeof ResizeObserver === "function") new ResizeObserver(measureHeader).observe(head);
+  else window.addEventListener("resize", measureHeader);
+
   const menu = document.querySelector<HTMLElement>("#menu")!;
   const toggle = document.querySelector<HTMLButtonElement>("#menu-btn")!;
   function setMenu(open: boolean) {
@@ -62,6 +79,9 @@ const here = Astro.url.pathname.replace(/\/$/, "");
     setMenu(false);
     document.querySelector<HTMLButtonElement>(".ask-edd")!.click();
   };
+  menu.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) setMenu(false);
+  });
   toggle.onclick = () => setMenu(Boolean(menu.hidden));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !menu.hidden) {

@@ -267,6 +267,102 @@ try {
   await page.locator("#general-enquiry").waitFor({ state: "visible" });
   await audit(page, "enquiry selected");
   assert.equal(await page.locator("#general-enquiry textarea").inputValue(), "");
+  // A shared link must expose its topic, including the selector above the form.
+  const belowHeader = async (selector) => {
+    await page.waitForFunction((selector) => {
+      const bar = document.querySelector(".site-head").getBoundingClientRect();
+      const target = document.querySelector(selector)?.getBoundingClientRect();
+      return bar.top === 0 && target && target.top >= bar.bottom - 1 && target.top < innerHeight;
+    }, selector);
+  };
+  await belowHeader("#topic-title");
+  await goto("/contact/");
+  assert.equal(await page.locator("[data-contact-form]:visible").count(), 1);
+  assert.ok(await page.locator("#general-enquiry").isVisible());
+  await shot("contact-phone");
+  await click(".site-head .ask-edd");
+  await page.locator("#ask-panel").waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator("#ask-panel").waitFor({state:"hidden"});
+  const topic = (type) => '[data-enquiry-trigger][aria-controls="' + type + '-enquiry"]';
+  await page.locator("#general-enquiry textarea").fill("Fictional draft for the team");
+  await click(topic("driver"));
+  assert.equal(await page.locator("#driver-enquiry textarea").inputValue(), "");
+  await click(topic("general"));
+  assert.equal(await page.locator("#general-enquiry textarea").inputValue(), "Fictional draft for the team");
+  await page.goBack();
+  await page.locator("#driver-enquiry").waitFor();
+  await page.goForward();
+  await page.locator("#general-enquiry").waitFor();
+  await belowHeader("#topic-title");
+
+  // Intercept all sends locally. The first attempt checks preservation of a failed draft.
+  const submitted = [];
+  await page.route(base + "/api/website-enquiry", async (route) => {
+    submitted.push(route.request().postDataJSON());
+    await route.fulfill({ json: { ok: submitted.length > 1 } });
+  });
+  for (const [type, extra] of Object.entries({
+    takeaway: "businessName", driver: "vehicleType", partnership: "organisationName", general: "subject",
+  })) {
+    await goto("/contact/#" + type + "-enquiry");
+    const form = page.locator("#" + type + "-enquiry");
+    await form.waitFor();
+    await belowHeader("#topic-title");
+    assert.equal(await page.locator(topic(type)).getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("[data-contact-form]:visible").count(), 1);
+    assert.equal(await form.locator("[required]").count(), 3);
+    const send = form.locator("button[type=submit]");
+    const before = submitted.length;
+    await send.click();
+    assert.equal(submitted.length, before);
+    await form.locator("[name=name]").fill("Website Example");
+    await form.locator("[name=email]").fill("fiction@example.test");
+    await form.locator("textarea").fill("Example question about " + type);
+    await form.locator("summary").click();
+    await form.locator("[name=" + extra + "]").fill("Example");
+    await page.waitForFunction(() => {
+      const field = document.activeElement.getBoundingClientRect();
+      const header = document.querySelector(".site-head").getBoundingClientRect();
+      return field.top >= header.bottom + 6 && field.bottom <= innerHeight - 6;
+    });
+    await audit(page, "contact " + type + " optional fields");
+    await send.click();
+    if (!before) {
+      await form.locator('[data-tone="error"]').waitFor();
+      assert.equal(await form.locator("textarea").inputValue(), "Example question about " + type);
+      assert.ok(await form.locator("[data-fallback] a").isVisible());
+      await send.click();
+    }
+    await form.locator('[data-tone="success"]').waitFor();
+    const post = submitted.at(-1);
+    assert.equal(post.enquiryType, type);
+    assert.equal(post[extra], "Example");
+    assert.equal(post.website, "");
+    assert.ok(Number(post.startedAt) > 0);
+    assert.equal(post.message, "Example question about " + type);
+    await form.locator(".again").click();
+    assert.equal(await form.locator("textarea").inputValue(), "");
+    assert.equal(await form.locator("[name=email]").inputValue(), "");
+  }
+  assert.equal(submitted.length, 5);
+  await page.unroute(base + "/api/website-enquiry");
+
+  for (const [width, height] of [[320, 640], [736, 375], [1440, 900]]) {
+    await page.setViewportSize({width, height});
+    await goto("/legal/privacy-notice/#website-enquiries");
+    await belowHeader("#website-enquiries");
+    assert.equal(await page.locator(".bonus-bar").evaluate((el) => el.getBoundingClientRect().top), 0);
+    assert.ok(await page.evaluate(() => scrollY > 0));
+    if (width < 980) {
+      await click("#menu-btn");
+      await page.locator("#menu-chat").scrollIntoViewIfNeeded();
+      await belowHeader("#menu-chat");
+      await page.keyboard.press("Escape");
+      assert.ok(await page.locator("#menu").isHidden());
+    }
+  }
+  await page.setViewportSize({width: 390, height: 844});
   const denied = await fetch(base + "/api/edd-review", {
     method: "POST",
     headers: { origin: base, "Content-Type": "application/json" },
@@ -303,7 +399,7 @@ try {
       if (overflow > 1) report.errors.push(path + " " + width + " overflow by " + overflow);
     }
     if (
-      ["/", "/for-drivers/", "/for-takeaways/", "/pricing/", "/perth-driver-launch-bonus/"].includes(path)
+      ["/", "/contact/", "/for-drivers/", "/for-takeaways/", "/pricing/", "/perth-driver-launch-bonus/"].includes(path)
     )
       await shot(path === "/" ? "home-desktop" : path.split("/")[1] + "-desktop");
     if (path === "/")

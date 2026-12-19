@@ -1,81 +1,287 @@
 ---
-interface Field {
-  name: string;
-  label: string;
-  type?: "text" | "email" | "tel";
-  textarea?: boolean;
-  autocomplete?: string;
-  required?: boolean;
-}
+import Mark from "./Mark.astro";
+import { site } from "../data/site";
 
+const extras = {
+  phone: { label: "Phone", autocomplete: "tel", limit: 50 },
+  subject: { label: "Subject", autocomplete: "off", limit: 180 },
+  businessName: { label: "Takeaway name", autocomplete: "organization", limit: 160 },
+  organisationName: { label: "Organisation", autocomplete: "organization", limit: 160 },
+  city: { label: "Town or city", autocomplete: "address-level2", limit: 120 },
+  postcode: { label: "Postcode or area", autocomplete: "postal-code", limit: 40 },
+  roughUsage: { label: "How often might you need a driver?", autocomplete: "off", limit: 500 },
+  vehicleType: { label: "Vehicle type", autocomplete: "off", limit: 120 },
+  deliveryExperience: { label: "Delivery experience", autocomplete: "off", limit: 500 },
+};
 interface Props {
-  id: string;
-  enquiryType: "takeaway" | "driver" | "general" | "partnership";
-  title: string;
-  intro: string;
-  fields: readonly Field[];
-  hidden?: boolean;
+  type: "takeaway" | "driver" | "general" | "partnership";
+  label: string;
+  prompt: string;
+  fields: readonly (keyof typeof extras)[];
+  extras: string;
 }
 
-const { id, enquiryType, title, intro, fields, hidden = false } = Astro.props;
-const headingId = `${id}-heading`;
-const noteId = `${id}-status`;
-const fallbackId = `${id}-fallback`;
+const { type, label, prompt, fields, extras: summary } = Astro.props;
+const id = type + "-enquiry";
 ---
 
 <form
   id={id}
-  class="glass-panel gold-edge scroll-mt-24 rounded-lg p-5"
-  aria-describedby={`${noteId} ${fallbackId}`}
-  aria-labelledby={headingId}
+  aria-label={label + " enquiry"}
   data-enquiry-panel
   data-contact-form
-  data-enquiry-type={enquiryType}
-  hidden={hidden}
+  data-enquiry-type={type}
+  hidden={type !== "general"}
   method="post"
-  novalidate
-  tabindex="-1"
+  action="/api/website-enquiry"
 >
-  <input name="enquiryType" type="hidden" value={enquiryType} />
+  <input name="enquiryType" type="hidden" value={type} />
   <input data-started-at name="startedAt" type="hidden" value="" />
-  <label class="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+  <label class="sr-only" aria-hidden="true">
     Leave this field empty
     <input autocomplete="off" name="website" tabindex="-1" type="text" />
   </label>
-  <h2 id={headingId} class="text-xl font-extrabold text-[#601d1d]">{title}</h2>
-  <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{intro}</p>
-  <div class="mt-5 grid gap-4 sm:grid-cols-2">
-    {
-      fields.map((field) => (
-        <label class:list={["grid gap-2 text-sm font-bold text-[#4a3731]", field.textarea ? "sm:col-span-2" : ""]}>
-          <span>{field.label}</span>
-          {field.textarea ? (
-            <textarea autocomplete={field.autocomplete} class="min-h-24 rounded-lg border border-[#a97c50]/25 bg-white/92 px-3 py-3 text-base text-[#171717] shadow-[inset_0_1px_3px_rgba(48,29,20,0.05)] outline-none transition focus:border-[#601d1d] focus:ring-2 focus:ring-[#fbb040]/35 md:min-h-20" name={field.name} required={field.required}></textarea>
-          ) : (
-            <input autocomplete={field.autocomplete} class="min-h-11 rounded-lg border border-[#a97c50]/25 bg-white/92 px-3 py-2 text-base text-[#171717] shadow-[inset_0_1px_3px_rgba(48,29,20,0.05)] outline-none transition focus:border-[#601d1d] focus:ring-2 focus:ring-[#fbb040]/35" name={field.name} required={field.required} type={field.type ?? "text"} />
-          )}
-        </label>
-      ))
-    }
-  </div>
-  <p class="mt-4 text-xs leading-5 text-[#6e5a4f]">
-    We use these details to reply. Leave out payment details, private documents and customer information.
-    <a class="font-extrabold text-[#601d1d] underline" href="/legal/privacy-notice/#website-enquiries"> Privacy notice</a>
-  </p>
-  <div class="contact-form-actions glow-card mt-6 rounded-lg p-4 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-x-4">
-    <p id={noteId} class="rounded-lg border border-[#a97c50]/18 bg-[#fffaf3]/88 px-3 py-2 text-xs font-bold leading-5 text-[#5d4c43]" data-form-status role="status">
-      Complete the form and send your enquiry to EDD Hub.
-    </p>
-    <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-0">
-      <button class="premium-button min-h-12 w-full border border-[#7a2a25] bg-[linear-gradient(135deg,#7a2424,#601d1d_48%,#3b1014)] px-5 py-3 text-center text-sm text-[#fffaf3] shadow-[0_14px_28px_rgba(96,29,29,0.28),inset_0_1px_0_rgba(255,255,255,0.18)] hover:shadow-[0_18px_34px_rgba(96,29,29,0.34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto sm:min-w-36" data-submit-label="Send enquiry" type="submit">
-        Send enquiry
-      </button>
-      <a class="premium-button min-h-12 w-full border border-[#601d1d]/20 bg-white/84 px-5 py-3 text-center text-sm text-[#601d1d] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] hover:border-[#601d1d]/45 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fbb040] focus-visible:ring-offset-2 sm:w-auto" href="mailto:info@eddhub.co.uk">
-        Email EDD Hub instead
-      </a>
+
+  <div data-fields>
+    <div class="pair">
+      <label>
+        Your name
+        <input name="name" autocomplete="name" maxlength="160" required />
+      </label>
+      <label>
+        Email address
+        <input name="email" autocomplete="email" type="email" maxlength="254" required />
+      </label>
     </div>
-    <p id={fallbackId} class="mt-3 text-xs font-bold leading-5 text-[#6e5a4f] md:col-span-2">
-      If the form does not send, email us at <a class="text-[#601d1d] underline" href="mailto:info@eddhub.co.uk">info@eddhub.co.uk</a>.
+    <label>
+      Message
+      <textarea name="message" autocomplete="off" rows="4" placeholder={prompt} maxlength="4000" required></textarea>
+    </label>
+    <details>
+      <summary>
+        <span>{summary} <small>(optional)</small></span>
+      </summary>
+      <div class="pair">
+        {fields.map((field) => (
+          <label class:list={{ wide: field === "roughUsage" }}>
+            {extras[field].label}
+            <input
+              name={field}
+              type={field === "phone" ? "tel" : "text"}
+              autocomplete={extras[field].autocomplete}
+              maxlength={extras[field].limit}
+            />
+          </label>
+        ))}
+      </div>
+    </details>
+
+    <p class="privacy">
+      We use your details to reply. Leave out payment details, private documents and customer information.{" "}
+      <a href="/legal/privacy-notice/#website-enquiries">Privacy notice</a>
     </p>
   </div>
+  <div role="status" aria-live="polite" aria-atomic="true" data-form-status tabindex="-1"></div>
+  <p data-fallback hidden>
+    You can also email <a href={"mailto:" + site.email}>{site.email}</a>.
+  </p>
+  <button class="pill red send" type="submit">
+    <span>Send message</span>
+    <Mark name="send" size={20} />
+  </button>
+  <button class="pill outline again" type="button" hidden>Write another message</button>
+  {(type === "driver" || type === "takeaway") && (
+    <p class="register">
+      Ready to join?{" "}
+      <a href={"https://eddhub.app/" + type + "/register"}>
+        {type === "driver" ? "Apply to drive" : "Register a takeaway"} <Mark name="up" size={15} />
+      </a>
+    </p>
+  )}
 </form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>("[data-contact-form]")) {
+    const start = form.querySelector<HTMLInputElement>("[data-started-at]")!;
+    const send = form.querySelector<HTMLButtonElement>(".send")!;
+    const caption = send.querySelector("span")!;
+    const again = form.querySelector<HTMLButtonElement>(".again")!;
+    const status = form.querySelector<HTMLElement>("[data-form-status]")!;
+    const fallback = form.querySelector<HTMLElement>("[data-fallback]")!;
+    const fields = form.querySelector<HTMLElement>("[data-fields]")!;
+    const details = form.querySelector("details")!;
+    const name = form.querySelector<HTMLInputElement>("[name=name]")!;
+    const message = form.querySelector<HTMLTextAreaElement>("textarea")!;
+    start.value = String(Date.now());
+
+    // Native caret scrolling can stop with part of the input behind a viewport edge.
+    fields.addEventListener("focusin", ({ target }) => {
+      if (!(target instanceof HTMLElement) || !target.matches("input, textarea, summary")) return;
+      requestAnimationFrame(() => {
+        if (target === document.activeElement)
+          target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+      });
+    });
+
+    for (const field of [name, message])
+      field.addEventListener("input", () => field.setCustomValidity(""));
+
+    again.addEventListener("click", () => {
+      status.textContent = "";
+      delete status.dataset.tone;
+      again.hidden = true;
+      send.hidden = fields.hidden = false;
+      start.value = String(Date.now());
+      name.focus();
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (send.disabled || send.hidden) return;
+      if (!name.value.trim()) name.setCustomValidity("Enter your name.");
+      if (!message.value.trim()) message.setCustomValidity("Add a message.");
+      if (!form.reportValidity()) return;
+
+      const body = JSON.stringify(Object.fromEntries(new FormData(form)));
+      send.disabled = true;
+      caption.textContent = "Sending…";
+      status.textContent = "";
+      fallback.hidden = true;
+      // Keep the visible draft identical to what was submitted until the request completes.
+      const inputs = fields.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea");
+      for (const field of inputs) field.readOnly = true;
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+          signal: AbortSignal.timeout(20000),
+        });
+        const result = await response.json().catch(() => null);
+        if (!response.ok || result?.ok !== true) {
+          status.dataset.tone = "error";
+          status.textContent = response.status === 400 && typeof result?.message === "string"
+            ? result.message
+            : "We couldn’t send your message. Please try again.";
+          fallback.hidden = false;
+        } else {
+          form.reset();
+          details.open = false;
+          send.hidden = fields.hidden = true;
+          again.hidden = false;
+          status.dataset.tone = "success";
+          status.textContent = "Thanks, we’ve got your message. We aim to reply by email within 48 hours.";
+        }
+      } catch {
+        status.dataset.tone = "error";
+        status.textContent = "We couldn’t confirm your message went through. Check your connection and try again.";
+        fallback.hidden = false;
+      } finally {
+        for (const field of inputs) field.readOnly = false;
+        send.disabled = false;
+        caption.textContent = "Send message";
+        if (!form.hidden && (form.contains(document.activeElement) || document.activeElement === document.body))
+          status.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .wide { grid-column: 1 / -1; }
+  [data-fields] > label { margin-top: 16px; }
+  label {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    font-weight: 800;
+    font-size: 0.94rem;
+  }
+  /* Show the label and focus ring as the browser scrolls between fields. */
+  input, textarea, summary, button, [data-form-status] {
+    scroll-margin-block: 2.25rem;
+  }
+  input, textarea {
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    background: var(--paper);
+    border: 1.5px solid #a28d78;
+    border-radius: 12px;
+    padding: 11px 13px;
+    line-height: 1.45;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  textarea { resize: vertical; min-height: 100px; }
+  textarea::placeholder { color: #765c50; }
+  :is(input, textarea):focus { background: white; }
+  details { margin: 8px 0 12px; }
+  details .pair { padding: 6px 0 10px; }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--red);
+    font-size: 0.91rem;
+    font-weight: 800;
+    padding-block: 8px;
+    min-height: 44px;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "+";
+    font: 750 1.4rem/1 var(--display);
+  }
+  details[open] summary::before { content: "−"; }
+  small { font-weight: 600; color: #644b41; font-size: 0.83rem; }
+  summary:hover span, a { text-decoration: underline; text-underline-offset: 3px; }
+  a { color: var(--red); font-weight: 800; }
+  .privacy {
+    border-top: 1px dashed #c5ac91;
+    padding-top: 15px;
+    font-size: 0.84rem;
+    color: #5e483e;
+  }
+  .send, .again {
+    margin-top: 19px;
+    width: 100%;
+    min-height: 52px;
+  }
+  .send:disabled { cursor: wait; opacity: 0.75; }
+  [data-form-status]:not(:empty) {
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+    background: #fff5ef;
+    color: #92201b;
+    font-weight: 700;
+  }
+  [data-form-status][data-tone="success"] { background: #dcf6e6; color: #114831; }
+  [data-fallback], .register { margin-top: 14px; font-size: 0.93rem; text-align: center; }
+  .register a { display: inline-flex; align-items: center; gap: 3px; }
+  @media (min-width: 861px) and (max-height: 830px) {
+    textarea { height: 102px; }
+    details { margin-block: 4px 8px; }
+  }
+  @media (max-width: 550px) {
+    .pair { grid-template-columns: 1fr; gap: 12px; }
+    [data-fields] > label { margin-top: 12px; }
+    label { gap: 4px; font-size: 0.91rem; }
+    textarea { height: 110px; }
+    summary { font-size: 0.86rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    form:not([hidden]), details[open] .pair {
+      animation: show-form 180ms ease-out;
+    }
+    @keyframes show-form { from { opacity: 0; transform: translateY(4px); } }
+  }
+</style>

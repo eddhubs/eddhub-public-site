@@ -105,7 +105,7 @@ export const seo = {
   contact: {
     title: "Contact EDD Hub",
     description:
-      "Contact EDD Hub to register interest as a takeaway or independent driver, or ask about local rollout plans.",
+      "Send a question to the EDD Hub team in Perth about driving, your takeaway, a partnership or a press enquiry.",
     path: "/contact"
   },
   legal: {
