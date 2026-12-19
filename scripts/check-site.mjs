@@ -138,7 +138,12 @@ try {
   assert.equal(await page.evaluate(() => localStorage.getItem("eddhub.figures.v1")), null);
   await goto("/for-takeaways/");
   assert.equal(await page.locator('a[href*="/login"]').count(), 0);
-  await click("[data-sample]");
+  const counter = page.locator(".counter");
+  const shop = counter.locator("summary");
+  assert.ok(!(await counter.evaluate((node) => node.open)));
+  assert.ok(await page.locator("[data-practice-trigger]").isVisible());
+  await shop.focus();
+  await page.keyboard.press("Enter");
   await page.locator("[data-notice]").waitFor({ timeout: 28000 });
   await contains("[data-notice]", /Scan complete/);
   assert.match(await page.locator("[data-address]").inputValue(), /14 Sample Street, Scone/i);
@@ -186,6 +191,12 @@ try {
   assert.equal(await page.locator("[data-pay]").inputValue(), "6.00");
   assert.equal(await page.locator("[data-reference]").inputValue(), "784");
   assert.match(await page.locator("[data-address]").inputValue(), /Demo Road/i);
+  await shop.click();
+  assert.ok(await page.locator("[data-practice-trigger]").isVisible());
+  await page.waitForFunction(() => !document.querySelector("[data-address]").value);
+  assert.ok(!(await page.locator(".slip-demo").isVisible()));
+  await click("[data-practice-trigger]");
+  await page.locator("[data-notice]").waitFor({ timeout: 28000 });
   await click("[data-reset]");
   assert.equal(await page.locator("[data-address]").inputValue(), "");
   assert.ok(requests.every((m) => m === "GET"));

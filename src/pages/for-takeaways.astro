@@ -2,20 +2,36 @@
 import AreaLink from "../components/AreaLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Mark from "../components/Mark.astro";
-import Guide from "../components/Guide.astro";
+import TakeawayCounter from "../components/TakeawayCounter.astro";
 import Compare from "../components/Compare.astro";
 import Finish from "../components/Finish.astro";
-import Slip from "../components/Slip.astro";
 import { seo, slipNote } from "../data/site";
 ---
 
 <BaseLayout {...seo.takeaways}>
   <main>
-    <section class="detail">
-      <div class="wrap two">
-        <div>
-          <h1>Snap <em>and Send</em></h1>
-          <p class="slip-note">{slipNote}</p>
+    <section class="takeaway-hero">
+      <div class="wrap spread">
+        <div class="pitch">
+          <h1>
+            <span>Snap <i>and</i></span>{" "}<em>Send<svg viewBox="0 0 220 26" aria-hidden="true">
+              <path d="M2 17Q63-4 205 6Q225 8 214 12Q121 7 11 23Q3 23 2 17Z" />
+              <path d="M91 21Q141 13 186 16Q193 18 185 20L96 24Z" />
+            </svg></em>
+            <svg class="plane" viewBox="0 0 180 144" fill="none" aria-hidden="true">
+              <path d="M4 109c44 27 80-2 58-21s-36 53 49-12"
+                stroke="var(--red)" stroke-width="4" stroke-dasharray="7 9" stroke-linecap="round" />
+              <g stroke="#671e1b" stroke-width="4" stroke-linejoin="round">
+                <path d="M88 50 170 9l-29 81-23-24-10 10-2-18z" fill="#ffbd41" />
+                <path d="m108 76 9-17 53-50-64 49z" fill="#fff9eb" />
+                <path d="m108 76 9-17 8 13z" fill="#e97b36" />
+              </g>
+            </svg>
+          </h1>
+          <p class="lead">
+            <strong>All your drivers out?</strong> Snap an order slip, check the
+            address and pay, then send your offer to local drivers. <strong>You set the price.</strong>
+          </p>
           <div class="actions">
             <a class="pill red" href="https://eddhub.app/takeaway/register">
               Register a takeaway <Mark name="up" size={18} />
@@ -25,23 +41,15 @@ import { seo, slipNote } from "../data/site";
             </a>
           </div>
           <AreaLink role="takeaway" />
-          <Guide line="Check the address and pay, then tap Send run." />
         </div>
-        <Slip />
+        <TakeawayCounter />
+        <p class="slip-note">{slipNote}</p>
       </div>
     </section>
     <div class="checkers" aria-hidden="true"></div>
     <section class="detail butter">
       <div class="wrap two">
         <div>
-          <img
-            class="mb-5 w-48 max-w-full"
-            src="/images/brand/edd-slip.webp"
-            width="1448"
-            height="1086"
-            alt="EDD scanning an order slip"
-            loading="lazy"
-          />
           <h2>Keep delivery costs <em>under your control.</em></h2>
           <p class="summary">
             Set your own rates and check the driver pay before you send. Keep your regular drivers and use EDD when you need backup.
@@ -82,3 +90,103 @@ import { seo, slipNote } from "../data/site";
     <Finish role="takeaway" />
   </main>
 </BaseLayout>
+
+<style>
+  .takeaway-hero {
+    overflow: clip;
+    padding: clamp(32px, 3.15vw, 54px) 0;
+  }
+  .spread {
+    display: grid;
+    grid-template-columns: 46fr 54fr;
+    gap: 14px 3%;
+    align-items: center;
+  }
+  .pitch { align-self: end; }
+  .pitch h1 {
+    position: relative;
+    margin-left: -.04em;
+    font-size: clamp(5rem, 9vw, 8.1rem);
+    letter-spacing: -.06em;
+    line-height: .96;
+    text-wrap: wrap;
+  }
+  h1 span, h1 em { white-space: nowrap; }
+  h1 i {
+    font: 700 .55em/.8 var(--script);
+    display: inline-block;
+    transform: rotate(-10deg) translate(-.16em, -.12em);
+    letter-spacing: -.04em;
+  }
+  h1 em { position: relative; display: inline-block; }
+  h1 em svg {
+    fill: var(--gold);
+    position: absolute;
+    width: 100%;
+    left: 2%;
+    top: 89%;
+    transform-origin: left center;
+    animation: pen .46s .14s both;
+  }
+  .plane { position: absolute; width: 1.47em; left: 2.42em; bottom: -.06em; }
+  .lead {
+    max-width: 24em;
+    margin-top: 1.95em;
+    font-size: clamp(1.04rem, 1.53vw, 1.35rem);
+    letter-spacing: -.018em;
+    line-height: 1.48;
+    color: #4d3731;
+  }
+  .lead strong { font-weight: 850; color: var(--ink); }
+  .actions { margin-top: 1.55rem; gap: 12px 24px; }
+  .slip-note { align-self: start; max-width: 36em; text-wrap: balance; }
+  .spread > :global(.counter) { grid-area: 1 / 2 / 3 / 3; }
+  @media (prefers-reduced-motion: no-preference) {
+    .plane { animation: take-off .52s .48s cubic-bezier(.2,.68,.35,1.18) both; }
+    @keyframes take-off {
+      from { opacity: 0; transform: translate(-.26em,.14em) rotate(10deg); }
+    }
+  }
+  @media (min-width: 801px) and (max-width: 950px) {
+    .spread { grid-template-columns: 1fr 1fr; }
+    .pitch :global(.area-link) { font-size: .91rem; }
+  }
+  @media (min-width: 801px) and (max-width: 1100px) {
+    .actions { gap: 8px 12px; }
+    .actions .pill { font-size: .93rem; padding: 11px 13px; min-height: 50px; gap: 7px; }
+    .actions .text-link { font-size: .94rem; }
+  }
+  @media (max-width: 800px) {
+    .takeaway-hero { padding: 30px 0 26px; }
+    .spread { grid-template-columns: 100%; justify-items: center; gap: 16px; text-align: center; }
+    .spread > :global(.counter) { grid-area: auto; max-width: 475px; }
+    .pitch h1 { font-size: min(15.2vw, 5.8rem); margin: 0; line-height: .9; }
+    h1 i { transform: rotate(-10deg) translateY(-.16em); }
+    .plane { display: none; }
+    .lead { margin: 1.34em auto 0; font-size: clamp(1rem, 3.9vw, 1.12rem); text-wrap: pretty; }
+    .actions { justify-content: center; gap: 4px 18px; margin-top: 18px; }
+    .actions .pill { padding: 12px 16px; font-size: .96rem; gap: 7px; min-height: 48px; }
+    .actions .text-link { font-size: .95rem; }
+    .slip-note { font-size: .81rem; }
+  }
+  @media (max-width: 500px) and (max-height: 740px) {
+    .takeaway-hero { padding-top: 18px; }
+    .spread { gap: 10px; }
+    .lead { line-height: 1.39; margin-top: 1.15em; }
+    .actions { margin-top: 12px; }
+    .pitch :global(.area-link) { margin-top: 4px; }
+  }
+  @media (max-width: 415px) {
+    .actions { column-gap: 14px; }
+    .actions .pill { padding-inline: 12px; }
+    .actions .pill, .actions .text-link { font-size: .9rem; }
+  }
+  @media (max-width: 375px) {
+    .actions { column-gap: 12px; }
+    .actions .pill :global(svg) { display: none; }
+  }
+  @media (max-width: 340px) {
+    .actions .text-link :global(svg) { display: none; }
+    .actions .pill { padding-inline: 10px; }
+  }
+</style>

@@ -1,0 +1,159 @@
+---
+import Mark from "./Mark.astro";
+import Slip from "./Slip.astro";
+---
+
+<details class="counter">
+  <summary>
+    <span class="shop" aria-hidden="true">
+      <svg viewBox="0 0 640 510" fill="none" stroke="#681f1c" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <pattern id="wall-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="1.4" fill="#d77825" stroke="none" />
+          </pattern>
+          <pattern id="wall-tiles" width="84" height="58" patternUnits="userSpaceOnUse">
+            <path d="M0 0h84M0 29h84M0 0v29m42 0v29" stroke="#ed9e43" stroke-width="3" />
+          </pattern>
+        </defs>
+        <!-- Tiled hatch, light from the street and tickets on the kitchen rail. -->
+        <path d="M58 54h524v361H58z" fill="#ffcb57" stroke-width="5" />
+        <path d="M62 58h516v77L62 360z" fill="#ffdfa0" stroke="none" />
+        <path d="M62 75h516v60H62z" fill="url(#wall-dots)" stroke="none" opacity=".55" />
+        <path d="M61 266h518v137H61z" stroke="none" fill="#ffdf91" />
+        <path d="M61 266h518v137H61z" fill="url(#wall-tiles)" stroke="none" />
+        <path d="M61 266h518M61 272h518" stroke="#df8f33" stroke-width="3" />
+        <path d="M58 59h20v347H58zM562 59h20v347h-20z" stroke-width="4" fill="#df5334" />
+        <g stroke-width="3" stroke="#9f4926">
+          <rect x="440" y="141" width="122" height="11" rx="4" fill="#f69742" />
+          {[456, 505].map((x,i) => (
+            <g transform={`translate(${x} 150) rotate(${i ? 4 : -6})`}>
+              <path fill="#fff5d6" d="M0 0h40v65l-7-4-7 4-6-4-7 4-7-4-6 4z" />
+              <path d="M10 17h20M10 27h15M10 37h20M10 47h9" stroke="#d89246" />
+              <path d="M16-4h8V5h-8z" fill="#a8472b" />
+            </g>
+          ))}
+        </g>
+      </svg>
+      <img src="/images/brand/edd-slip.webp" alt="" width="1448" height="1086" fetchpriority="high" />
+      <svg viewBox="0 0 640 510" fill="none" stroke="#681f1c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <!-- The scan follows the tilt of the receipt in EDD's hand. -->
+        <g transform="translate(369 228) rotate(6)">
+          <path class="scan" stroke="#d43125" stroke-width="4" d="M-11 0h60" />
+        </g>
+        <path class="flash" stroke="#aa2318" stroke-width="7" d="M340 188l-5-23m23 27 17-31m-3 43 21-10" />
+        <!-- Folded takeaway bag on the counter. -->
+        <g transform="translate(446 286)">
+          <path d="M29 20V1a21 21 0 0 1 42 0v19m-29 0V3a20 20 0 1 1 40 0v17" />
+          <path d="M2 10h112l14 112H-6z" fill="#b72a24" />
+          <path d="M97 10h17l14 112h-23z" fill="#861d1d" />
+          <path d="M18 10h64" stroke="#ff814e" stroke-width="3" />
+          <g transform="translate(20 40)" stroke="#ffcb56" stroke-width="4">
+            <path d="M2 21A28 21 0 0 1 58 21Zm0 18h56l-3 8H5zM2 30q7-7 14 0t14 0 14 0 14 0" />
+            <path d="M21 10h.2m10-3h.2m7 6h.2" />
+          </g>
+        </g>
+        <!-- Scalloped awning. Each stripe fans out towards its hem. -->
+        <g stroke-width="4.5">
+          {Array.from({ length: 10 }, (_, i) => {
+            const x = 70 + i * 50;
+            const start = 25 + i * 59;
+            return (
+              <g fill={i % 2 ? "#fff6db" : "#d5372b"}>
+                <path d={`M${x} 17h50L${start + 59} 77h-59z`} />
+                <path d={`M${start} 77h59v6c0 35-59 35-59 0z`} fill={i % 2 ? "#ffe6a5" : "#b42922"} />
+              </g>
+            );
+          })}
+          <rect x="62" y="8" width="516" height="12" rx="6" fill="#f7663b" />
+        </g>
+        <path d="M39 416h562v55H39z" fill="#ec6242" />
+        <path d="M41 424h558v16H41z" fill="#ae3126" stroke="none" />
+        <rect x="19" y="400" width="602" height="24" rx="8" fill="#ffbd43" />
+        <path d="M40 408h108m9 0h12m292 0h83" stroke="#fff4ca" stroke-width="4" />
+        <path d="M6 471h628m-595 13h80m401 0h52m10 0h13" />
+      </svg>
+    </span>
+    <span class="sign" data-practice-trigger>
+      <Mark name="camera" size={22} /> Scan a sample slip
+      <Mark name="arrow" size={20} />
+    </span>
+    <span class="close"><Mark name="close" size={18} /> Close practice</span>
+  </summary>
+  <Slip />
+</details>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>(".counter").forEach((counter) => {
+    counter.addEventListener("toggle", () => {
+      if (counter.open) {
+        counter.querySelector<HTMLButtonElement>("[data-sample]")?.click();
+      } else {
+        counter.querySelector("[data-practice]")?.dispatchEvent(new CustomEvent("practice-step", { detail: 0 }));
+      }
+      if (matchMedia("(max-width: 800px)").matches) {
+        const target = counter.open ? counter : counter.closest("section");
+        target?.scrollIntoView({ block: "start" });
+      }
+    });
+  });
+</script>
+<style>
+  .counter { min-width: 0; width: 100%; }
+  summary { position: relative; list-style: none; display: grid; justify-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  .shop {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 640 / 510;
+    pointer-events: none;
+  }
+  .shop svg, .shop img { position: absolute; width: 100%; inset: 0; }
+  .shop img { width: 72.8125%; left: 3.125%; top: 22.15%; }
+  .sign, .close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 850;
+    gap: .55em;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 44px;
+  }
+  .sign {
+    position: absolute;
+    bottom: 3.8%;
+    font-size: clamp(1rem, 1.55vw, 1.4rem);
+    line-height: 1.2;
+    padding: .66em 1.1em;
+    border: 3px solid var(--ink);
+    border-radius: 15px;
+    box-shadow: 0 5px var(--ink);
+    transform: rotate(-2deg);
+    transition: transform .2s, background .2s;
+  }
+  .sign :global(svg:first-child) { color: var(--red); stroke-width: 2.5; }
+  summary:hover .sign, summary:focus-visible .sign {
+    transform: translateY(-5px);
+    background: #ffdf82;
+  }
+  .close { margin-bottom: 6px; font-size: .95rem; color: var(--red); }
+  .close:hover { text-decoration: underline; }
+  .counter:not([open]) .close, .counter[open] :is(.sign, .shop) { display: none; }
+  @media (max-width: 360px) {
+    .sign { font-size: .92rem; gap: .42em; padding: .45em .85em; }
+  }
+  .scan { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flash { transform-origin: 350px 208px; animation: click .45s .38s both; }
+    .scan { animation: read-slip .95s .53s both; }
+    @keyframes click {
+      from { transform: scale(.15); opacity: 0; }
+      65% { transform: scale(1.16); opacity: 1; }
+    }
+    @keyframes read-slip {
+      10%, 80% { opacity: 1; }
+      to { transform: translate(-18px, 79px); opacity: 0; }
+    }
+  }
+</style>

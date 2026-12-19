@@ -91,7 +91,7 @@ const questions = [
   let pending = false;
   launch.onclick = () => panel.showModal();
   // Keep the floating button clear of the practice screens and calculator.
-  const tools = document.querySelectorAll("main .practice, main .ledger");
+  const tools = document.querySelectorAll("main .practice, main .ledger, main .counter summary");
   if (tools.length && "IntersectionObserver" in window) {
     let observer: IntersectionObserver | undefined;
     function watchCorner() {
