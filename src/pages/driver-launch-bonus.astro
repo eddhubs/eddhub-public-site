@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Mark from "../components/Mark.astro";
+import Guide from "../components/Guide.astro";
+import AreaBanner from "../components/AreaBanner.astro";
+import { seo } from "../data/site";
+---
+
+<BaseLayout {...seo.driverLaunchBonus} ogImage="/media/campaigns/driver-launch-bonus.jpg"
+  ogSize={[1200, 630]} ogAlt="£50 driver launch bonus. First 20 to qualify in each city. 10 eligible runs. Terms apply."
+>
+  <main>
+    <section class="detail">
+      <div class="wrap two">
+        <div>
+          <h1>10 runs.<br /><em>£50 extra.</em></h1>
+          <p class="summary">
+            <strong>Every city we launch in gets 20 places.</strong> Be one of the first 20 approved drivers to
+            complete 10 eligible runs in the same city and meet the terms to earn £50 on top of your run pay.
+          </p>
+          <p class="mt-4">One bonus per driver across all cities. Signing up doesn’t reserve a place.</p>
+          <div class="actions">
+            <a class="pill red" href="https://eddhub.app/driver/register">
+              Apply to drive <Mark name="up" size={18} />
+            </a>
+            <a class="text-link" href="/driver-launch-bonus/terms/">
+              Full terms <Mark name="arrow" size={18} />
+            </a>
+          </div>
+          <a class="text-link mt-5" href="/locations/?as=driver">
+            <Mark name="pin" size={18} /> Bring EDD to your town <Mark name="arrow" size={18} />
+          </a>
+        </div>
+        <div class="mini-scene">
+          <img src="/images/brand/edd-handover.webp" width="1254" height="1254" alt="EDD completing a handover" />
+        </div>
+      </div>
+    </section>
+    <div class="checkers" aria-hidden="true"></div>
+    <section class="detail butter">
+      <div class="wrap two">
+        <div>
+          <h2>What counts?</h2>
+          <Guide line="Each city has its own count. A bundle counts as one run, even with four drops." />
+        </div>
+        <div class="facts">
+          <h3>Get approved</h3>
+          <p>
+            Use your own approved account. Qualifying runs start when EDD Hub opens for deliveries in that city.
+            Each run counts in the city where you pick up the order.
+          </p>
+          <h3>Complete 10 eligible runs in one city</h3>
+          <p>
+            The first 20 drivers to qualify there get £50 each. Stay in good standing. Cancelled, test,
+            duplicate and invalid runs don’t count.
+          </p>
+          <h3>Receive your bonus</h3>
+          <p>
+            EDD Hub aims to pay within 30 days of qualification. Work, earnings and places aren’t guaranteed.
+          </p>
+          <a class="text-link" href="/driver-launch-bonus/terms/">
+            Read the promotion terms <Mark name="arrow" size={18} />
+          </a>
+        </div>
+      </div>
+    </section>
+    <AreaBanner role="driver" />
+  </main>
+</BaseLayout>

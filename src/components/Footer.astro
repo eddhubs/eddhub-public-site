@@ -10,7 +10,7 @@ import { site } from "../data/site";
         <a class="wordmark" href="/">
           <img width="800" height="400" alt="EDD Hub" src="/images/brand/edd-logo-text.png" />
         </a>
-        <p>Local delivery backup for independent takeaways and drivers. Starting in Perth, Scotland.</p>
+        <p>Local delivery backup for takeaways and drivers. <a class="underline font-bold" href="/locations/">Invite EDD to your town.</a></p>
         <a class="mail" href={"mailto:" + site.email}>
           {site.email}
         </a>
@@ -20,7 +20,7 @@ import { site } from "../data/site";
         {footerLinks.slice(0, 4).map((link) => (
           <a href={link.href + "/"}>{link.label}</a>
         ))}
-        <a href="/perth-driver-launch-bonus/">£50 driver bonus</a>
+        <a href="/driver-launch-bonus/">£50 driver bonus</a>
       </nav>
       <nav aria-label="Company">
         <h2>EDD Hub</h2>

@@ -1,8 +1,10 @@
 ---
 import Mark from "./Mark.astro";
+import AreaBanner from "./AreaBanner.astro";
 const { role } = Astro.props;
 ---
 
+<AreaBanner role={role} />
 <section class="join" id="join">
   <div class="wrap">
     <span class="scribble">From Perth, with love.</span>
@@ -17,8 +19,8 @@ const { role } = Astro.props;
       {role === "driver"
         ? "Apply to drive in Perth. Approval is required and work depends on local demand."
         : role === "takeaway"
-          ? "Get your kitchen set up before the next busy shift. Driver availability varies."
-          : "Join the Perth pilot. We’re also taking interest from Dundee and Fife."}
+          ? "Join the Perth pilot before your next busy shift. Driver availability varies."
+          : "In Perth? Apply to drive or register your takeaway for the pilot."}
     </p>
     <div class="actions">
       {role !== "driver" && (

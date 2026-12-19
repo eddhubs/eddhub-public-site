@@ -23,7 +23,7 @@ The predev and prebuild scripts copy the browser reader and its notices into the
 
 ## Production
 
-Read [Contact and sticky navigation](docs/WEBSITE_CONTACT_2026_12_19.md) for the current release and enquiry checks. See [the practice screens](docs/WEBSITE_PRACTICE_RELEASE_2026_12_15.md) for the scanner and app references. [The initial release record](docs/WEBSITE_RELEASE_2026_12_15.md) covers the private inbox, rate limits and rollback restrictions.
+Read [Keep more. Make more.](docs/WEBSITE_CITY_INTEREST_2026_12_19.md) for the current release, the local interest list, the city launch bonus and the updated promotion terms. See [Contact and sticky navigation](docs/WEBSITE_CONTACT_2026_12_19.md) for the four general enquiry topics. See [the practice screens](docs/WEBSITE_PRACTICE_RELEASE_2026_12_15.md) for the scanner and app references. [The initial release record](docs/WEBSITE_RELEASE_2026_12_15.md) covers the private inbox, rate limits and rollback restrictions.
 
 The contact forms use `/api/website-enquiry` and the existing Supabase `website_enquiries` table. Keep `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `EDD_REVIEW_TOKEN` in encrypted Worker secrets. Keep these values out of the repository, browser bundles, screenshots and logs. Never add a PUBLIC_ prefix. The separate chat database is only for the website.
 

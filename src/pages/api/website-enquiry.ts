@@ -1,4 +1,5 @@
 import { getSecret } from "astro:env/server";
+import { areaKey, areaSource, campaign, isPerth, townHint, townName } from "../../lib/area-interest";
 
 export const prerender = false;
 
@@ -120,13 +121,32 @@ function validatePayload(payload: IncomingPayload, requestTime: number) {
     return { error: "Please check the form and try again." };
   }
 
-  const normalized = normalizedPayload(payload);
+  const interest = payload.campaign === campaign;
+  if (payload.campaign !== undefined && !interest) return { error: "Please choose a valid form." };
+
+  // The short area form has no free-text message or optional contact fields.
+  // Build its record on the server so only the requested information is retained.
+  const normalized = normalizedPayload(interest ? {
+    enquiryType: payload.enquiryType,
+    city: townName(payload.city),
+    email: payload.email,
+  } : payload);
+  if (interest) {
+    if (normalized.enquiryType !== "driver" && normalized.enquiryType !== "takeaway")
+      return { error: "Please choose takeaway or driver." };
+    if (!normalized.city) return { error: townHint };
+    if (isPerth(normalized.city)) return { error: "Perth is our pilot area. Use the Perth links to apply." };
+    const role = normalized.enquiryType === "takeaway" ? "Takeaway" : "Driver";
+    normalized.subject = "Keep more. Make more. · " + role + " · " + normalized.city;
+    normalized.message = role + " interest in " + normalized.city +
+      ". Please email me about EDD Hub launching in this area.";
+  }
 
   if (!allowedEnquiryTypes.has(normalized.enquiryType as EnquiryType)) {
     return { error: "Please choose an enquiry type and try again." };
   }
 
-  if (!normalized.name || !limited(normalized.name, maxLengths.name)) {
+  if (!interest && (!normalized.name || !limited(normalized.name, maxLengths.name))) {
     return { error: "Please enter your name." };
   }
 
@@ -160,7 +180,7 @@ function validatePayload(payload: IncomingPayload, requestTime: number) {
     }
   }
 
-  return { data: normalized };
+  return { data: normalized, interest };
 }
 
 function supabaseEnv() {
@@ -194,7 +214,12 @@ export async function POST({ request }: { request: Request }) {
   }
 
   const data = validation.data;
-  const metadata = {
+  const metadata = validation.interest ? {
+    campaign,
+    areaKey: areaKey(data.city),
+    submittedPath: "/locations/",
+    request: "local-launch-updates",
+  } : {
     deliveryExperience: optional(data.deliveryExperience),
     roughUsage: optional(data.roughUsage),
     submittedPath: new URL(request.url).pathname,
@@ -211,7 +236,7 @@ export async function POST({ request }: { request: Request }) {
     organisation_name: optional(data.organisationName),
     phone: optional(data.phone),
     postcode: optional(data.postcode),
-    source: "eddhub-public-site",
+    source: validation.interest ? areaSource : "eddhub-public-site",
     subject: optional(data.subject)
   };
   const supabaseEndpoint = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/website_enquiries`;

@@ -1,4 +1,5 @@
 ---
+import AreaLink from "../components/AreaLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactForm from "../components/ContactForm.astro";
 import ContactScene from "../components/ContactScene.astro";
@@ -58,9 +59,10 @@ const topics = [
         <a class="email" href={"mailto:" + site.email}>
           <Mark name="mail" size={21} /> {site.email}
         </a>
-        <p class="live-help">
-          <strong>On a live delivery?</strong> Use Support in the app.
-        </p>
+        <div class="help-links">
+          <p class="live-help"><strong>On a live delivery?</strong> Use Support in the app.</p>
+          <AreaLink />
+        </div>
       </div>
       <section class="contact-sheet" id="contact-form-area" aria-labelledby="topic-title" tabindex="-1">
         <h2 id="topic-title">What’s it about?</h2>
@@ -183,8 +185,8 @@ const topics = [
     width: min(100%, 410px);
     margin: 20px 0 14px;
   }
+  .help-links { grid-area: live; }
   .live-help {
-    grid-area: live;
     border-left: 4px solid var(--gold);
     padding-left: 12px;
     font-size: 0.96rem;

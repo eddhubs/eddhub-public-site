@@ -1,0 +1,30 @@
+---
+import Mark from "./Mark.astro";
+const { role } = Astro.props;
+---
+<a class="area-link" href={role ? "/locations/?as=" + role : "/locations/"}>
+  <span><Mark name="pin" size={17} /></span>
+  <span>Outside Perth? <strong>Bring EDD to your town</strong></span>
+  <Mark name="arrow" size={17} />
+</a>
+<style>
+  .area-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; margin-top: 15px; font-size: 1rem; line-height: 1.45;
+    color: var(--ink); letter-spacing: -.012em;
+  }
+  .area-link span:first-child {
+    flex: none; border-radius: 50%; display: grid; place-items: center;
+    width: 28px; height: 28px; background: var(--gold);
+  }
+  strong { font-weight: 850; color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+  .area-link > :global(svg) { color: var(--red); flex-shrink: 0; transition: transform 180ms; }
+  .area-link:hover > :global(svg) { transform: translateX(4px); }
+  @media (max-width: 500px) {
+    .area-link { margin-top: 9px; gap: 5px; font-size: .9rem; }
+  }
+  @media (max-width: 365px) {
+    .area-link { font-size: .83rem; }
+    .area-link > :global(svg) { display: none; }
+  }
+</style>

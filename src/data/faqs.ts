@@ -78,9 +78,11 @@ export const faqs = [
       "If the takeaway cancels after arrival and before pickup, a £3 payment to the driver may apply after review. There is no pickup fee. Under the new terms the £3 counts towards the takeaway’s weekly service fee.",
   },
   {
-    question: "Who can get the £50 Perth bonus?",
+    question: "Who can get the £50 driver bonus?",
+    link: "/driver-launch-bonus/terms/",
+    label: "Read the bonus terms",
     answer:
-      "The first 20 approved Perth drivers to complete 10 eligible runs and meet the promotion terms. A bundle counts once. The bonus is on top of run pay. Signing up alone doesn’t reserve a place.",
+      "Every city we launch in gets 20 places. The first 20 approved drivers to complete 10 eligible runs there and meet the terms get £50 on top of run pay. A bundle counts once. One bonus per driver across all cities. Signing up doesn’t reserve a place.",
   },
   {
     question: "Can I create a run from a photo?",
@@ -100,7 +102,12 @@ export const faqs = [
   {
     question: "Where can I use EDD Hub?",
     answer:
-      "We’re starting in Perth, Scotland. Takeaways and drivers in Dundee and Fife can join the waiting lists.",
+      "We’re starting in Perth, Scotland. Anywhere else? Choose Your town and register as a takeaway or driver. When enough of both sign up in the same area, we’ll invest in launching there.",
+  },
+  {
+    question: "How can I help bring EDD Hub to my town?",
+    answer:
+      "Choose Your town, enter your town or city and email, then pass the invite to a local takeaway or driver. They can register for the same area. Joining is free and we’ll email you about local launch news. There’s no fixed launch date.",
   },
   {
     question: "Where do I send my driver documents?",

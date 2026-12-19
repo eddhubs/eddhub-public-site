@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AreaLink from "../components/AreaLink.astro";
 import Mark from "../components/Mark.astro";
 import PerthScene from "../components/PerthScene.astro";
 import Bid from "../components/Bid.astro";
@@ -16,10 +17,10 @@ import { seo } from "../data/site";
       <div class="wrap hero-spread">
         <div class="headline">
           <h1>
-            A fairer deal
+            Keep more.
             <br />
             <em>
-              on wheels.
+              Make more.
               <svg viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true">
                 <path fill="currentColor" d="M4 15Q182-11 408 10Q423 13 415 17Q211 6 14 25Q-5 25 4 15Z" />
                 <path fill="currentColor" d="M227 19Q285 10 380 18Q395 20 390 23Q300 19 237 24Z" />
@@ -27,9 +28,8 @@ import { seo } from "../data/site";
             </em>
           </h1>
           <p>
-            High delivery fees for takeaways. Low offers for drivers. Let’s change that.{" "}
-            <strong>EDD Hub</strong> brings Perth takeaways and independent drivers together to agree a
-            fair price.
+            High delivery fees. Low driver offers. Let’s change both.{" "}
+            <strong>EDD Hub</strong> helps takeaways find a better deal and gives drivers a say in their pay.
           </p>
           <div class="actions">
             <a class="pill red" href="/for-takeaways/">
@@ -43,6 +43,7 @@ import { seo } from "../data/site";
               <Mark name="arrow" size={20} />
             </a>
           </div>
+          <AreaLink />
         </div>
         <div class="art">
           <PerthScene />

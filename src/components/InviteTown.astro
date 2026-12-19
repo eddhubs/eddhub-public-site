@@ -1,0 +1,92 @@
+---
+import Mark from "./Mark.astro";
+import { invitation } from "../lib/area-interest";
+const { town = "" } = Astro.props;
+const draft = invitation(town);
+---
+
+<div class="invites" data-invites>
+  <h3>Know a local driver or takeaway?</h3>
+  <p>Pass it on. Every local signup helps us decide where to launch next.</p>
+  <div class="options">
+    <button type="button" data-share hidden><Mark name="share" size={17} /> Share invite</button>
+    <a
+      data-whatsapp
+      href={"https://wa.me/?text=" + encodeURIComponent(draft.text + " " + draft.url)}
+      target="_blank"
+      rel="noopener noreferrer"
+    ><Mark name="chat" size={17} /> WhatsApp</a>
+    <button type="button" data-copy><Mark name="copy" size={17} /> Copy invite</button>
+  </div>
+  <textarea hidden readonly rows="5" aria-label="Invitation to copy"></textarea>
+  <p class="response" data-shared role="status"></p>
+</div>
+<script>
+  import { invitation } from "../lib/area-interest";
+  for (const box of document.querySelectorAll<HTMLElement>("[data-invites]")) {
+    const city = document.querySelector<HTMLInputElement>("[data-town]")!;
+    const share = box.querySelector<HTMLButtonElement>("[data-share]")!;
+    const copy = box.querySelector<HTMLButtonElement>("[data-copy]")!;
+    const whatsapp = box.querySelector<HTMLAnchorElement>("[data-whatsapp]")!;
+    const manual = box.querySelector<HTMLTextAreaElement>("textarea")!;
+    const result = box.querySelector<HTMLElement>("[data-shared]")!;
+    const content = () => {
+      const draft = invitation(city.value);
+      return draft.text + "\n" + draft.url;
+    };
+    function refresh() {
+      whatsapp.href = "https://wa.me/?text=" + encodeURIComponent(content());
+      result.textContent = "";
+      manual.hidden = true;
+    }
+    city.addEventListener("input", refresh);
+    window.addEventListener("pageshow", refresh);
+    refresh();
+    if (typeof navigator.share === "function") {
+      share.hidden = false;
+      share.onclick = async () => {
+        try {
+          await navigator.share(invitation(city.value));
+        } catch (error) {
+          if (!(error instanceof DOMException && error.name === "AbortError"))
+            result.textContent = "Try Copy invite to share the message yourself.";
+        }
+      };
+    }
+    copy.onclick = async () => {
+      const text = content();
+      try {
+        await navigator.clipboard.writeText(text);
+        manual.hidden = true;
+        result.textContent = "Invite copied. Paste it into a message or a local group.";
+      } catch {
+        manual.hidden = false;
+        manual.value = text;
+        manual.focus();
+        manual.select();
+        result.textContent = "Copy the selected message to pass it on.";
+      }
+    };
+  }
+</script>
+<style>
+  .invites { padding-top: 20px; margin-top: 23px; border-top: 2px dashed #e7cfab; }
+  h3 { font-size: clamp(1.16rem, 1.7vw, 1.45rem); line-height: 1.1; }
+  p { color: #62443c; font-size: 0.93rem; line-height: 1.4; margin-top: 6px; }
+  .options { display: flex; flex-wrap: wrap; gap: 6px 9px; margin-top: 13px; }
+  .options > * {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 7px 14px; min-height: 44px; border: 1.5px solid var(--ink);
+    border-radius: 32px; font-weight: 800; font-size: 0.9rem;
+  }
+  .options > :first-child, .options > [hidden] + a { background: var(--gold); }
+  .options > :hover { box-shadow: 2px 2px 0 var(--ink); }
+  textarea { display: block; width: 100%; margin-top: 10px; border: 1px solid var(--ink); padding: 9px; border-radius: 9px; }
+  .response { color: #115338; font-weight: 700; }
+  .response:empty { margin: 0; }
+  @media (max-width: 550px) {
+    .options > * { flex: 1 0 auto; padding-inline: 9px; font-size: 0.86rem; }
+    .options > :first-child { flex-basis: 100%; }
+  }
+  @media (max-width: 350px) { .options > * { gap: 4px; padding-inline: 7px; font-size: 0.82rem; } }
+</style>

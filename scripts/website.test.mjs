@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { randomUUID, randomBytes } from "node:crypto";
+import { areaKey, invitation, isPerth, townName } from "../src/lib/area-interest.ts";
 import { answer } from "../src/lib/edd.ts";
 import { chatService } from "../src/lib/chat-service.ts";
 import { compareCosts, weeklyServiceFee } from "../src/lib/costs.ts";
@@ -269,4 +270,50 @@ test("Unconfigured and invalid access fails safely without persisting data", asy
   );
   assert.equal(sqlite.prepare("SELECT count(*) AS n FROM website_chat").get().n, 0);
   sqlite.close();
+});
+
+test("City signups group towns by consistent spelling and block contact details", () => {
+  assert.equal(townName("  St.   Andrews  "), "St. Andrews");
+  assert.equal(areaKey("St. Andrews"), areaKey("ST ANDREWS"));
+  assert.equal(areaKey("Bo’ness"), areaKey("Bo'ness"));
+  assert.equal(townName("Àth-Tharracaill"), "Àth-Tharracaill");
+  for (const bad of [null, {}, "Stirling?as=driver", "a@example.test", "EH1 1AA", "+441234", "www.example.test", "<script>", "A".repeat(71)]) {
+    assert.equal(townName(bad), "");
+    assert.equal(invitation(bad).url, "https://eddhub.co.uk/locations/");
+  }
+  assert.equal(isPerth("PERTH, Scotland"), true);
+  assert.equal(isPerth("Perthshire"), false);
+  assert.equal(invitation("Perth").url, "https://eddhub.co.uk/locations/");
+});
+
+test("Local invitations carry the town alone and invite both sides", () => {
+  const draft = invitation("  St.  Andrews  ");
+  assert.equal(draft.url, "https://eddhub.co.uk/locations/?town=St.+Andrews");
+  assert.match(draft.text, /St\. Andrews/);
+  assert.match(draft.text, /Keep delivery costs under your control/);
+  assert.match(draft.text, /Don’t just reject\. Have a say!/);
+  assert.match(draft.text, /pass this on/);
+});
+
+test("EDD explains expansion and sharing without offering unrelated answers", () => {
+  for (const question of ["Are you in Aberdeen?", "Can you come to Dundee?", "Can I invite others?", "How do I register interest in my area?", "Keep more. Make more.", "How many people need to sign up?"]) {
+    const reply = answer(question);
+    assert.equal(reply.topic, "Areas", question);
+    assert.equal(reply.link, "/locations/");
+    assert.match(reply.text, /takeaway or driver/);
+    assert.match(reply.text, /share the invite/);
+  }
+  assert.equal(answer("Can you give me a carbonara recipe in Dundee?").kind, "off-topic");
+});
+
+test("The £50 driver bonus opens separately in each city with one entitlement per person", () => {
+  for (const question of ["Can I get a bonus in two cities?", "How do I get £50?", "Does every city get a launch bonus?", "Can I combine runs from two cities?", "What about the Perth driver bonus?"]) {
+    const reply = answer(question);
+    assert.equal(reply.topic, "Driver bonus", question);
+    assert.equal(reply.link, "/driver-launch-bonus/terms/");
+    assert.match(reply.text, /first 20/);
+    assert.match(reply.text, /10 eligible runs in that city/);
+    assert.match(reply.text, /One £50 bonus per driver across all cities/);
+    assert.doesNotMatch(reply.text, /Perth/);
+  }
 });

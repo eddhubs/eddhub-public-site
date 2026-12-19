@@ -1,4 +1,5 @@
 ---
+import AreaBanner from "../components/AreaBanner.astro";
 import FAQBlock from "../components/FAQBlock.astro";
 import PageHero from "../components/PageHero.astro";
 import Section from "../components/Section.astro";
@@ -21,5 +22,6 @@ import { seo } from "../data/site";
     <Section tone="white">
       <FAQBlock items={faqs} />
     </Section>
+    <AreaBanner />
   </main>
 </BaseLayout>

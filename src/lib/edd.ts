@@ -31,9 +31,9 @@ const answers: Topic[] = [
   {
     name: "Driver bonus",
     examples:
-      "bonus|50|50 quid deal|perth driver bonus|how do i qualify for the bonus|how many runs to qualify|how many runs do i need for my bonus|how many runs do i need to get 50|how many jobs for the bonus|how do i claim the 50|first 20 drivers|how do i get my £50|ten eligible runs|launch promotion|reward",
-    text: "The first 20 qualifying Perth drivers can get £50 each. You need approval, 10 eligible completed runs on your own account and good standing. A bundle counts once. Signing up doesn’t reserve a place.",
-    link: "/perth-driver-launch-bonus/terms/",
+      "bonus|50|50 quid deal|driver bonus|is the bonus in every city|can i get a bonus in two cities|does every city get a launch bonus|how many drivers per city|can i combine runs from two cities|how do i qualify for the bonus|how many runs to qualify|how many runs do i need for my bonus|how many runs do i need to get 50|how many jobs for the bonus|how do i claim the 50|first 20 drivers|how do i get my £50|ten eligible runs|launch promotion|reward",
+    text: "Each city we launch in has its own first 20 qualifying drivers. Complete 10 eligible runs in that city on your own approved account and stay in good standing. The pickup decides the city. A bundle counts once. One £50 bonus per driver across all cities. Signing up doesn’t reserve a place.",
+    link: "/driver-launch-bonus/terms/",
     label: "Bonus terms",
   },
   {
@@ -127,7 +127,7 @@ const answers: Topic[] = [
     name: "Bundles",
     examples:
       "bundle|multi drop|how many drops can i send|can i combine deliveries|how many orders|can i bundle jobs|how many deliveries per run|four drops|what is a run",
-    text: "A run is one job with one to four delivery drops. Keep the delivery slips in drop order. The agreed driver fee covers the whole run. A bundle also counts as one run towards the Perth bonus.",
+    text: "A run is one job with one to four delivery drops. Keep the delivery slips in drop order. The agreed driver fee covers the whole run. A bundle also counts as one run towards the £50 driver launch bonus.",
     link: "/how-it-works/",
     label: "See how runs work",
   },
@@ -166,10 +166,10 @@ const answers: Topic[] = [
   {
     name: "Areas",
     examples:
-      "where is edd available|where do you operate|what areas do you cover|locations|perth|dundee|fife|is edd in dundee|where are you based|what cities|where does edd operate|are you in glasgow|can i use you in london|glasgow|edinburgh|do you operate in my area|waiting list|what towns do you cover",
-    text: "The pilot starts in Perth, Scotland. You can register interest in Dundee and Fife for future rollout. Check your area before applying.",
+      "where is edd available|where do you operate|what areas do you cover|locations|perth|dundee|fife|is edd in dundee|where are you based|what cities|where does edd operate|are you in glasgow|can i use you in london|glasgow|edinburgh|do you operate in my area|waiting list|what towns do you cover|can i bring edd to my town|bring edd to my area|register interest|register my town|how do i register interest in my area|keep more make more|share an invite|how do i invite a driver|how do i invite a takeaway|when will you launch in my town|who goes next|how many people need to sign up|can i invite others|how can i share the invite|can i invite my friends|how do i tell other drivers|how do i tell other takeaways|can i share this with a takeaway|how do i share my town",
+    text: "We’re starting in Perth, Scotland. Elsewhere, register your town as a takeaway or driver and share the invite with someone local. When enough of both sign up in your area, we’ll invest in launching there. There’s no confirmed date yet.",
     link: "/locations/",
-    label: "Explore locations",
+    label: "Bring EDD to my town",
   },
   {
     name: "Register",
@@ -347,6 +347,13 @@ export function answer(question: string): Reply {
   }
   if (/\bhow (do|can) i pay (my |the )?drivers?\b/.test(q)) {
     return reply(answers.find((topic) => topic.name === "Weekly billing")!);
+  }
+  if (/(?:\b(?:driver|launch) bonus\b|£50 (?:driver |launch )?bonus\b)/.test(q)) {
+    return reply(answers.find((topic) => topic.name === "Driver bonus")!);
+  }
+  if (/^(?:(?:do you cover|can you come to) [\p{L} .’'-]{2,70}|(?:when (?:will|can|do) (?:you|edd(?: hub)?) (?:start|launch|come|arrive)|(?:is edd(?: hub)?|are you) (?:available |coming )?|do you (?:operate|deliver|work)) ?(?:in|to) [\p{L} .’'-]{2,70})[?!.]*$/u.test(q)
+    || /\b(?:register (?:my |our )?interest|bring edd(?: hub)? to|keep more[. ,]+make more|join (?:the |your )?(?:waiting list|waitlist))\b/.test(q)) {
+    return reply(answers.find((topic) => topic.name === "Areas")!);
   }
   const query = tokens(
     q.replace(

@@ -41,6 +41,18 @@ const send = (path, data, key = "") =>
     body: JSON.stringify(data),
   });
 try {
+  for (const [old, current] of [
+    ["/perth-driver-launch-bonus/", "/driver-launch-bonus/"],
+    ["/perth-driver-launch-bonus", "/driver-launch-bonus/"],
+    ["/perth-driver-launch-bonus/terms/", "/driver-launch-bonus/terms/"],
+    ["/perth-driver-launch-bonus/terms", "/driver-launch-bonus/terms/"],
+    ["/media/campaigns/perth-driver-launch-bonus.jpg", "/media/campaigns/driver-launch-bonus.jpg"],
+  ]) {
+    const response = await mf.dispatchFetch(origin + old + "?source=flyer", { redirect: "manual" });
+    assert.equal(response.status, 301, old);
+    assert.equal(new URL(response.headers.get("location"), origin).href, origin + current + "?source=flyer");
+  }
+  console.log("Old flyer, terms and artwork links point to the all-city offer.");
   const fixture = {
     name: "Website Example", email: "demo@example.test", message: "Fictional enquiry", website: "",
     startedAt: String(Date.now() - 5000),
@@ -59,6 +71,37 @@ try {
   assert.equal(invalid.status, 400);
   assert.equal(enquiryRows.length, 4);
   console.log("All four enquiry types passed through the Worker to a local stand-in for storage.");
+  const townSignup = {
+    campaign: "keep-more-make-more", city: "  St.   Andrews ", email: "Demo@Example.test",
+    website: "", startedAt: fixture.startedAt, enquiryType: "driver",
+  };
+  for (const enquiryType of ["driver", "takeaway"]) {
+    const extras = enquiryType === "driver" ? {} : { name: "Ignore", message: "Ignore", phone: "Ignore", source: "Ignore" };
+    const res = await send("/api/website-enquiry", { ...townSignup, enquiryType, ...extras });
+    assert.equal(res.status, 201);
+    assert.equal((await res.json()).ok, true);
+    const row = enquiryRows.at(-1);
+    assert.equal(row.name, null);
+    assert.equal(row.phone, null);
+    assert.equal(row.city, "St. Andrews");
+    assert.equal(row.email, "demo@example.test");
+    assert.equal(row.enquiry_type, enquiryType);
+    assert.equal(row.source, "eddhub-public-site-area-interest");
+    assert.ok(row.subject.startsWith("Keep more. Make more.") && row.subject.includes("St. Andrews"));
+    assert.match(row.message, /email me about EDD Hub launching/);
+    assert.deepEqual(row.metadata, {
+      campaign: townSignup.campaign, areaKey: "st andrews", submittedPath: "/locations/", request: "local-launch-updates",
+    });
+  }
+  for (const extra of [
+    { city: "" }, { city: "Perth" }, { city: "person@example.test" }, { enquiryType: "partnership" },
+    { email: "missing" }, { website: "bot" }, { campaign: "other" }, { startedAt: String(Date.now()) },
+  ]) {
+    const res = await send("/api/website-enquiry", { ...townSignup, ...extra });
+    assert.equal(res.status, 400);
+  }
+  assert.equal(enquiryRows.length, 6);
+  console.log("Both local interest roles, record fields, labels, pilot routing and invalid signups verified.");
   const db = await mf.getD1Database("EDD_CHAT_DB");
   const sql = readFileSync("migrations/0001_website_chat.sql", "utf8").replace(/^--.*$/gm, "");
   for (const stmt of sql.split(";")) if (stmt.trim()) await db.prepare(stmt.trim()).run();

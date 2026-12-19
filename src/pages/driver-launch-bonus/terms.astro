@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { seo, site } from "../../data/site";
+---
+
+<BaseLayout {...seo.driverLaunchBonusTerms} ogImage="/media/campaigns/driver-launch-bonus.jpg"
+  ogSize={[1200, 630]} ogAlt="£50 driver launch bonus. First 20 to qualify in each city. 10 eligible runs. Terms apply."
+>
+  <main>
+    <section class="content-section pt-8 sm:pt-12">
+      <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+        <article class="terms-document legal-paper rounded-lg border border-[#a97c50]/20 bg-[#fffaf3]/94 p-5 shadow-soft sm:p-8 lg:p-10">
+          <header>
+            <h1 class="mt-3 text-3xl font-extrabold leading-tight text-[#601d1d] sm:text-4xl">EDD Hub Driver Launch Bonus Terms</h1>
+            <p class="mt-3 text-sm leading-7 text-[#5d4c43]">
+              <strong>£50 each for the first 20 drivers to qualify in every city we launch in.</strong> Complete 10 eligible runs in one city. One bonus per driver across all cities.
+              <br />Updated 19 December 2026.
+            </p>
+          </header>
+
+          <nav class="terms-toc mt-6 rounded-lg border border-[#fbb040]/24 bg-[#fff0cc] p-4" aria-label="Terms contents">
+            <p class="text-xs font-extrabold uppercase tracking-[0.1em] text-[#7a542d]">Contents</p>
+            <ol class="mt-3 grid gap-2 text-sm text-[#5d4c43] sm:grid-cols-2">
+              <li><a class="terms-link" href="#promotion">1. Promotion</a></li>
+              <li><a class="terms-link" href="#bonus">2. Bonus</a></li>
+              <li><a class="terms-link" href="#eligibility">3. Eligibility</a></li>
+              <li><a class="terms-link" href="#promotion-limit">4. Promotion limit</a></li>
+              <li><a class="terms-link" href="#eligible-run">5. What is an eligible run?</a></li>
+              <li><a class="terms-link" href="#bonus-payment">6. Bonus payment</a></li>
+              <li><a class="terms-link" href="#normal-payments">7. Normal driver payments</a></li>
+              <li><a class="terms-link" href="#one-bonus">8. One bonus per driver</a></li>
+              <li><a class="terms-link" href="#fraud">9. Fraud and misuse</a></li>
+              <li><a class="terms-link" href="#changes">10. Changes or withdrawal</a></li>
+              <li><a class="terms-link" href="#other-terms">11. Relationship with other terms</a></li>
+              <li><a class="terms-link" href="#contact">12. Contact</a></li>
+            </ol>
+          </nav>
+
+          <section id="promotion" class="terms-section mt-8">
+            <h2>1. Promotion</h2>
+            <p>{site.legalName} runs the <strong>EDD Hub Driver Launch Bonus</strong>. The company is registered in Scotland under number {site.companyNumber}. Its registered office is {site.address.singleLine}.</p>
+            <p>The offer opens separately in each city when EDD Hub starts accepting live delivery runs there. A city’s launch includes the local operating area EDD Hub opens for that city.</p>
+          </section>
+
+          <section id="bonus" class="terms-section">
+            <h2>2. Bonus</h2>
+            <p>Each of the first 20 drivers to qualify in a city receives £50 on top of normal run pay. Each new city has its own 20 places. A driver can earn the bonus only once across all cities.</p>
+          </section>
+
+          <section id="eligibility" class="terms-section">
+            <h2>3. Eligibility</h2>
+            <p>To qualify, you must meet all of these conditions.</p>
+            <ul>
+              <li>Register with EDD Hub and get approved as a driver.</li>
+              <li>Use your own approved driver account.</li>
+              <li>Complete 10 eligible runs in the same city from its launch onwards.</li>
+              <li>Be among the first 20 drivers to qualify in that city.</li>
+              <li>Be in good standing when the bonus becomes payable and have no previous launch bonus entitlement.</li>
+            </ul>
+          </section>
+
+          <section id="promotion-limit" class="terms-section">
+            <h2>4. Promotion limit</h2>
+            <p>We rank eligible drivers separately in each city using EDD Hub’s records and timestamps. Your qualifying time is when you complete your tenth eligible run in that city and meet the other requirements.</p>
+            <p>Registering interest, applying or getting approved does not reserve a place. The offer closes in each city when 20 drivers have qualified there, unless EDD Hub expressly extends it. A city filling its places has no effect on places in other cities.</p>
+            <p>There is no fixed closing date. Runs, earnings and bonus places are not guaranteed. You can <a class="terms-link" href="#contact">ask Support</a> about your local launch, boundaries or availability.</p>
+          </section>
+
+          <section id="eligible-run" class="terms-section">
+            <h2>5. What is an eligible run?</h2>
+            <p>Each genuine run you accept and complete through the normal EDD Hub process counts once. Cancelled, test, fraudulent, duplicate, manipulated or otherwise invalid runs do not count.</p>
+            <ul>
+              <li>The takeaway’s pickup location determines the city. A drop outside that city does not change where the run counts.</li>
+              <li>A single delivery counts as one run. A bundle of up to four drops also counts as one run.</li>
+              <li>Runs from different cities cannot be added together. Six runs in one city and four in another leave you with six and four towards the separate city totals.</li>
+            </ul>
+          </section>
+
+          <section id="bonus-payment" class="terms-section">
+            <h2>6. Bonus payment</h2>
+            <p>The £50 bonus becomes payable once we confirm you meet the requirements and are one of the first 20 qualifying drivers in that city. EDD Hub aims to pay within 30 days of qualification.</p>
+          </section>
+
+          <section id="normal-payments" class="terms-section">
+            <h2>7. Normal driver payments</h2>
+            <p>The promotional bonus is separate from wages and individual run payments. The takeaway sets the initial driver offer. EDD Hub handles run payments automatically.</p>
+            <p>The earnings week closes at 06:00 on Monday, UK time. EDD Hub submits eligible payouts on the following Friday. Bank arrival times vary.</p>
+          </section>
+
+          <section id="one-bonus" class="terms-section">
+            <h2>8. One bonus per driver</h2>
+            <p>Only your first qualifying city counts for payment. Once you qualify, you cannot take another city’s place or earn a second launch bonus. Places cannot be transferred, sold or assigned to someone else.</p>
+          </section>
+
+          <section id="fraud" class="terms-section">
+            <h2>9. Fraud and misuse</h2>
+            <p>Duplicate accounts, shared accounts, fake activity and manipulation do not qualify. EDD Hub may investigate suspected fraud, duplicate, test or manipulated runs before paying the bonus.</p>
+          </section>
+
+          <section id="changes" class="terms-section">
+            <h2>10. Changes or withdrawal</h2>
+            <p>EDD Hub may change, suspend or end the promotion where reasonably necessary for operational, legal, fraud prevention or commercial reasons. We will publish any changes here and protect drivers who have already started qualifying from unfair disadvantage.</p>
+            <p>Drivers who have already validly qualified keep their entitlement, subject to fraud or eligibility checks. Extending this offer to more cities does not reset existing places, progress or qualifying times.</p>
+          </section>
+
+          <section id="other-terms" class="terms-section">
+            <h2>11. Relationship with other terms</h2>
+            <p>The <a class="terms-link" href="/legal/driver-terms/">Driver Terms</a>, <a class="terms-link" href="/legal/privacy-notice/">Privacy Notice</a> and other applicable <a class="terms-link" href="/legal/">EDD Hub policies</a> also apply.</p>
+          </section>
+
+          <section id="contact" class="terms-section">
+            <h2>12. Contact</h2>
+            <p>For questions about places, qualifying runs or payment, email <a class="terms-link" href="mailto:support@eddhub.co.uk">support@eddhub.co.uk</a> or use the <a class="terms-link" href="/contact/#driver-enquiry">driver enquiry form</a>. Include the city you’re asking about.</p>
+            <p><a class="terms-link" href="/driver-launch-bonus/">Back to the £50 driver launch bonus</a></p>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .legal-paper {
+    border-radius: 1.25rem;
+  }
+
+  .terms-document h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #601d1d;
+    line-height: 1.25;
+  }
+
+  .terms-document p,
+  .terms-document li,
+  .terms-document ul {
+    color: #4a3731;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .terms-document p,
+  .terms-document ul,
+  .terms-document section {
+    margin-top: 0.65rem;
+  }
+
+  .terms-section {
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(169, 124, 80, 0.2);
+    margin-top: 1.75rem;
+  }
+
+  .terms-section:first-of-type,
+  .terms-section:first-of-type + .terms-section {
+    border-top: 0;
+  }
+
+  .terms-document ul {
+    margin: 0;
+    list-style: disc;
+    padding-left: 1.35rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .terms-document strong {
+    font-weight: 800;
+  }
+
+  .terms-link {
+    color: #601d1d;
+    font-weight: 700;
+    text-decoration-color: rgba(251, 176, 64, 0.8);
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2rem;
+  }
+
+</style>

@@ -1,4 +1,5 @@
 ---
+import AreaLink from "../components/AreaLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Compare from "../components/Compare.astro";
 import Finish from "../components/Finish.astro";
@@ -29,6 +30,7 @@ import { seo } from "../data/site";
             Billing terms <Mark name="arrow" size={18} />
           </a>
         </div>
+        <AreaLink role="takeaway" />
       </div>
     </section>
     <section class="detail butter" id="plans">

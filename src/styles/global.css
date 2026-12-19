@@ -173,6 +173,16 @@ select {
 .main-nav a {
   padding: 12px 0;
 }
+.main-nav a[href="/locations/"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--red);
+  white-space: nowrap;
+}
+@media (min-width: 980px) and (max-width: 1170px) {
+  .main-nav { gap: 15px; font-size: .94rem; }
+}
 .main-nav a:hover,
 .main-nav [aria-current],
 .bottom a:hover,

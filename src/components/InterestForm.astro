@@ -1,0 +1,212 @@
+---
+import InviteTown from "./InviteTown.astro";
+import Mark from "./Mark.astro";
+import { campaign } from "../lib/area-interest";
+import { site } from "../data/site";
+const { town = "" } = Astro.props;
+---
+
+<section class="interest" id="register-interest" aria-labelledby="interest-heading" data-interest>
+  <h2 id="interest-heading">Bring EDD to <span data-requested-town>{town || "your town"}</span></h2>
+  <p class="how">When enough local takeaways and drivers register, we’ll invest in launching here.</p>
+  <form method="post" action="/api/website-enquiry" aria-labelledby="interest-heading">
+    <input type="hidden" name="campaign" value={campaign} />
+    <input type="hidden" name="startedAt" />
+    <label class="sr-only" aria-hidden="true">
+      Leave this field empty
+      <input type="text" name="website" autocomplete="off" tabindex="-1" />
+    </label>
+    <fieldset>
+      <legend class="sr-only">Register interest as a takeaway or a driver</legend>
+      <div class="choices">
+        <label>
+          <input type="radio" name="enquiryType" value="takeaway" required />
+          <span><Mark name="shop" size={20} /> I run a takeaway</span>
+        </label>
+        <label>
+          <input type="radio" name="enquiryType" value="driver" required />
+          <span><Mark name="helmet" size={20} /> I’m a driver</span>
+        </label>
+      </div>
+    </fieldset>
+    <label class="field">
+      Town or city
+      <input
+        name="city" type="text" autocomplete="address-level2" maxlength="70"
+        data-town required value={town} placeholder="e.g. Stirling"
+      />
+    </label>
+    <div data-pilot hidden>
+      <p><strong>Perth is our pilot area.</strong> You can apply now.</p>
+      <a class="text-link" href="/locations/perth/">See how to join in Perth <Mark name="arrow" size={17} /></a>
+    </div>
+    <div data-entry>
+      <label class="field">
+        Email address
+        <input name="email" type="email" autocomplete="email" maxlength="254" required />
+      </label>
+      <p class="consent">
+        We’ll email you about launching in your area. Joining the list is free and doesn’t commit you to anything.{" "}
+        <a href="/legal/privacy-notice/#website-enquiries">Privacy notice</a>
+      </p>
+      <button class="pill red request" type="submit">
+        <Mark name="pin" size={19} /> <span>Register my interest</span>
+      </button>
+      <div class="problem" hidden role="alert" tabindex="-1">
+        <p></p>
+        <a href={"mailto:" + site.email}>Email {site.email}</a>
+      </div>
+    </div>
+  </form>
+  <div data-success hidden tabindex="-1">
+    <span class="tick"><Mark name="check" size={27} /></span>
+    <h2>You’re on the list for <em data-place></em>.</h2>
+    <p>We’ll email you when there’s launch news for your area.</p>
+  </div>
+  <noscript><p>To register by email, send your town and whether you’re a takeaway or driver to <a href={"mailto:" + site.email}>{site.email}</a>.</p></noscript>
+  <InviteTown town={town} />
+</section>
+
+<script>
+  import { isPerth, townHint, townName } from "../lib/area-interest";
+  for (const card of document.querySelectorAll<HTMLElement>("[data-interest]")) {
+    const form = card.querySelector("form")!;
+    const city = form.querySelector<HTMLInputElement>("[data-town]")!;
+    const roles = form.querySelectorAll<HTMLInputElement>("[name=enquiryType]");
+    const email = form.querySelector<HTMLInputElement>("[name=email]")!;
+    const submit = form.querySelector<HTMLButtonElement>(".request")!;
+    const caption = submit.querySelector("span")!;
+    const problem = form.querySelector<HTMLElement>(".problem")!;
+    const success = card.querySelector<HTMLElement>("[data-success]")!;
+    const sign = document.querySelector<HTMLElement>("[data-map-label]")!;
+    const userTown = card.querySelector<HTMLElement>("[data-requested-town]")!;
+    const params = new URLSearchParams(location.search);
+    const requested = townName(params.get("town"));
+    if (requested && !city.value) city.value = requested;
+    const chosen = params.get("as");
+    for (const role of roles) if (chosen === role.value) role.checked = true;
+    form.querySelector<HTMLInputElement>("[name=startedAt]")!.value = String(Date.now());
+
+    function refresh() {
+      const value = townName(city.value);
+      const pilot = isPerth(value);
+      city.setCustomValidity("");
+      problem.hidden = true;
+      form.querySelector<HTMLElement>("[data-pilot]")!.hidden = !pilot;
+      form.querySelector<HTMLElement>("[data-entry]")!.hidden = pilot;
+      email.disabled = submit.disabled = pilot;
+      sign.textContent = value || "Your town?";
+      userTown.textContent = value || "your town";
+    }
+    city.addEventListener("input", refresh);
+    city.dispatchEvent(new Event("input"));
+    window.addEventListener("pageshow", () => { if (!form.hidden) refresh(); });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submit.disabled || form.hidden) return;
+      const town = townName(city.value);
+      if (!town || isPerth(town)) {
+        if (isPerth(town)) refresh();
+        else {
+          city.setCustomValidity(townHint);
+          city.reportValidity();
+        }
+        return;
+      }
+      city.dispatchEvent(new Event("input"));
+      const data = Object.fromEntries(new FormData(form));
+      problem.hidden = true;
+      submit.disabled = city.readOnly = email.readOnly = true;
+      for (const role of roles) role.disabled = true;
+      caption.textContent = "Registering…";
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: JSON.stringify(data),
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(20000),
+        });
+        const result = await res.json().catch(() => null);
+        if (!res.ok || result?.ok !== true) {
+          problem.querySelector("p")!.textContent = res.status === 400 && typeof result?.message === "string"
+            ? result.message
+            : "We couldn’t save your interest. Please try again or email us.";
+          problem.hidden = false;
+          problem.focus();
+          return;
+        }
+        email.value = "";
+        form.hidden = true;
+        card.querySelector<HTMLElement>("#interest-heading")!.hidden = true;
+        card.querySelector<HTMLElement>(".how")!.hidden = true;
+        success.querySelector<HTMLElement>("[data-place]")!.textContent = town;
+        success.hidden = false;
+        success.focus();
+      } catch {
+        problem.querySelector("p")!.textContent = "We couldn’t confirm your signup. Check your connection or email us.";
+        problem.hidden = false;
+        problem.focus();
+      } finally {
+        submit.disabled = city.readOnly = email.readOnly = false;
+        for (const role of roles) role.disabled = false;
+        caption.textContent = "Register my interest";
+      }
+    });
+  }
+</script>
+<style>
+  .interest {
+    min-width: 0; padding: clamp(22px, 2.6vw, 36px);
+    background: white; color: var(--ink); border: 2px solid;
+    border-radius: 25px; box-shadow: 6px 6px 0 var(--ink);
+  }
+  h2 { font-size: clamp(1.68rem, 2.45vw, 2.35rem); text-wrap: pretty; }
+  .how { margin: 12px 0 19px; line-height: 1.46; }
+  .choices { display: grid; grid-template-columns: 1.1fr 1fr; gap: 9px; }
+  .choices label { position: relative; min-width: 0; cursor: pointer; }
+  .choices input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  .choices span {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 49px; height: 100%; font-size: 0.97rem; font-weight: 800; line-height: 1.15;
+    border: 1.5px solid #987768; border-radius: 28px; padding: 8px;
+    transition: background-color .18s ease, color .18s ease;
+  }
+  .choices label:hover span { background: #fff2d7; }
+  .choices input:checked + span { background: var(--ink); color: white; border-color: var(--ink); }
+  .choices input:checked + span :global(svg) { color: var(--gold); }
+  .choices input:focus-visible + span { outline: 3px solid #1865b2; outline-offset: 3px; }
+  .field { display: grid; gap: 5px; font-size: .92rem; font-weight: 800; margin-top: 15px; }
+  .field input {
+    font-size: 1rem; line-height: 1.4; font-weight: 500;
+    background: var(--paper); padding: 11px 13px; width: 100%; min-width: 0;
+    border: 1.5px solid #a28d78; border-radius: 12px; scroll-margin-block: 36px;
+  }
+  .field input::placeholder { color: #755c50; }
+  .consent { margin-block: 13px 17px; color: #63463a; font-size: 0.85rem; }
+  a { color: var(--red); text-decoration: underline; font-weight: 800; text-underline-offset: 3px; }
+  .request { width: 100%; min-height: 52px; }
+  .request:disabled { opacity: .75; cursor: wait; }
+  [data-pilot], .problem { border-radius: 14px; padding: 14px; background: #ffedbe; margin-top: 14px; }
+  .problem { color: #81201c; background: #ffefeb; }
+  .tick {
+    display: inline-grid; place-items: center; width: 48px; height: 48px;
+    color: var(--ink); border: 2px solid; border-radius: 50%; background: var(--gold); margin-bottom: 16px;
+  }
+  [data-success] p { margin-top: 14px; }
+  @media (max-width: 550px) {
+    .interest { padding: 22px 16px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink); }
+    .choices span { font-size: .86rem; gap: 6px; padding-inline: 4px; }
+    .choices { gap: 6px; }
+    .how { font-size: .96rem; }
+    h2 { font-size: clamp(1.4rem, 6.45vw, 1.82rem); }
+  }
+  @media (max-width: 385px) {
+    .choices span :global(svg) { display: none; }
+    .choices span { font-size: .82rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-success]:not([hidden]) { animation: invite .4s ease-out both; }
+    @keyframes invite { from { opacity: 0; transform: translateY(8px); } }
+  }
+</style>

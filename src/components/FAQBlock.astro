@@ -2,6 +2,8 @@
 interface FAQItem {
   question: string;
   answer: string;
+  link?: string;
+  label?: string;
 }
 
 interface Props {
@@ -20,6 +22,7 @@ const { items } = Astro.props;
           <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#a97c50]/20 bg-[#fff0cc] text-[#a96f40] shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] transition group-open:rotate-45">+</span>
         </summary>
         <p class="mt-3 text-sm leading-6 text-[#5d4c43]">{item.answer}</p>
+        {item.link && <a href={item.link} class="text-link mt-2">{item.label}</a>}
       </details>
     ))
   }

@@ -1,0 +1,80 @@
+---
+const { town = "", eager = false } = Astro.props;
+---
+
+<div class="town-map" aria-hidden="true">
+  <svg viewBox="0 0 520 258" fill="none" stroke="#581c16" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <path id="folded" d="M86 69L205 93 321 57 470 81 501 214 338 191 201 236 31 207Z" />
+      <clipPath id="map-outline"><use href="#folded" /></clipPath>
+      <pattern id="map-dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <circle cx="1" cy="1" r=".9" stroke="none" fill="#b4692d" />
+      </pattern>
+      <path id="roads" d="m69 140 121 22 85-28 179 30m-153-41 9 84M95 88l69 16 27 55 9 80M360 57l18 140m55-133-8 87 75-19M224 76l15 71m-85 40 67 9 89-34 77 11 27 50m-119-175-29 85m119-21 47 7 24 38 19 61" />
+    </defs>
+    <g stroke-width="2.6">
+      <use href="#folded" transform="translate(0,6)" fill="#5b2119" />
+      <use href="#folded" fill="#fff9eb" />
+      <g clip-path="url(#map-outline)">
+        <path d="m92 80 114 23 114-35 142 22 26 113-151-23-137 44-154-25Z" fill="#ffe49d" stroke="none" />
+        <path fill="#ffcb50" stroke="none" d="m206 103 114-35 17 112-137 44Z"/>
+        <path d="m85 81 125 22 59-14 35 100-102 39-149-27Z" fill="url(#map-dots)" opacity=".42" stroke="none" />
+        <path d="m196 224q27-7 38-51c10-47 83 10 104-33s27-21 55-35q17-8 30-37" stroke="#cb842a" stroke-width="18" />
+        <path d="m196 224q27-7 38-51c10-47 83 10 104-33s27-21 55-35q17-8 30-37" stroke="#94d6d3" stroke-width="15" />
+        <use href="#roads" stroke="#b06c35" stroke-width="10" />
+        <use href="#roads" stroke="#fffbdf" stroke-width="7" />
+        <path d="m205 93-4 144m120-181 17 134" stroke="#77291c" stroke-width="1.8" stroke-dasharray="3 4" opacity=".5"/>
+      </g>
+      <use href="#folded" />
+      <path class="route" stroke="#b42922" stroke-width="5" stroke-dasharray="7 10" d="M134 193c39 0 65 22 104 4 25-11 27-36 7-37-26-1-17 34 22 32 51-3 38-69 95-67" />
+      <ellipse cx="365" cy="126" rx="20" ry="5" fill="#8a321d" stroke="none"/>
+      <g class="pin">
+        <path d="M365 125c-10-17-40-37-40-66a40 40 0 1 1 80 0q0 24-40 66Z" fill="#b42922" stroke-width="4" />
+        <circle cx="365" cy="59" r="17" fill="#fff9eb" stroke-width="3.5"/>
+        <path d="m320 27-10-9m11 22-18-1m28-23-4-9m87 25 11-8m-13 20 15 1" stroke-width="3.3"/>
+      </g>
+      <g transform="translate(416 135) rotate(9)">
+        <path d="M0 0h44v46H0Z" fill="#fff9eb" />
+        <path d="M5 23h14v23H5Zm20 0h13v13H25Z" fill="#ffcb50" stroke-width="2"/>
+        <path d="M-5 9 1-5h42l6 14q-4 11-11 1-5 10-11 0-5 10-11 0-6 10-11 0Q0 20-5 9Z" fill="#b42922"/>
+        <path d="M7-3 3 10q4 6 10 0l3-13m9 0 3 13q4 7 9 0L34-3" stroke="none" fill="#fff9eb"/>
+      </g>
+      <path d="M5 219h75m-39 8h77m103 16h36m11 0h5M424 227h65m-23 7h47" stroke-width="1.9"/>
+    </g>
+  </svg>
+  <img class="on-the-way" src="/images/brand/edd-mascot-driver.png" width="390" height="350" alt="" loading={eager ? "eager" : "lazy"} />
+  <span class="sign" data-map-label>{town || "Your town?"}</span>
+</div>
+<style>
+  .town-map { container-type: inline-size; position: relative; width: 100%; }
+  svg { width: 100%; display: block; height: auto; }
+  .on-the-way { position: absolute; width: 37%; height: auto; bottom: 12%; left: 0; }
+  .sign {
+    position: absolute;
+    left: 30%;
+    top: 9%;
+    max-width: 31%;
+    background: var(--paper);
+    font: 700 clamp(.57rem, 5.58cqw, 1.95rem)/1.15 var(--script);
+    padding: 0.06em 0.4em 0.12em;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 50px;
+    box-shadow: 2px 3px 0 var(--ink);
+    transform: rotate(-7deg);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  @container (max-width: 280px) {
+    .sign { max-width: 36%; left: 26%; border-width: 1px; box-shadow: 1px 1px 0 var(--ink); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pin { transform-origin: 365px 125px; animation: point 620ms cubic-bezier(.2,.95,.4,1.4) both; }
+    .on-the-way { animation: scoot 620ms ease-out both; }
+    .route { animation: trail 2.8s linear; }
+    @keyframes scoot { from { transform: translateX(-15%); opacity: 0; } }
+    @keyframes point { from { transform: translateY(-16px) scale(.65); opacity: 0; } }
+    @keyframes trail { from { stroke-dashoffset: 51; } }
+  }
+</style>

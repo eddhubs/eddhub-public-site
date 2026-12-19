@@ -1,21 +1,21 @@
 ---
 import Mark from "./Mark.astro";
 import { navLinks } from "../data/nav";
-const links = [...navLinks.slice(0, 4), { href: "/faqs", label: "FAQs" }];
+const links = [...navLinks.slice(0, 4), { href: "/faqs", label: "FAQs" }, {href: "/locations", label: "Your town"}];
 const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
 <header class="site-head">
   <div class="bonus-bar">
-    <a href="/perth-driver-launch-bonus/">
+    <a href="/driver-launch-bonus/">
       <Mark name="gift" size={18} />
-      <strong>£50 Perth driver bonus</strong>
-      <span>First 20 to qualify · 10 eligible runs</span>
+      <strong>£50 driver launch bonus</strong>
+      <span>First 20 per city · 10 eligible runs</span>
       <b>
         See the deal <Mark name="arrow" size={17} />
       </b>
     </a>
-    <a href="/perth-driver-launch-bonus/terms/">Terms</a>
+    <a href="/driver-launch-bonus/terms/">Terms</a>
   </div>
   <div class="mast">
     <div class="wrap mast-row">
@@ -25,6 +25,7 @@ const here = Astro.url.pathname.replace(/\/$/, "");
       <nav aria-label="Main" class="main-nav">
         {links.map((link) => (
           <a href={link.href + "/"} aria-current={here === link.href ? "page" : undefined}>
+            {link.href === "/locations" && <Mark name="pin" size={17} />}
             {link.label}
           </a>
         ))}
@@ -46,9 +47,9 @@ const here = Astro.url.pathname.replace(/\/$/, "");
       </div>
     </div>
     <nav id="menu" aria-label="Mobile" hidden>
-      {[...links, navLinks[4], navLinks[5], { href: "/contact", label: "Enquiries" }].map((link) => (
+      {[...links, navLinks[5], { href: "/contact", label: "Enquiries" }].map((link) => (
         <a href={link.href === "/contact" && here === "/contact" ? "#contact-form-area" : link.href + "/"} aria-current={here === link.href ? "page" : undefined}>
-          {link.label}
+          {link.href === "/locations" ? "Bring EDD to your town" : link.label}
           <Mark name="arrow" />
         </a>
       ))}

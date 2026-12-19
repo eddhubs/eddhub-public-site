@@ -1,0 +1,44 @@
+---
+import TownScene from "./TownScene.astro";
+import Mark from "./Mark.astro";
+const { role } = Astro.props;
+---
+<section class="area-banner" id="next-stop">
+  <div class="wrap local">
+    <div>
+      <h2>Keep more.<br/><em>Make more.</em></h2>
+      <p class="reason">
+        {role === "driver"
+          ? "Want a say in your pay closer to home? Put your town on the map and invite a local takeaway."
+          : role === "takeaway"
+            ? "Want to spend less on deliveries? Put your town on the map and invite a driver you trust."
+            : "Know a takeaway facing high fees or a driver tired of low offers? Get them involved."}
+      </p>
+      <p>When enough takeaways and drivers register in your area, we’ll invest in launching there.</p>
+      <a class="pill red" href={role ? "/locations/?as=" + role : "/locations/"}>
+        <Mark name="pin" size={20} /> Bring EDD to my town <Mark name="arrow" size={18} />
+      </a>
+    </div>
+    <div class="view"><TownScene /></div>
+  </div>
+</section>
+<style>
+  .area-banner { background: #ffe8a8; }
+  .local {
+    padding-block: clamp(46px,5vw,84px);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6%;
+  }
+  .view { transform: rotate(2deg); }
+  h2 { font-size: clamp(3.25rem, 5.55vw, 5.6rem); line-height: .94; letter-spacing: -.047em; }
+  p { margin-top: 12px; max-width: 31em; font-size: 1.05rem; }
+  .reason { font-weight: 780; margin-top: 21px; font-size: 1.16rem; line-height: 1.35; }
+  .pill { margin-top: 23px; }
+  @media (max-width: 760px) {
+    .local { grid-template-columns: 1fr; gap: 0; text-align: center; padding-block: 37px 30px; }
+    .view { width: min(94%, 380px); margin: 26px auto 0; }
+    h2 { font-size: clamp(2.7rem, 12.7vw, 4.2rem); }
+    .reason { font-size: 1.06rem; margin-top: 19px; }
+    p { margin-inline: auto; font-size: .97rem; }
+    .pill { font-size: .98rem; padding-inline: 14px; }
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import AreaLink from "../components/AreaLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Mark from "../components/Mark.astro";
 import Guide from "../components/Guide.astro";
@@ -27,6 +28,7 @@ import { seo } from "../data/site";
               Compare costs <Mark name="down" size={18} />
             </a>
           </div>
+          <AreaLink role="takeaway" />
           <Guide line="Check the address and pay, then tap Send run." />
           <p class="fine mt-5 text-sm">
             * Switch on Document reading and set up Automatic driver pay in Account. Check all suggestions
@@ -48,10 +50,9 @@ import { seo } from "../data/site";
             alt="EDD scanning an order slip"
             loading="lazy"
           />
-          <h2>Keep the kitchen moving.</h2>
+          <h2>Keep delivery costs <em>under your control.</em></h2>
           <p class="summary">
-            Keep your regular drivers. Use EDD when you need backup. Customers still order from you and
-            pay you directly.
+            Set your own rates and check the driver pay before you send. Keep your regular drivers and use EDD when you need backup.
           </p>
           <a class="text-link mt-4" href="/how-it-works/">
             Follow a run <Mark name="arrow" size={18} />

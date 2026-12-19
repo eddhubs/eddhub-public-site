@@ -348,6 +348,113 @@ try {
   assert.equal(submitted.length, 5);
   await page.unroute(base + "/api/website-enquiry");
 
+  await goto("/");
+  await contains(".bonus-bar", /First 20 per city · 10 eligible runs/);
+  await click(".bonus-bar a:first-child");
+  await page.waitForURL(base + "/driver-launch-bonus/");
+  await contains("main", /Every city we launch in gets 20 places/);
+  assert.doesNotMatch(await page.locator("main").innerText(), /perth/i);
+  assert.ok((await page.locator('meta[property="og:image"]').getAttribute("content")).endsWith("/driver-launch-bonus.jpg"));
+  await shot("bonus-phone");
+  await click(".bonus-bar a:last-child");
+  await page.waitForURL(base + "/driver-launch-bonus/terms/");
+  await contains("#promotion-limit", /separately in each city/);
+  await contains("#eligible-run", /pickup location/);
+  await contains("#one-bonus", /cannot take another city/);
+  await contains("#changes", /does not reset/);
+  assert.doesNotMatch(await page.locator("article").innerText().then(s => s.replace("1D Cross Street, Perth, PH2 8JQ", "")), /perth/i);
+  await shot("bonus-terms-phone");
+
+  // Exercise both sides of a local invitation. No contact, clipboard or share leaves this fixture.
+  const interestPosts = [];
+  await page.route(base + "/api/website-enquiry", async route => {
+    interestPosts.push(route.request().postDataJSON());
+    await route.fulfill({ json: { ok: interestPosts.length > 1 } });
+  });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", { value: async (draft) => { window.testShare = draft; } });
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (value) => { window.testCopy = value; } },
+    });
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await goto("/for-drivers/");
+  await contains("h1", /Don’t just reject\.\s*Have a say!/);
+  await click(".area-link");
+  await page.waitForLoadState();
+  const townField = page.locator("[data-town]");
+  const interest = page.locator("[data-interest]");
+  const register = interest.locator("button[type=submit]");
+  const localEmail = interest.locator("[name=email]");
+  assert.ok(await interest.locator("[value=driver]").isChecked());
+  await townField.fill("Perth");
+  assert.ok(await interest.locator("[data-pilot]").isVisible());
+  assert.ok(await register.isHidden());
+  await click("[data-pilot] a");
+  await page.waitForLoadState();
+  assert.equal(new URL(page.url()).pathname, "/locations/perth/");
+  for (const role of ["driver", "takeaway"]) {
+    assert.ok(await page.locator('main a[href="https://eddhub.app/' + role + '/register"]').isVisible());
+  }
+  await goto("/for-takeaways/");
+  await contains(".butter h2", /Keep delivery costs\s+under your control/);
+  await click(".area-link");
+  await page.waitForLoadState();
+  assert.ok(await interest.locator("[value=takeaway]").isChecked());
+  await townField.fill("user@example.test");
+  await localEmail.fill("demo@example.test");
+  await register.click();
+  assert.equal(interestPosts.length, 0);
+  await townField.fill("St. Andrews");
+  await contains("[data-map-label]", /St\. Andrews/);
+  await audit(page, "town interest selected");
+  await register.click();
+  await interest.locator(".problem").waitFor();
+  assert.equal(await localEmail.inputValue(), "demo@example.test");
+  await register.click();
+  await interest.locator("[data-success]").waitFor();
+  await contains("[data-success]", /St\. Andrews/);
+  assert.equal(await localEmail.inputValue(), "");
+  assert.equal(interestPosts.length, 2);
+  assert.equal(interestPosts[1].enquiryType, "takeaway");
+  assert.equal(interestPosts[1].campaign, "keep-more-make-more");
+  assert.equal(interestPosts[1].city, "St. Andrews");
+  await click("[data-share]");
+  await click("[data-copy]");
+  const [draft, copy] = await page.evaluate(() => [window.testShare, window.testCopy]);
+  const whatsApp = new URL(await page.locator("[data-whatsapp]").getAttribute("href"));
+  assert.equal(whatsApp.origin, "https://wa.me");
+  assert.equal(whatsApp.searchParams.get("text"), copy);
+  assert.equal(copy, draft.text + "\n" + draft.url);
+  assert.doesNotMatch(copy, /demo|example\.test|as=/);
+  assert.equal(draft.url, "https://eddhub.co.uk/locations/?town=St.+Andrews");
+  await audit(page, "local invitation shared");
+  const received = new URL(draft.url);
+  await goto(received.pathname + received.search);
+  assert.equal(await townField.inputValue(), "St. Andrews");
+  assert.equal(await interest.locator("input:checked").count(), 0);
+  assert.equal(await localEmail.inputValue(), "");
+  await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error("Denied"); }; });
+  await click("[data-copy]");
+  assert.equal(await interest.locator("textarea").inputValue(), copy);
+  await townField.fill("Stirling");
+  assert.ok(await interest.locator("textarea").isHidden());
+  await interest.locator("[value=driver]").check();
+  await localEmail.fill("fictional@example.test");
+  await register.click();
+  await interest.locator("[data-success]").waitFor();
+  assert.equal(interestPosts[2].enquiryType, "driver");
+  assert.equal(interestPosts[2].city, "Stirling");
+  for (const city of ["Dundee", "Fife"]) {
+    await goto("/locations/" + city.toLowerCase() + "/");
+    assert.equal(await townField.inputValue(), city);
+    await click("[data-copy]");
+    assert.ok((await page.evaluate(() => window.testCopy)).endsWith("?town=" + city));
+  }
+  await goto("/locations/?town=Stirling");
+  await shot("invite-phone");
+  await page.unroute(base + "/api/website-enquiry");
+
   for (const [width, height] of [[320, 640], [736, 375], [1440, 900]]) {
     await page.setViewportSize({width, height});
     await goto("/legal/privacy-notice/#website-enquiries");
@@ -399,7 +506,7 @@ try {
       if (overflow > 1) report.errors.push(path + " " + width + " overflow by " + overflow);
     }
     if (
-      ["/", "/contact/", "/for-drivers/", "/for-takeaways/", "/pricing/", "/perth-driver-launch-bonus/"].includes(path)
+      ["/", "/contact/", "/locations/", "/for-drivers/", "/for-takeaways/", "/pricing/", "/driver-launch-bonus/"].includes(path)
     )
       await shot(path === "/" ? "home-desktop" : path.split("/")[1] + "-desktop");
     if (path === "/")

@@ -19,21 +19,21 @@ export const site = {
 
 export const seo = {
   home: {
-    title: "EDD Hub | A fairer deal on wheels in Perth",
+    title: "Keep more. Make more. | EDD Hub",
     description:
-      "Perth takeaways set the driver fee. Independent drivers choose the runs that work for them. Compare your costs or apply to drive with EDD Hub.",
+      "Takeaways could save on deliveries. Drivers get a say in their pay. Join the Perth pilot or register interest and invite EDD Hub to your town.",
     path: "/"
   },
   takeaways: {
     title: "Takeaways | EDD Hub delivery support",
     description:
-      "Scan a slip and check the suggested driver pay before sending a run. EDD handles weekly payments automatically.",
+      "Keep delivery costs under your control. Scan the slip, check the driver pay and send. EDD handles weekly payments automatically.",
     path: "/for-takeaways"
   },
   drivers: {
     title: "Drive with EDD Hub | Local delivery opportunities",
     description:
-      "See the pay and route first. Accept the posted price, pass, or bid for more on eligible runs. Find out how to qualify for the Perth driver launch bonus.",
+      "Don’t just reject. Have a say! Check the pay and route first. Accept, pass or bid for more on eligible runs. See how to qualify for the £50 driver bonus.",
     path: "/for-drivers"
   },
   howItWorks: {
@@ -49,15 +49,15 @@ export const seo = {
     path: "/pricing"
   },
   locations: {
-    title: "EDD Hub locations | Local overflow delivery rollout",
+    title: "Bring EDD Hub to your town | Keep more. Make more.",
     description:
-      "EDD Hub is starting locally and building waiting lists for future rollout areas. Register interest for your town or city.",
+      "Register as a takeaway or driver and invite someone nearby. When enough local takeaways and drivers join the list, we’ll invest in launching EDD Hub in your area.",
     path: "/locations"
   },
   perth: {
-    title: "Perth takeaway delivery support | EDD Hub",
+    title: "Perth pilot for takeaways and drivers | EDD Hub",
     description:
-      "Overflow delivery support for Perth takeaways. Register interest as a takeaway or independent driver for the Perth rollout.",
+      "Join the EDD Hub pilot in Perth. Register a takeaway or apply as a driver. Outside Perth? Invite EDD Hub to your town.",
     path: "/locations/perth"
   },
   dundee: {
@@ -84,17 +84,17 @@ export const seo = {
       "Learn how EDD Hub supports clearer delivery coordination with driver review, job references, status timelines, and issue reporting.",
     path: "/safety-and-trust"
   },
-  perthDriverLaunchBonus: {
-    title: "£50 Perth Driver Launch Bonus | EDD Hub",
+  driverLaunchBonus: {
+    title: "£50 Driver Launch Bonus | EDD Hub",
     description:
-      "Join the EDD Hub Perth driver pilot. Complete your first 10 eligible EDD Hub runs and qualify for a £50 launch bonus. Available to the first 20 qualifying drivers. T&Cs apply.",
-    path: "/perth-driver-launch-bonus"
+      "The first 20 drivers to qualify in each city earn £50 on top of run pay. Complete 10 eligible runs in one city. One bonus per driver. Terms apply.",
+    path: "/driver-launch-bonus"
   },
-  perthDriverLaunchBonusTerms: {
-    title: "Perth Driver Launch Bonus Terms | EDD Hub",
+  driverLaunchBonusTerms: {
+    title: "Driver Launch Bonus Terms | EDD Hub",
     description:
-      "The terms for the EDD Hub Perth Driver Launch Bonus promotion and qualifying eligible runs.",
-    path: "/perth-driver-launch-bonus/terms"
+      "£50 for the first 20 qualifying drivers in each city. Check eligible runs, the one-bonus limit and when EDD Hub pays.",
+    path: "/driver-launch-bonus/terms"
   },
   faqs: {
     title: "FAQs | EDD Hub",
