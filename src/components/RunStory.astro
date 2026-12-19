@@ -1,4 +1,5 @@
 ---
+import { slipNote } from "../data/site";
 import Mark from "./Mark.astro";
 import Slip from "./Slip.astro";
 import Bid from "./Bid.astro";
@@ -6,10 +7,10 @@ const flow = [
   {
     role: "takeaway",
     steps: [
-      ["Snap the slip.", "AI reads the address. EDD fills in driver pay automatically.*"],
-      ["Check and send.", "Check the details and pay, then tap Send run."],
+      ["Snap", "Take a photo of the order slip."],
+      ["Send", "Check the address and driver pay, then tap Send run."],
     ],
-    note: "* Turn on Document reading and set your area or mileage rates in Account. You can edit the suggested pay.",
+    note: slipNote,
   },
   {
     role: "driver",
@@ -25,7 +26,7 @@ const flow = [
 <section class="story" id="how-it-works">
   <div class="wrap">
     <div class="chapter">
-      <h2>How it works</h2>
+      <h2><span data-takeaway-heading>Snap <em>and Send</em></span><span data-driver-heading hidden>How it works</span></h2>
       <div class="switch" role="group" aria-label="Show steps for">
         <button type="button" data-role="takeaway" aria-pressed="true">
           Takeaways
@@ -59,7 +60,7 @@ const flow = [
               </span>
             </button>
           ))}
-          <p class="story-note">{note}</p>
+          <p class:list={["story-note", { "slip-note": role === "takeaway" }]}>{note}</p>
           <a class="text-link" href={role === "takeaway" ? "/for-takeaways/" : "/for-drivers/"}>
             {role === "takeaway" ? "Explore takeaway tools" : "Explore driver pay"}{" "}
             <Mark name="arrow" size={19} />
@@ -80,6 +81,8 @@ const flow = [
       (button) =>
         (button.onclick = () => {
           switches.forEach((t) => t.setAttribute("aria-pressed", String(t === button)));
+          section.querySelector<HTMLElement>("[data-takeaway-heading]")!.hidden = button.dataset.role !== "takeaway";
+          section.querySelector<HTMLElement>("[data-driver-heading]")!.hidden = button.dataset.role !== "driver";
           stories.forEach((s) => (s.hidden = s.dataset.story !== button.dataset.role));
         }),
     );

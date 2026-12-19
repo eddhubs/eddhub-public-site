@@ -6,7 +6,7 @@ import Guide from "../components/Guide.astro";
 import Compare from "../components/Compare.astro";
 import Finish from "../components/Finish.astro";
 import Slip from "../components/Slip.astro";
-import { seo } from "../data/site";
+import { seo, slipNote } from "../data/site";
 ---
 
 <BaseLayout {...seo.takeaways}>
@@ -14,12 +14,8 @@ import { seo } from "../data/site";
     <section class="detail">
       <div class="wrap two">
         <div>
-          <h1>
-            Snap the slip.
-            <br />
-            <em>Check and send.</em>
-          </h1>
-          <p class="summary">AI reads the delivery details. Your saved rates fill in the driver pay.*</p>
+          <h1>Snap <em>and Send</em></h1>
+          <p class="slip-note">{slipNote}</p>
           <div class="actions">
             <a class="pill red" href="https://eddhub.app/takeaway/register">
               Register a takeaway <Mark name="up" size={18} />
@@ -30,10 +26,6 @@ import { seo } from "../data/site";
           </div>
           <AreaLink role="takeaway" />
           <Guide line="Check the address and pay, then tap Send run." />
-          <p class="fine mt-5 text-sm">
-            * Switch on Document reading and set up Automatic driver pay in Account. Check all suggestions
-            before sending.
-          </p>
         </div>
         <Slip />
       </div>

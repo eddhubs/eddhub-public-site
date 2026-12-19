@@ -109,11 +109,19 @@ try {
   await contains("[data-none-plus]", /£367\.00/);
   await contains("[data-service]", /£13\.00/);
   await contains("[data-standard-service]", /£15\.00/);
-  await page.locator('[name="driver"]').fill("4");
-  await contains("[data-service]", /£11\.00/);
-  await contains("[data-base-none]", /£112\.00 less/);
-  await page.locator('[name="driver"]').fill("5");
+  assert.deepEqual(await page.locator(".ledger input").evaluateAll(nodes => nodes.map(el => el.name)), ["orders", "basket", "rate"]);
+  await page.evaluate(() => {
+    localStorage.setItem("eddhub.figures.v1", JSON.stringify({orders:"100",basket:"25",rate:"15",driver:"2"}));
+  });
+  await goto("/");
+  await contains("[data-service]", /£13\.00/);
+  await contains("[data-takeaway-heading]", /Snap and Send/);
+  await click('[data-role="driver"]');
+  assert.ok(await page.locator("[data-takeaway-heading]").isHidden());
+  await click('[data-role="takeaway"]');
+  assert.ok(await page.locator("[data-takeaway-heading]").isVisible());
   await page.locator('[name="orders"]').fill("50");
+  assert.ok(await page.evaluate(() => !("driver" in JSON.parse(localStorage.getItem("eddhub.figures.v1")))));
   await goto("/pricing/#compare");
   assert.equal(await page.locator('[name="orders"]').inputValue(), "50");
   await contains("[data-sub-diff]", /£30\.01 less/);
@@ -190,7 +198,8 @@ try {
   });
   await page.locator(".ask-edd").waitFor({ state: "hidden" });
   await page.locator("#how-it-works").screenshot({ path: out + "/practice-phone.png" });
-  await page.evaluate(() => window.scrollTo(0, 0));
+  // The compact Snap and Send demo may already occupy the corner on the first screen.
+  await page.locator("#join").evaluate((el) => el.scrollIntoView());
   await page.locator(".ask-edd").waitFor({ state: "visible" });
   await page.locator("[data-story=takeaway] .step").last().click();
   assert.ok(await page.locator("[data-send]").isVisible());
@@ -498,6 +507,16 @@ try {
       ids: Array.from(document.querySelectorAll("[id]"), (e) => e.id),
       links: Array.from(document.querySelectorAll("a[href]"), (e) => e.href),
     }));
+    if (["/", "/pricing/", "/for-takeaways/"].includes(path)) {
+      assert.equal(await page.locator(".ledger input").count(), 3);
+      assert.doesNotMatch(await page.locator(".compare").innerText(), /base driver pay/i);
+      await contains(".compare", /£5 delivery charge/);
+    }
+    if (["/", "/how-it-works/", "/for-takeaways/"].includes(path)) {
+      const title = path === "/for-takeaways/" ? "main h1" : "[data-takeaway-heading]";
+      await contains(title, /Snap and Send/);
+      assert.ok(await page.locator(".slip-note").evaluate(el => parseFloat(getComputedStyle(el).fontSize) < 15));
+    }
     ids.set(path, new Set(details.ids));
     for (const link of details.links) links.push([path, link]);
     for (const width of report.widths) {

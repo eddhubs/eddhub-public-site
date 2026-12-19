@@ -111,15 +111,15 @@ const answers: Topic[] = [
     name: "Cost comparison",
     examples:
       "just eat delivery fees|can edd beat just eat fees|compare just eat|15 percent|15|is edd cheaper than just eat|can i save money|calculator|calculate my savings|compare costs|how much can my takeaway save|commission|what if i pay an extra pound|who pays the extra £1|extra pound|better than 15 percent|order value",
-    text: "Enter your monthly orders, average food order, extra delivery commission and the base driver pay covered by the customer’s delivery charge. We compare both plans including the new 2% fee. A £1 increase for the driver costs the takeaway £1.02.",
+    text: "Enter monthly orders, average food order value and extra delivery commission. Both plans include the 2% weekly fee, assuming the customer’s £5 delivery charge covers £5 driver pay. Adding £1 for the driver costs the takeaway £1.02.",
     link: fees + "#compare",
     label: "Compare monthly costs",
   },
   {
     name: "Slip scanning",
     examples:
-      "scan|slip|ai|how can i scan an order slip|photo of my slip|can i take a photo|can i turn off slip scanning|how does ai work|can i enter the order manually|how do i send an order|scan a receipt|snap a photo|do i have to use ai|can a takeaway scan a ticket",
-    text: "Snap the slip. With Document reading and Automatic driver pay set up, EDD suggests delivery details and driver pay. Check, edit if needed, then send. Keep customer details out of website chat and use fictional slips for practice.",
+      "scan|slip|ai|how can i scan an order slip|photo of my slip|can i take a photo|can i turn off slip scanning|how does ai work|can i enter the order manually|how do i send an order|scan a receipt|snap a photo|snap and send|how does snap and send work|do i have to use ai|can a takeaway scan a ticket",
+    text: "Use Snap and Send to photograph the slip. Check the address and driver pay before sending. Enable Document reading and Automatic driver pay in Account for suggestions. Keep customer details out of website chat and use fictional slips for practice.",
     link: shop,
     label: "Try a sample slip",
   },

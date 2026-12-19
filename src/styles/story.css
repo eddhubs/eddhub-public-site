@@ -200,6 +200,13 @@
   margin: 20px 0;
   line-height: 0.98;
 }
+.slip-note {
+  max-width: 34em;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #623727;
+}
+.detail h1:has(+ .slip-note) { margin-bottom: 12px; }
 .detail .summary {
   margin-top: 22px;
 }

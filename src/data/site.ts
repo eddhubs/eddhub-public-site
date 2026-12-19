@@ -17,6 +17,8 @@ export const site = {
     "EDD Hub helps local takeaways access overflow delivery support from approved independent drivers."
 };
 
+export const slipNote = "With Document reading and Automatic driver pay enabled in Account, AI reads the slip and EDD suggests pay from your saved rates.";
+
 export const seo = {
   home: {
     title: "Keep more. Make more. | EDD Hub",
@@ -27,7 +29,7 @@ export const seo = {
   takeaways: {
     title: "Takeaways | EDD Hub delivery support",
     description:
-      "Keep delivery costs under your control. Scan the slip, check the driver pay and send. EDD handles weekly payments automatically.",
+      "Keep delivery costs under your control with Snap and Send. Check each run before sending. EDD handles weekly payments automatically.",
     path: "/for-takeaways"
   },
   drivers: {

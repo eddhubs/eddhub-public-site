@@ -60,7 +60,7 @@ export const faqs = [
   {
     question: "How do I compare EDD with Just Eat delivery?",
     answer:
-      "Use the extra commission you pay to have orders delivered. Exclude any ordering fees you’d still pay. The calculator uses 15% as an example. It compares both plans with and without an extra £1 from the takeaway to the driver. That adds £1.02 to the takeaway’s costs under the new terms.",
+      "Use the extra commission you pay to have orders delivered. Exclude any ordering fees you’d still pay. The calculator uses 15% as an example and assumes the customer’s £5 delivery charge covers £5 driver pay. It compares both plans with and without an extra £1 from the takeaway to the driver. That adds £1.02 to the takeaway’s costs under the new terms.",
   },
   {
     question: "Do drivers pay EDD’s run fee?",
@@ -87,7 +87,7 @@ export const faqs = [
   {
     question: "Can I create a run from a photo?",
     answer:
-      "Yes. Turn on Document reading and photograph the slip. Check the suggested address, postcode and driver pay, then send the run. You can correct the details or type them yourself.",
+      "Yes. Use Snap and Send to photograph the slip. Check the suggested address, postcode and driver pay before you send. You can correct the details or type them yourself.",
   },
   {
     question: "Who takes the food order?",
