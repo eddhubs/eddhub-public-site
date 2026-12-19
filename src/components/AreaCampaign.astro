@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import InterestForm from "./InterestForm.astro";
+import Underline from "./Underline.astro";
 import Mark from "./Mark.astro";
 import TownScene from "./TownScene.astro";
 import { locations } from "../data/locations";
@@ -16,12 +17,12 @@ const meta = town === "Dundee" ? seo.dundee : town === "Fife" ? seo.fife : seo.l
     <section class="campaign">
       <div class="wrap stage">
         <div class="pitch">
-          <h1>Keep more.<br /><em>Make more.</em></h1>
+          <h1>Keep more.<br /><Underline>Make more.</Underline></h1>
           <div class="promise">
             <p><Mark name="shop" size={21}/><span><strong>Takeaways</strong> Keep delivery costs under your control.</span></p>
             <p><Mark name="helmet" size={21}/><span><strong>Drivers</strong> Don’t just reject. Have a say!</span></p>
           </div>
-          <div class="illustration"><TownScene town={town} eager /></div>
+          <a class="illustration" href="#register-interest"><TownScene town={town} eager /><span class="sr-only"> Register local interest</span></a>
           <a href="/locations/perth/" class="in-perth"><Mark name="pin" size={18}/> In Perth? Join the pilot <Mark name="arrow" size={17} /></a>
         </div>
         <InterestForm town={town} />
@@ -73,7 +74,7 @@ const meta = town === "Dundee" ? seo.dundee : town === "Fife" ? seo.fife : seo.l
     line-height: .95; margin-left: -.035em;
   }
   .promise {
-    margin-top: 24px; max-width: 29em; font-size: clamp(1.05rem, 1.44vw, 1.27rem);
+    margin-top: 36px; max-width: 29em; font-size: clamp(1.05rem, 1.44vw, 1.27rem);
     letter-spacing: -.015em; line-height: 1.48;
   }
   .promise p { display: flex; gap: 12px; align-items: flex-start; }
@@ -102,7 +103,7 @@ const meta = town === "Dundee" ? seo.dundee : town === "Fife" ? seo.fife : seo.l
     }
     .illustration { grid-column: 2; grid-row: 1; margin: 0; }
     h1 { font-size: clamp(2rem, 8.05vw, 3.55rem); }
-    .promise { grid-column: 1 / -1; font-size: 1rem; margin-top: 16px; max-width: none; }
+    .promise { grid-column: 1 / -1; font-size: 1rem; margin-top: 21px; max-width: none; }
     .promise p + p { margin-top: 9px; }
     .promise p { gap: 8px; line-height: 1.36; }
     .in-perth { grid-column: 1 / -1; font-size: .93rem; }

@@ -1,4 +1,7 @@
 ---
+import SceneHero from "../components/SceneHero.astro";
+import Underline from "../components/Underline.astro";
+import TillScene from "../components/TillScene.astro";
 import AreaLink from "../components/AreaLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Compare from "../components/Compare.astro";
@@ -11,28 +14,18 @@ import { seo } from "../data/site";
 
 <BaseLayout {...seo.pricing}>
   <main>
-    <section class="paper-head">
-      <div class="wrap">
-        <h1>
-          Pay by the run.
-          <br />
-          <em>Keep the basket.</em>
-        </h1>
-        <p>
-          You set the driver pay. Add the run fee below and a 2% weekly service fee. The price of the
-          food never enters the calculation.
-        </p>
-        <div class="actions">
-          <a class="pill red" href="#compare">
-            Compare costs <Mark name="down" size={18} />
-          </a>
-          <a class="text-link" href="/legal/payment-billing/">
-            Billing terms <Mark name="arrow" size={18} />
-          </a>
-        </div>
-        <AreaLink role="takeaway" />
-      </div>
-    </section>
+    <SceneHero scale="wide">
+      <Fragment slot="headline">Pay <i>by the</i> run.<br /><Underline>Keep <i>the</i> basket.</Underline></Fragment>
+      <p><strong>Another pizza in the same order?</strong> Your run fee stays the same.
+        You set the driver pay. Add the run fee and a 2% weekly service fee under the new terms.</p>
+      <Fragment slot="actions">
+        <a class="pill red" href="#plans">See run fees <Mark name="down" size={18} /></a>
+        <a class="text-link" href="/legal/payment-billing/">Billing terms <Mark name="arrow" size={18} /></a>
+      </Fragment>
+      <AreaLink slot="links" role="takeaway" />
+      <TillScene slot="scene" />
+      <Fragment slot="note">One drop costs {pricingComparison[0].subscribedFee} per run on the {pricing.monthlySubscription.amountLabel} plan or {pricingComparison[0].noSubscriptionFee} without it. Driver pay and the service fee are extra.</Fragment>
+    </SceneHero>
     <section class="detail butter" id="plans">
       <div class="wrap two">
         <div>

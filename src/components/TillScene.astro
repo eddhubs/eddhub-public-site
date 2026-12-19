@@ -1,0 +1,120 @@
+---
+import { pricingComparison } from "../data/pricing";
+import Mark from "./Mark.astro";
+import SceneSign from "./SceneSign.astro";
+const { chips = false } = Astro.props;
+const fee = pricingComparison[0];
+---
+<div class="till">
+  <svg class="scene-art" viewBox="0 0 640 444" aria-hidden="true" fill="none" stroke="#651d1a"
+    stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <pattern id="kitchen-tiles" width="67" height="62" patternUnits="userSpaceOnUse">
+        <path d="M0 0h67M0 31h67M0 0v31m33 0v31" stroke="#e99634" stroke-width="3" />
+      </pattern>
+      <pattern id="print-dots" width="9" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+        <circle cx="4" cy="4" r="1.6" stroke="none" fill="#ce682b" />
+      </pattern>
+      <clipPath id="paper-slot"><rect x="0" y="0" width="349" height="281"/></clipPath>
+    </defs>
+    <path d="M54 395V234a185 185 0 0 1 186-184h158q187 0 188 184v161Z" stroke="none" fill="#ffce60"/>
+    <path d="M61 255Q40 77 205 53q129-10 240 0Q142 50 61 255Z" fill="url(#print-dots)" stroke="none"/>
+    <path d="M22 263h593v129H22Z" fill="url(#kitchen-tiles)" stroke="none" />
+    <path d="M10 256h620M22 265h591" stroke="#df8830" stroke-width="3"/>
+    <path d="M59 62 40 48m12 44H21" stroke="#b42922" stroke-width="6" />
+    <image href="/images/brand/edd-handover.webp" x="240" y="7" width="411" height="411" />
+    <path d="M50 326h260v68H50Z" fill="#a82920"/>
+    <path d="M51 389h263V262H51Z" fill="#da3b2b"/>
+    <rect x="66" y="251" width="238" height="41" rx="6" fill="#741f19" />
+    <g clip-path="url(#paper-slot)">
+      <g class="paper">
+        <path d="M70 281V33l16 8 16-11 16 11 16-11 16 11 16-11 16 11 16-11 16 11 16-11 16 11 16-11 17 11 16-9v249Z" fill="#fffdf4" />
+        <g stroke-width="2.4" stroke-dasharray="6 7" stroke="#b58053">
+          <path d="M90 104h186M90 214h186"/>
+        </g>
+        <g fill="#321815" stroke="none" text-anchor="middle" style="font: 800 26px var(--display)">
+          {chips ? (
+            <>
+              <text x="182" y="86">Same address</text>
+              <text x="182" y="149" style="font:700 41px var(--script)">1 burger</text>
+              <text x="182" y="192" fill="#b42922" class="extra" style="font:700 39px var(--script)">+ chips!</text>
+              <text x="182" y="254" fill="#b42922">Same run fee</text>
+            </>
+          ) : (
+            <>
+              <text x="182" y="85">1 drop · run fee</text>
+              <g style="font: 800 22px var(--font-sans)" text-anchor="start">
+                <text x="83" y="147">Subscribed</text>
+                <text x="83" y="191">No plan</text>
+              </g>
+              <g fill="#ad2821" text-anchor="end">
+                <text x="284" y="147">{fee.subscribedFee}</text>
+                <text x="284" y="191">{fee.noSubscriptionFee}</text>
+              </g>
+              <path d="M125 251v-20m7 0v20m8 0v-19m10 0v20m5 0v-20m14 0v20m6 0v-20m8 0v20m11-20v20m8 0v-20m6 0v20m5-20v20m9 0v-20m8 0v20m10-20v20" stroke="#542019" stroke-width="4"/>
+            </>
+          )}
+        </g>
+      </g>
+    </g>
+    <rect x="38" y="282" width="287" height="100" rx="12" fill="#d2372b"/>
+    <path d="M42 364h280v15H42Z" fill="#a92b20" stroke="none"/>
+    <rect x="38" y="364" width="287" height="32" rx="6" fill="#bd3025"/>
+    <path d="M153 380h57" stroke="#601d1d" stroke-width="7"/>
+    {Array.from({length:5},(_,i) => [298,329].map(y=>(
+      <rect x={56+i*37} y={y} width="28" height="20" rx="5" fill={i===4?"#ffbd43":"#fff2cf"} stroke-width="3.5"/>
+    )))}
+    <rect x="247" y="298" width="59" height="51" rx="8" fill="#ffbd43"/>
+    <path d="m264 323 10 10 18-21" stroke-width="6"/>
+    {chips && (
+      <g class="extra" transform="translate(495 235)">
+        <g fill="#ffcf56" stroke-width="4">
+          {[-20, -8, 6, 20, -14, 13].map((r,i)=>(
+            <rect x={19+i*13} y={[22,4,19,10,28,38][i]} width="15" height="114" rx="3" transform={`rotate(${r} ${27+i*13} 93)`} />
+          ))}
+        </g>
+        <path d="M0 62Q57 98 115 62l-12 98H12Z" fill="#c42c23"/>
+        <path d="m20 124 74-10m-53 22 40-5" stroke="#ffd360" stroke-width="7"/>
+        <path d="m64-10 1-20m21 30 9-22m11 30 14-11" stroke="#ad2821" />
+      </g>
+    )}
+    <rect x="8" y="393" width="623" height="22" rx="8" fill="#ffbb45"/>
+    <path d="M30 401h109m18 0h13m356 0h46" stroke="#fff9eb" stroke-width="4"/>
+    <path d="M27 425h135m-84 10h57m353-10h114m9 0h11"/>
+  </svg>
+  {chips ? (
+    <>
+      <button type="button" aria-pressed="false" class="chips">
+        <Mark name="shop" size={20}/><span>Add a side of chips</span>
+      </button>
+      <p class="sr-only" role="status"></p>
+    </>
+  ) : <SceneSign href="#compare" label="Compare costs" icon="pound" />}
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".chips").forEach((button) => {
+    button.onclick = () => {
+      const added = button.getAttribute("aria-pressed") === "false";
+      button.setAttribute("aria-pressed", String(added));
+      button.querySelector("span")!.textContent = added ? "Remove the chips" : "Add a side of chips";
+      button.parentElement!.querySelector("[role=status]")!.textContent =
+        added ? "Burger and chips, same address. The run fee stays the same." : "One burger, same run fee.";
+    };
+  });
+</script>
+<style>
+  .extra { opacity: 0; transition: opacity .23s; }
+  .till:has([aria-pressed="true"]) .extra { opacity: 1; }
+  .chips {
+    position: relative; display: flex; align-items: center; gap: .6em; justify-content: center;
+    width: fit-content; margin: -6% auto .4em; border: 3px solid var(--ink);
+    font-size: clamp(1rem,1.45vw,1.35rem); font-weight: 850; min-height: 48px;
+    line-height: 1.18; padding: .62em 1em; background: var(--paper); transform: rotate(-2deg);
+    border-radius: 14px; box-shadow: 0 5px var(--ink);
+  }
+  .chips:hover, .chips[aria-pressed="true"] { background: #ffdf82; }
+  @media (prefers-reduced-motion: no-preference) {
+    .paper { animation: print-ticket .72s cubic-bezier(.4,0,.15,1) both; }
+    @keyframes print-ticket { from { transform: translateY(145px); } }
+  }
+</style>

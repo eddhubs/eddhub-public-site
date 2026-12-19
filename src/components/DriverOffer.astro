@@ -1,0 +1,42 @@
+---
+import Bid from "./Bid.astro";
+import Mark from "./Mark.astro";
+import SceneSign from "./SceneSign.astro";
+import StreetScene from "./StreetScene.astro";
+---
+<details class="offer-demo">
+  <summary>
+    <span class="offer-picture">
+      <StreetScene />
+      <SceneSign label="Try a £5 offer" icon="helmet" />
+    </span>
+    <span class="close-offer"><Mark name="close" size={18} /> Close practice</span>
+  </summary>
+  <Bid />
+</details>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>(".offer-demo").forEach((demo) => {
+    demo.addEventListener("toggle", () => {
+      if (!demo.open) {
+        demo.querySelector("[data-practice]")?.dispatchEvent(new CustomEvent("practice-step", { detail: 0 }));
+        demo.querySelectorAll("details").forEach((item) => item.open = false);
+      }
+      if (matchMedia("(max-width: 800px)").matches) {
+        const target = demo.open ? demo : demo.closest("section");
+        target?.scrollIntoView({ block: "start" });
+      }
+    });
+  });
+</script>
+<style>
+  .offer-demo > summary { list-style: none; }
+  .offer-demo > summary::-webkit-details-marker { display: none; }
+  .offer-picture { display: block; }
+  .close-offer {
+    display: flex; align-items: center; justify-content: center; gap: .45rem;
+    min-height: 44px; margin-bottom: 6px; color: var(--red); font-weight: 800;
+  }
+  .close-offer:hover { text-decoration: underline; }
+  .offer-demo:not([open]) .close-offer, .offer-demo[open] .offer-picture { display: none; }
+</style>

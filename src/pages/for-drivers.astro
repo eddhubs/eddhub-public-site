@@ -2,41 +2,27 @@
 import AreaLink from "../components/AreaLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Mark from "../components/Mark.astro";
-import Guide from "../components/Guide.astro";
+import SceneHero from "../components/SceneHero.astro";
+import Underline from "../components/Underline.astro";
+import DriverOffer from "../components/DriverOffer.astro";
 import Finish from "../components/Finish.astro";
-import Bid from "../components/Bid.astro";
 import { seo } from "../data/site";
 ---
 
 <BaseLayout {...seo.drivers}>
   <main>
-    <section class="detail">
-      <div class="wrap two">
-        <div class="driver-pitch">
-          <h1>
-            Don’t just reject.
-            <br />
-            <em>Have a say!</em>
-          </h1>
-          <p class="summary">
-            Too far for a fiver? Where bidding is enabled, ask for more. Your bid is private. If another
-            driver accepts the posted price first, you miss that job.
-          </p>
-          <div class="actions">
-            <a class="pill red" href="https://eddhub.app/driver/register">
-              Apply to drive <Mark name="up" size={18} />
-            </a>
-            <a class="text-link" href="/driver-launch-bonus/">
-              £50 driver bonus <Mark name="arrow" size={18} />
-            </a>
-          </div>
-          <AreaLink role="driver" />
-          <Guide line="Only bid when safely parked. Leave the app open to confirm if you’re picked." />
-        </div>
-        <Bid />
-      </div>
-    </section>
-    <div class="checkers" aria-hidden="true"></div>
+    <SceneHero scale="wide">
+      <Fragment slot="headline">Don’t <i>just</i> reject.<br /><Underline>Have a say!</Underline></Fragment>
+      <p><strong>Too far for a fiver?</strong> Where bidding is open, you can ask for £6.
+        Your bid is private. If someone takes the original offer first, <strong>you miss the run.</strong></p>
+      <Fragment slot="actions">
+        <a class="pill red" href="https://eddhub.app/driver/register">Apply to drive <Mark name="up" size={18} /></a>
+        <a class="text-link" href="/driver-launch-bonus/">£50 driver bonus <Mark name="arrow" size={18} /></a>
+      </Fragment>
+      <AreaLink slot="links" role="driver" />
+      <DriverOffer slot="scene" />
+      <Fragment slot="note">Only bid when safely parked. Keep the app open to confirm if the takeaway picks your bid.</Fragment>
+    </SceneHero>
     <section class="detail butter">
       <div class="wrap two">
         <div>
@@ -79,11 +65,11 @@ import { seo } from "../data/site";
       <div class="wrap two">
         <div class="mini-scene">
           <img
-            alt="EDD checking an offer on his parked scooter"
+            alt="EDD heading to a pickup"
             loading="lazy"
-            src="/images/brand/edd-offer.webp"
-            width="1254"
-            height="1254"
+            src="/images/brand/edd-mascot-driver.png"
+            width="390"
+            height="350"
           />
         </div>
         <div>
@@ -107,8 +93,3 @@ import { seo } from "../data/site";
     <Finish role="driver" />
   </main>
 </BaseLayout>
-
-<style>
-  .driver-pitch { container-type: inline-size; }
-  .driver-pitch h1 { font-size: clamp(2rem, 13cqw, 5.3rem); }
-</style>

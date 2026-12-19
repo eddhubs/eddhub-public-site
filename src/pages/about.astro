@@ -3,32 +3,24 @@ import Guide from "../components/Guide.astro";
 import Finish from "../components/Finish.astro";
 import Mark from "../components/Mark.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PerthScene from "../components/PerthScene.astro";
+import SceneHero from "../components/SceneHero.astro";
+import Underline from "../components/Underline.astro";
+import TillScene from "../components/TillScene.astro";
 import { seo } from "../data/site";
 ---
 
 <BaseLayout {...seo.about}>
   <main>
-    <section class="detail">
-      <div class="wrap two">
-        <div>
-          <h1>
-            Same mile.
-            <br />
-            <em>Bigger bill?</em>
-          </h1>
-          <p class="summary">
-            Why should a takeaway pay more for delivery because someone added a side of chips? Why should the
-            driver have so little say in the price?
-          </p>
-          <p class="summary">We started EDD Hub in Perth to give both sides a choice.</p>
-        </div>
-        <div>
-          <PerthScene />
-        </div>
-      </div>
-    </section>
-    <div class="checkers" aria-hidden="true"></div>
+    <SceneHero>
+      <Fragment slot="headline">Same mile.<br /><Underline>Bigger bill?</Underline></Fragment>
+      <p>Why should delivery cost a takeaway more because someone added a side of chips? And why should the driver have so little say in the price?</p>
+      <p><strong>We started EDD Hub in Perth to give both sides a choice.</strong></p>
+      <Fragment slot="actions">
+        <a class="pill red" href="/how-it-works/">Try a run <Mark name="arrow" size={18} /></a>
+        <a class="text-link" href="/pricing/">How fees work <Mark name="arrow" size={18} /></a>
+      </Fragment>
+      <TillScene slot="scene" chips />
+    </SceneHero>
     <section class="detail butter">
       <div class="wrap two">
         <div>

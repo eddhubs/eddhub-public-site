@@ -1,28 +1,36 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SceneHero from "../../components/SceneHero.astro";
+import Underline from "../../components/Underline.astro";
+import PerthScene from "../../components/PerthScene.astro";
+import SceneSign from "../../components/SceneSign.astro";
 import Mark from "../../components/Mark.astro";
 import AreaBanner from "../../components/AreaBanner.astro";
 import { seo } from "../../data/site";
 ---
 <BaseLayout {...seo.perth}>
   <main>
-    <section class="detail">
-      <div class="wrap two">
-        <div>
-          <h1>First stop.<br/><em>Perth.</em></h1>
-          <p class="summary">Need an extra driver for the dinner rush? Want a say in what a run pays? Takeaways and independent drivers can apply for the Perth pilot now.</p>
-          <div class="actions">
-            <a class="pill red" href="https://eddhub.app/takeaway/register">Register a takeaway <Mark name="up" size={18} /></a>
-            <a class="pill outline" href="https://eddhub.app/driver/register">Apply to drive <Mark name="up" size={18} /></a>
-          </div>
-          <p class="fine mt-4">Approval is required. Runs and driver availability depend on local demand.</p>
-          <a class="text-link mt-3" href="/driver-launch-bonus/">See the £50 driver launch bonus <Mark name="arrow" size={18} /></a>
-        </div>
-        <div class="mini-scene">
-          <img src="/images/brand/edd-offer.webp" alt="EDD checking a run on his parked scooter" width="1254" height="1254" />
-        </div>
+    <SceneHero>
+      <Fragment slot="headline">First stop.<br /><Underline>Perth.</Underline></Fragment>
+      <p>Need an extra driver for the dinner rush? Want a say in what a run pays? <strong>Takeaways and independent drivers can apply for the Perth pilot now.</strong></p>
+      <Fragment slot="actions">
+        <a class="pill red" href="https://eddhub.app/takeaway/register">Register a takeaway <Mark name="up" size={18} /></a>
+        <a class="pill outline" href="https://eddhub.app/driver/register">Apply to drive <Mark name="up" size={18} /></a>
+      </Fragment>
+      <div slot="scene" class="perth">
+        <PerthScene hello="Hi, Perth!" />
+        <SceneSign href="/driver-launch-bonus/" label="£50 driver launch bonus" icon="gift" />
       </div>
-    </section>
+      <Fragment slot="note">Approval is required. Runs and driver availability depend on local demand.</Fragment>
+    </SceneHero>
     <AreaBanner />
   </main>
 </BaseLayout>
+
+<style>
+  .perth :global(.scene-sign) { margin-top: -9%; }
+  @media (max-width: 440px) {
+    .pill { padding-inline: 12px; font-size: .91rem; }
+    .pill :global(svg) { display: none; }
+  }
+</style>

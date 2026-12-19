@@ -1,0 +1,78 @@
+---
+const { safety = false } = Astro.props;
+---
+<svg class="scene-art" viewBox="0 0 640 460" fill="none" aria-hidden="true"
+  stroke="#641e1a" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="street-halftone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+      <circle cx="4" cy="3" r="1.5" stroke="none" fill="#e4832a" />
+    </pattern>
+    <g id="upper-floor" stroke-width="2.3" stroke="#b75b2d">
+      <path d="M0 0h75v124H0Z" fill="#ffedbd" />
+      <path d="M-6 0 7-31h61L81 0z" fill="#ffb643" />
+      <path d="M11-9v-15h11v15m27 0v-15h11v15" fill="#fff6db"/>
+      {[12,45].map(x => [13,54].map(y => (
+        <g transform={`translate(${x} ${y})`}>
+          <path d="M0 0h17v29H0Z" fill="#ffdc83" />
+          <path d="M0 12h17M-3 29h23" />
+        </g>
+      )))}
+    </g>
+  </defs>
+  <circle cx="338" cy="228" r="209" fill="#ffd261" stroke="none" />
+  <path d="M130 242A209 209 0 0 1 512 112Q306-65 130 242Z" fill="url(#street-halftone)" stroke="none"/>
+  <g stroke="#e79337" stroke-width="2.6">
+    <path d="M18 210h162c-3-12-14-16-28-16-11-32-68-33-77 1-15-10-29-5-34 6q-20-2-23 9Zm459-23h135q-3-12-22-14c-10-32-61-33-66-3q-17-3-24 9-20-1-23 8Z" fill="#fff9eb" />
+    <path d="M44 221h58m13 0h9m413-23h36m15 0h17" />
+  </g>
+  <path d="M22 380Q86 249 184 329Q280 172 412 308Q496 188 627 380Z" fill="#ffdfa0" stroke="none"/>
+  <use href="#upper-floor" x="531" y="259"/>
+  <use href="#upper-floor" x="451" y="287"/>
+  <g stroke-width="3.3">
+    <path d="M50 254h154l-3 129H50Z" fill="#ffecb6" />
+    <path d="M66 305h70v52H66Zm87 0h32v78h-32Z" fill="#ffcb55" />
+    <path d="M101 305v52m54-29h26m-83 15 13-18m-34 16 13-18" stroke="#fff9eb" />
+    <rect x="46" y="230" width="160" height="35" rx="5" fill="#ae261f"/>
+    <text x="126" y="254" fill="#fff9eb" stroke="none" style="font:800 20px var(--display)" text-anchor="middle">TAKEAWAY</text>
+    {Array.from({length:8},(_,i)=>(
+      <path d={`M${47+20*i} 265h20l${(i-3)*3} 23q-11 18-23 0Z`} fill={i%2 ? "#fff9eb" : "#ed613c"} />
+    ))}
+    <path d="M20 383h602m-581 9h121m310 0h123" />
+    <path d="M6 410h67m18 0h30m403 4h102m-574 11h36" stroke="#e29138"/>
+  </g>
+  <ellipse cx="379" cy="433" rx="210" ry="12" fill="#ffd67c" stroke="none"/>
+  <image href="/images/brand/edd-offer.webp" x="188" y="18" width="426" height="426" />
+  <g stroke-width="5">
+    <path d="M143 441h125m167 0h139m-25 11h38m-471-11h6" />
+    {safety ? (
+      <g class="answer">
+        <path d="M184 18Q149 44 99 49v59c0 62 40 93 85 111q85-35 85-111V49Q212 44 184 18Z" fill="#651e1b"/>
+        <path d="M177 10Q142 36 92 41v59c0 62 40 93 85 111q85-35 85-111V41Q205 36 177 10Z" fill="#fff9eb"/>
+        <path d="M177 31q-26 19-65 25v43q0 60 65 90 65-30 65-90V56q-39-6-65-25Z" fill="#b42922" stroke-width="3" />
+        <path d="m140 105 24 25 49-56" stroke="#ffdb75" stroke-width="15"/>
+        <path d="M73 61 48 44m19 43-37-5m42 28-24 7" />
+      </g>
+    ) : (
+      <>
+        <g class="offer">
+          <path d="M37 39q8-28 88-28t84 45q2 33-34 43l14 22-44-14Q21 115 37 39Z" fill="#641e1a"/>
+          <path d="M32 33Q45 6 123 6q77 0 81 44 2 33-34 43l14 22-44-14Q15 109 32 33Z" fill="#fff9eb"/>
+          <text x="116" y="77" stroke="none" text-anchor="middle" transform="rotate(-6 116 77)" fill="#321815" style="font:800 65px var(--display)">£5</text>
+        </g>
+        <g class="answer">
+          <path d="M122 164Q117 112 206 107q76-6 88 24l29-9-24 30q-1 57-84 61-87 7-93-49Z" fill="#641e1a"/>
+          <path d="M117 157q-4-53 85-58 76-6 88 24l29-9-24 30q-1 57-84 61-87 7-94-48Z" fill="#b42922"/>
+          <text x="206" y="173" fill="#fff9eb" stroke="none" text-anchor="middle" transform="rotate(-6 206 173)" style="font:800 63px var(--display)">£6?</text>
+          <path d="m230 61 13-25m5 37 32-22m-22 39 25-3" stroke="#b42922" stroke-width="7"/>
+        </g>
+      </>
+    )}
+  </g>
+</svg>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .offer, .answer { transform-box: fill-box; transform-origin: center; animation: pop .42s .12s cubic-bezier(.2,.7,.25,1.33) both; }
+    .answer { animation-delay: .58s; }
+    @keyframes pop { from { opacity: 0; transform: scale(.76) translateY(14px); } }
+  }
+</style>

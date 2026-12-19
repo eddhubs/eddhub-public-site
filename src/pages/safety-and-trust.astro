@@ -1,38 +1,58 @@
 ---
-import CTASection from "../components/CTASection.astro";
-import IconCard from "../components/IconCard.astro";
-import PageHero from "../components/PageHero.astro";
-import Section from "../components/Section.astro";
+import SceneHero from "../components/SceneHero.astro";
+import Mark from "../components/Mark.astro";
+import Underline from "../components/Underline.astro";
+import StreetScene from "../components/StreetScene.astro";
+import SceneSign from "../components/SceneSign.astro";
+import Guide from "../components/Guide.astro";
+import AreaBanner from "../components/AreaBanner.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { seo } from "../data/site";
 ---
-
-<BaseLayout title={seo.safety.title} description={seo.safety.description} path={seo.safety.path}>
+<BaseLayout {...seo.safety}>
   <main>
-    <PageHero
-      title="Safety and trust"
-      intro="EDD Hub supports clearer delivery coordination with reviewed drivers and useful records."
-      primaryHref="/contact#general-enquiry"
-      primaryLabel="Ask a question"
-      secondaryHref="/legal"
-      secondaryLabel="Legal"
-    />
-
-    <Section title="Practical trust controls" tone="white">
-      <div class="grid gap-4 md:grid-cols-3">
-        <IconCard class="gold-edge" icon="shield" title="Driver review" text="Drivers are reviewed before becoming active and provide documents during onboarding." tone="brand" />
-        <IconCard class="gold-edge" icon="list" title="Operational records" text="Job references, status timelines and issue records help make coordination clearer." tone="plum" />
-        <IconCard class="gold-edge" icon="message" title="Issue handling" text="EDD Hub may review delivery issues where the app records support that review." tone="gold" />
+    <SceneHero>
+      <Fragment slot="headline">Safety <i>and</i><br /><Underline>trust.</Underline></Fragment>
+      <p><strong>Right driver. Right bags.</strong> Check the driver details and match the run reference before the order leaves the counter.</p>
+      <Fragment slot="actions">
+        <a class="pill red" href="/contact/#general-enquiry">Ask a question <Mark name="arrow" size={18} /></a>
+        <a class="text-link" href="/legal/">Legal documents <Mark name="arrow" size={18} /></a>
+      </Fragment>
+      <Fragment slot="scene">
+        <StreetScene safety />
+        <SceneSign href="#pickup" label="Check a pickup" icon="check" />
+      </Fragment>
+      <Fragment slot="note">Need help with a live run? Use Support in the app. Leave customer details out of public chat.</Fragment>
+    </SceneHero>
+    <section class="detail butter" id="pickup">
+      <div class="wrap two">
+        <div>
+          <h2>Before the bags <em>change hands.</em></h2>
+          <Guide line="For a bundle, keep the slips in drop order. Check each bag against its own address." />
+        </div>
+        <div class="facts">
+          <h3>Who’s collecting?</h3>
+          <p>EDD reviews drivers and their documents before they can take jobs. At pickup, check who the app shows for this run.</p>
+          <h3>Which order?</h3>
+          <p>Match the run reference before handover. The driver marks collection and each delivery in the app so the takeaway can follow progress.</p>
+          <h3>Something doesn’t match?</h3>
+          <p>Use the run reference when contacting Support. EDD can review the recorded status updates and any issues reported in the app.</p>
+          <a class="text-link" href="/faqs/">More questions <Mark name="arrow" size={18} /></a>
+        </div>
       </div>
-    </Section>
-
-    <Section title="Careful commitments" tone="warm">
-      <div class="grid gap-4 md:grid-cols-2">
-        <IconCard class="gold-edge" icon="check" title="No guaranteed delivery times" text="EDD Hub helps coordinate overflow support but does not guarantee delivery timing." tone="copper" />
-        <IconCard class="gold-edge" icon="check" title="No guaranteed work or earnings" text="Independent drivers are not promised jobs or earnings through EDD Hub." tone="bronze" />
+    </section>
+    <section class="detail">
+      <div class="wrap two">
+        <h2>What to <em>expect.</em></h2>
+        <div class="facts">
+          <h3>Takeaways</h3>
+          <p>Driver availability and delivery times vary. EDD can’t guarantee that a driver will take a run or deliver at a particular time.</p>
+          <h3>Drivers</h3>
+          <p>You choose which offers to take. Demand changes from shift to shift, so work and earnings aren’t guaranteed.</p>
+          <a class="text-link" href="/contact/#general-enquiry">Contact EDD Hub <Mark name="arrow" size={18} /></a>
+        </div>
       </div>
-    </Section>
-
-    <CTASection title="Need more detail?" text="Contact EDD Hub with safety, rollout or service questions before registering interest." primaryLabel="Contact EDD Hub" primaryHref="/contact#general-enquiry" secondaryLabel="FAQs" secondaryHref="/faqs" />
+    </section>
+    <AreaBanner />
   </main>
 </BaseLayout>

@@ -1,5 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SceneHero from "../components/SceneHero.astro";
+import Underline from "../components/Underline.astro";
+import RunMap from "../components/RunMap.astro";
+import SceneSign from "../components/SceneSign.astro";
 import Mark from "../components/Mark.astro";
 import RunStory from "../components/RunStory.astro";
 import Guide from "../components/Guide.astro";
@@ -9,17 +13,21 @@ import { seo } from "../data/site";
 
 <BaseLayout {...seo.howItWorks}>
   <main>
-    <section class="paper-head">
-      <div class="wrap">
-        <h1>
-          From slip to <em>street.</em>
-        </h1>
-        <p>Try a takeaway run or a driver offer. The practice screens stay on this device.</p>
-      </div>
-    </section>
-    <div class="checkers" aria-hidden="true"></div>
+    <SceneHero>
+      <Fragment slot="headline">From slip<br /><i>to</i> <Underline>street.</Underline></Fragment>
+      <p><strong>One order. Two sides.</strong> Scan the slip as a takeaway or try the driver’s side and see what happens when you bid.</p>
+      <Fragment slot="actions">
+        <a class="pill red" href="#how-it-works" data-try-role="takeaway"><Mark name="camera" size={19} /> Try a slip</a>
+        <a class="pill outline" href="#how-it-works" data-try-role="driver"><Mark name="helmet" size={19} /> Try a bid</a>
+      </Fragment>
+      <Fragment slot="scene">
+        <RunMap />
+        <SceneSign href="#pickup" icon="shop" label="What happens at pickup?" />
+      </Fragment>
+      <Fragment slot="note">Practise on this device with a fictional slip. No real runs or bids are sent.</Fragment>
+    </SceneHero>
     <RunStory />
-    <section class="detail">
+    <section class="detail" id="pickup">
       <div class="wrap two">
         <div>
           <img
@@ -59,3 +67,12 @@ import { seo } from "../data/site";
     <Finish />
   </main>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("[data-try-role]").forEach((choice) => {
+    choice.addEventListener("click", () => {
+      const role = choice.dataset.tryRole;
+      document.querySelector<HTMLButtonElement>(`#how-it-works [data-role="${role}"]`)?.click();
+    });
+  });
+</script>

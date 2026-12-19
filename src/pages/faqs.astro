@@ -1,27 +1,40 @@
 ---
 import AreaBanner from "../components/AreaBanner.astro";
 import FAQBlock from "../components/FAQBlock.astro";
-import PageHero from "../components/PageHero.astro";
-import Section from "../components/Section.astro";
+import SceneHero from "../components/SceneHero.astro";
+import Underline from "../components/Underline.astro";
+import SceneSign from "../components/SceneSign.astro";
+import ContactScene from "../components/ContactScene.astro";
+import Mark from "../components/Mark.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { faqs } from "../data/faqs";
 import { seo } from "../data/site";
 ---
-
-<BaseLayout title={seo.faqs.title} description={seo.faqs.description} path={seo.faqs.path}>
+<BaseLayout {...seo.faqs}>
   <main>
-    <PageHero
-      title="Questions about EDD Hub"
-      intro="Find out what a run costs, how drivers get paid and what happens when you bid."
-      primaryHref="/contact#general-enquiry"
-      primaryLabel="Ask another question"
-      secondaryHref="/how-it-works"
-      secondaryLabel="How it works"
-    />
-
-    <Section tone="white">
-      <FAQBlock items={faqs} />
-    </Section>
+    <SceneHero>
+      <Fragment slot="headline">Got <i>a</i><br /><Underline>question?</Underline></Fragment>
+      <p><strong>What does a run cost? When do drivers get paid?</strong> Browse the answers or ask EDD about deliveries, bidding and fees.</p>
+      <Fragment slot="actions">
+        <a class="pill red" href="#answers">Find an answer <Mark name="down" size={18} /></a>
+        <a class="text-link" href="/contact/#general-enquiry">Get in touch <Mark name="arrow" size={18} /></a>
+      </Fragment>
+      <Fragment slot="scene">
+        <ContactScene questions />
+        <SceneSign label="Chat with EDD" icon="chat" chat />
+      </Fragment>
+      <Fragment slot="note">For a live order or a question about your account, use Support in the app.</Fragment>
+    </SceneHero>
+    <section id="answers" class="detail">
+      <div class="wrap questions">
+        <h2>Frequently asked <em>questions</em></h2>
+        <FAQBlock items={faqs} />
+      </div>
+    </section>
     <AreaBanner />
   </main>
 </BaseLayout>
+<style>
+  .questions { max-width: 880px; }
+  .questions h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); }
+</style>

@@ -1,4 +1,5 @@
 ---
+import PageHero from "../../components/PageHero.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { seo, site } from "../../data/site";
 ---
@@ -7,18 +8,17 @@ import { seo, site } from "../../data/site";
   ogSize={[1200, 630]} ogAlt="£50 driver launch bonus. First 20 to qualify in each city. 10 eligible runs. Terms apply."
 >
   <main>
+    <PageHero title="EDD Hub Driver Launch Bonus Terms">
+      <p class="leading-relaxed">
+        <strong>£50 each for the first 20 drivers to qualify in every city we launch in.</strong> Complete 10 eligible runs in one city. One bonus per driver across all cities.
+        <br />Updated 19 December 2026.
+      </p>
+    </PageHero>
     <section class="content-section pt-8 sm:pt-12">
       <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <article class="terms-document legal-paper rounded-lg border border-[#a97c50]/20 bg-[#fffaf3]/94 p-5 shadow-soft sm:p-8 lg:p-10">
-          <header>
-            <h1 class="mt-3 text-3xl font-extrabold leading-tight text-[#601d1d] sm:text-4xl">EDD Hub Driver Launch Bonus Terms</h1>
-            <p class="mt-3 text-sm leading-7 text-[#5d4c43]">
-              <strong>£50 each for the first 20 drivers to qualify in every city we launch in.</strong> Complete 10 eligible runs in one city. One bonus per driver across all cities.
-              <br />Updated 19 December 2026.
-            </p>
-          </header>
 
-          <nav class="terms-toc mt-6 rounded-lg border border-[#fbb040]/24 bg-[#fff0cc] p-4" aria-label="Terms contents">
+          <nav class="terms-toc rounded-lg border border-[#fbb040]/24 bg-[#fff0cc] p-4" aria-label="Terms contents">
             <p class="text-xs font-extrabold uppercase tracking-[0.1em] text-[#7a542d]">Contents</p>
             <ol class="mt-3 grid gap-2 text-sm text-[#5d4c43] sm:grid-cols-2">
               <li><a class="terms-link" href="#promotion">1. Promotion</a></li>

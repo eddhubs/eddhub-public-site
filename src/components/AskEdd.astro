@@ -89,9 +89,17 @@ const questions = [
   const send = panel.querySelector<HTMLButtonElement>(".send")!;
   let thread = crypto.randomUUID();
   let pending = false;
-  launch.onclick = () => panel.showModal();
+  let returnTo = launch;
+  for (const trigger of [launch, ...document.querySelectorAll<HTMLButtonElement>("[data-open-edd]")]) {
+    trigger.onclick = () => {
+      returnTo = trigger;
+      panel.showModal();
+    };
+  }
   // Keep the floating button clear of the practice screens and calculator.
-  const tools = document.querySelectorAll("main .practice, main .ledger, main .counter summary");
+  const tools = document.querySelectorAll(
+    "main .practice, main .ledger, main .counter summary, main .scene-sign, main .chips, main .scene-hero .note, main .switch"
+  );
   if (tools.length && "IntersectionObserver" in window) {
     let observer: IntersectionObserver | undefined;
     function watchCorner() {
@@ -108,6 +116,9 @@ const questions = [
         launch.classList.toggle("over-tool", covered.size > 0);
       }, { rootMargin: "-" + top + "px 0px 0px -" + left + "px" });
       for (const tool of tools) observer.observe(tool);
+      if (narrow) {
+        for (const art of document.querySelectorAll(".scene-hero .scene, .home-hero .art")) observer.observe(art);
+      }
     }
     watchCorner();
     window.addEventListener("resize", watchCorner);
@@ -125,7 +136,7 @@ const questions = [
     }
     if ((e.target as Element).closest("a")) panel.close();
   });
-  panel.onclose = () => launch.focus({ preventScroll: true });
+  panel.onclose = () => returnTo.focus({ preventScroll: true });
   function bubble(text: string, who: string) {
     const el = document.createElement("div");
     el.className = "bubble " + who;

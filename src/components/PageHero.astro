@@ -1,35 +1,61 @@
 ---
-import Mark from "./Mark.astro";
+import Underline from "./Underline.astro";
+
 interface Props {
   title: string;
-  intro: string;
-  note?: string;
-  primaryLabel?: string;
-  primaryHref?: string;
-  secondaryLabel?: string;
-  secondaryHref?: string;
-  mascot?: string;
+  intro?: string;
 }
-const { title, intro, note, primaryLabel, primaryHref, secondaryLabel, secondaryHref } = Astro.props;
+const { title, intro } = Astro.props;
+const split = title.lastIndexOf(" ") + 1;
 ---
-
-<section class="paper-head">
+<section class="document-heading">
   <div class="wrap">
-    <h1>{title}</h1>
-    <p>{intro}</p>
-    {note && <p>{note}</p>}
-    {primaryHref && primaryLabel && (
-      <div class="actions">
-        <a class="pill red" href={primaryHref}>
-          {primaryLabel}
-          <Mark name="arrow" size={18} />
-        </a>
-        {secondaryHref && secondaryLabel && (
-          <a class="pill outline" href={secondaryHref}>
-            {secondaryLabel}
-          </a>
-        )}
-      </div>
-    )}
+    <h1>{title.slice(0,split)}<Underline>{title.slice(split)}</Underline></h1>
+    <div class="guidebook" aria-hidden="true">
+      <svg viewBox="0 0 344 213" fill="none" stroke="#641e1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="170" cy="107" r="101" fill="#ffd567" stroke="none" />
+        <path d="M38 193h244l20-114a9 9 0 0 0-9-11H178l-11-17h-93q-10 0-11 10Z" fill="#b42922"/>
+        <g transform="rotate(7 181 97)">
+          <path d="M122 14h111l30 29v105H122Z" fill="#ffedc1"/>
+          <path d="M233 14v29h30" fill="#ffbf42"/>
+        </g>
+        <g transform="rotate(-6 136 97)">
+          <path d="M76 18h122l23 24v123H76Z" fill="#fff9eb"/>
+          <path d="M198 18v24h23" fill="#ffd567"/>
+          <path stroke-width="6" d="M96 46h66"/>
+          <path d="M96 65h100M96 80h62M96 94h72" stroke="#cf8943" />
+        </g>
+        <path d="M38 193 22 108q-3-10 8-10h84l17 17h126l15 78Z" fill="#ffb941"/>
+        <path d="M37 115h62l15 15h40" stroke="#ffdf88"/>
+        <path d="M52 72 30 62m30-9L48 37m224 11 14-19m3 27 20-9" stroke="#b42922"/>
+        <path d="M8 194h322m-255 9h77m118 0h39"/>
+        <g class="seal">
+          <circle cx="240" cy="144" r="45" fill="#fff9eb"/>
+          <circle cx="240" cy="144" r="36" fill="#b42922"/>
+          <path d="m221 144 13 13 24-27" stroke="#fff9eb" stroke-width="8" />
+        </g>
+      </svg>
+      <img src="/images/brand/edd-mascot-driver.png" alt="" width="390" height="350" />
+    </div>
+    <div class="explanation">{intro && <p>{intro}</p>}<slot /></div>
   </div>
 </section>
+<div class="checkers" aria-hidden="true"></div>
+<style>
+  .document-heading { padding: clamp(24px,3vw,42px) 0; }
+  .wrap { display: grid; width: min(89%,1088px); grid-template-columns: minmax(0,1fr) 26%; align-items: center; gap: 1.5rem 6%; }
+  h1 { align-self: end; font-size: clamp(2.4rem,4.8vw,4.65rem); line-height: 1.02; letter-spacing: -.045em; }
+  .explanation { align-self: start; font-size: clamp(1.03rem,1.4vw,1.2rem); max-width: 43em; }
+  .guidebook { grid-area: 1 / 2 / 3 / 3; position: relative; }
+  .guidebook img { position: absolute; top: 53%; left: 26%; width: 25%; }
+  @media (max-width:760px) {
+    .wrap { gap: 20px 3%; }
+    h1 { font-size: clamp(1.7rem,7.65vw,3.15rem); text-wrap: pretty; align-self: center; }
+    .guidebook { grid-row: 1; }
+    .explanation { grid-column: 1 / -1; font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .seal { transform-origin: 240px 144px; animation: press .36s .12s both; }
+    @keyframes press { from { opacity: 0; transform: rotate(12deg) scale(1.18); } }
+  }
+</style>

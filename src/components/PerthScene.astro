@@ -1,5 +1,6 @@
 ---
 /* The original logo contains a high resolution version of EDD above the wordmark. */
+const { hello = "Hi, I’m EDD!" } = Astro.props;
 const tenements = [
   [42, 310, 75],
   [114, 270, 72],
@@ -132,7 +133,7 @@ const tenements = [
       text-anchor="middle"
       style="font:700 42px var(--script)"
     >
-      Hi, I’m EDD!
+      {hello}
     </text>
     <path d="M643 36l16-13m-10 26 26-4m-24 17 17 7" fill="none" stroke="#b32d21" stroke-width="5" />
   </g>

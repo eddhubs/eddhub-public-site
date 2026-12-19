@@ -1,0 +1,52 @@
+<svg class="scene-art" viewBox="0 0 640 440" fill="none" aria-hidden="true" stroke="#641f1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <clipPath id="route-page"><path d="M19 117 214 64l213 47 171-39 26 289-192 46-219-54-204 54Z"/></clipPath>
+    <pattern id="route-speckles" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" stroke="none" fill="#da802b"/></pattern>
+    <path id="itinerary" d="M114 164q-33 69 54 52c65-13 90-62 169-43 35 9 48 25 119-8L524 133" />
+  </defs>
+  <path d="M19 126 214 73l213 47 171-39 26 289-192 46-219-54-204 54Z" fill="#641f1c"/>
+  <path d="M19 117 214 64l213 47 171-39 26 289-192 46-219-54-204 54Z" fill="#ffefbf"/>
+  <g clip-path="url(#route-page)">
+    <path d="M19 117 214 64l-1 289-204 54Zm408-6 171-39 26 289-192 46Z" fill="#ffd770"/>
+    <path d="m427 111 170-40-7 47-161 63Z" fill="url(#route-speckles)" stroke="none"/>
+    <g stroke="#fff9e9" stroke-width="13">
+      <path d="M-5 281 171 245l93-37 224 42 109-69 49 10M13 347l121-33 76 14 60-72 118 26 94-57 155 77"/>
+      <path d="m42 86 12 261m120-279-19 98 23 97-18 110M266 27l18 124 129 20 83-76 57 86-53 119 40 89m33-218 10 237M316 98l-39 219 109 32 68-96"/>
+    </g>
+    <path d="M214 64 213 353M427 111l5 296" stroke="#ae6835" stroke-width="3"/>
+  </g>
+  <use href="#itinerary" stroke="#fff9ed" stroke-width="18"/>
+  <use class="path" href="#itinerary" stroke="#b42922" stroke-dasharray="9 13" stroke-width="7"/>
+  <g transform="translate(43 25)">
+    <path d="M14 51h128v92H14Z" fill="#ffb849"/>
+    <path d="M26 80h59v42H26Zm72 0h31v63H98Z" fill="#fff6d8"/>
+    <path d="M56 80v42m50-10h2m-107 31h156"/>
+    <path d="M16 14h124l16 43q-13 26-27 0-13 26-26 0-13 26-26 0-13 26-26 0-13 26-26 0Q12 83 0 57Z" fill="#ce3528"/>
+    <path d="M38 14 25 57q13 26 26 0l7-43Zm40 0-1 43q13 26 26 0l-6-43Zm39 0 12 43q14 26 27 0l-16-43Z" fill="#fff9eb"/>
+    <rect x="11" y="0" width="134" height="21" rx="6" fill="#ffb33c"/>
+    <path d="M1 57h154"/>
+  </g>
+  <g class="pin">
+    <path d="M520 137c-10-9-54-54-54-84a54 54 0 0 1 108 0c0 30-44 75-54 84Z" fill="#c62f25"/>
+    <circle cx="520" cy="53" r="23" fill="#fff9eb"/>
+    <path d="M588 30l16-12m-12 30 31-4m-30 20 17 5" stroke="#b42922" stroke-width="6"/>
+  </g>
+  <g transform="translate(430 243)">
+    <path d="M12 48h130v91H12Z" fill="#fff9eb"/>
+    <path d="M90 138v-58h33v58m-30-23h3m-66-43h41v39H30z" fill="#ffbe40" />
+    <path d="M30 91h41M50 72v39" />
+    <path d="M2 58 76-4l79 62Z" fill="#b42922"/><path d="M-3 139h174"/>
+  </g>
+  <g stroke-width="5"><path d="M72 402h315m-188 11h138m-228-37h39m-83-19h63m-39-19h20"/></g>
+  <image class="rider" href="/images/brand/edd-mascot-driver.png" x="126" y="116" width="319" height="287"/>
+</svg>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .path { animation: route 1.6s linear 2; }
+    .rider { animation: leave 1s cubic-bezier(.2,.8,.3,1) both; }
+    .pin { transform-origin: 520px 137px; animation: drop .52s .35s cubic-bezier(.25,.96,.45,1.35) both; }
+    @keyframes route { from { stroke-dashoffset: 88; } }
+    @keyframes leave { from { opacity: 0; transform: translateX(-69px); } }
+    @keyframes drop { from { opacity: 0; transform: translateY(-22px) scale(.6); } }
+  }
+</style>

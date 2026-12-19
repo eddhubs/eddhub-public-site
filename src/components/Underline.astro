@@ -1,0 +1,26 @@
+<em class="stroke"><slot /><svg viewBox="0 0 270 23" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M3 14Q98-5 255 6Q277 9 264 13Q138 6 9 21Q1 20 3 14Z"/>
+  <path d="M99 20Q162 12 222 15Q233 17 221 19L111 23Z"/>
+</svg></em>
+
+<style>
+  .stroke {
+    position: relative;
+    display: inline-block;
+    color: var(--red);
+    font-style: normal;
+    max-width: 100%;
+    isolation: isolate;
+  }
+  svg {
+    position: absolute;
+    z-index: -1;
+    left: 2%;
+    width: 97%;
+    height: .2em;
+    bottom: -.13em;
+    fill: var(--gold);
+    transform-origin: left;
+    animation: pen .48s .13s both;
+  }
+</style>

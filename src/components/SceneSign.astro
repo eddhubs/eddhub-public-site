@@ -1,0 +1,49 @@
+---
+import Mark from "./Mark.astro";
+interface Props {
+  label: string;
+  href?: string;
+  icon?: string;
+  chat?: boolean;
+}
+const { label, href, icon, chat } = Astro.props;
+const Tag = chat ? "button" : href ? "a" : "span";
+---
+<Tag class="scene-sign" href={href} type={chat ? "button" : undefined}
+  data-open-edd={chat || undefined} aria-controls={chat ? "ask-panel" : undefined}
+  aria-haspopup={chat ? "dialog" : undefined}>
+  {icon && <Mark name={icon} size={21} />} {label} <Mark name="arrow" size={19} />
+</Tag>
+
+<style>
+  .scene-sign {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55em;
+    margin: -3% auto .35em;
+    width: fit-content;
+    max-width: 98%;
+    min-height: 46px;
+    padding: .66em 1.08em;
+    border: 3px solid var(--ink);
+    border-radius: 15px;
+    transform: rotate(-2deg);
+    box-shadow: 0 5px var(--ink);
+    color: var(--ink);
+    background: var(--paper);
+    font: 850 clamp(.99rem,1.48vw,1.34rem)/1.16 var(--font-sans);
+    transition: background .18s, transform .18s;
+  }
+  .scene-sign :global(svg) { flex-shrink: 0; }
+  .scene-sign :global(svg:first-child) { color: var(--red); stroke-width: 2.4; }
+  .scene-sign:hover, .scene-sign:focus-visible, :global(summary:is(:hover, :focus-visible)) .scene-sign {
+    background: #ffdf82;
+    transform: translateY(-4px);
+  }
+  @media (max-width: 380px) {
+    .scene-sign { font-size: .93rem; padding: .55em .85em; gap: .45em; }
+  }
+</style>

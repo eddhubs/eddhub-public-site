@@ -1,5 +1,5 @@
 ---
-import Button from "../../components/Button.astro";
+import Mark from "../../components/Mark.astro";
 import PageHero from "../../components/PageHero.astro";
 import Section from "../../components/Section.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -19,10 +19,10 @@ const documentsByGroup = legalGroups
   <main>
     <PageHero
       title="Legal documents"
-      intro="Access the core EDD Hub legal documents for drivers, takeaways and website visitors."
+      intro="Find the terms for your next run, check what happens to your data or download an earlier edition."
     />
 
-    <div class="mx-auto max-w-6xl px-5 py-3">
+    <div class="mx-auto max-w-6xl px-5 py-8 sm:px-8">
       <p><strong>Edition {edition.version} · {edition.editionDate}</strong></p>
       <p class="mt-3">{edition.applicability}</p>
       <p class="mt-3">Ordering from a takeaway? <a class="font-bold underline" href="/legal/privacy-notice/#delivery-customers">How we use your delivery details</a></p>
@@ -42,14 +42,11 @@ const documentsByGroup = legalGroups
         <Section title={group.title} intro={group.intro} tone="white">
           <div class="grid gap-4 md:grid-cols-2">
             {group.documents.map((document) => (
-              <article class="premium-card gold-edge rounded-lg p-5">
-                <p class="text-xs font-extrabold uppercase tracking-[0.08em] text-[#7a542d]">{document.version} | Dated {document.effectiveDate}</p>
-                <h2 class="mt-3 text-xl font-extrabold text-[#601d1d]">{document.title}</h2>
-                <p class="mt-2 text-sm leading-6 text-[#5d4c43]">{document.summary}</p>
-                <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-                  <Button href={`/legal/${document.slug}`} variant="secondary">Open page</Button>
-                </div>
-              </article>
+              <a class="resource" href={`/legal/${document.slug}/`}>
+                <h3>{document.title}<Mark name="arrow" size={20} /></h3>
+                <p>{document.summary}</p>
+                <small>{document.version} · {document.effectiveDate}</small>
+              </a>
             ))}
           </div>
         </Section>
@@ -57,3 +54,15 @@ const documentsByGroup = legalGroups
     }
   </main>
 </BaseLayout>
+
+<style>
+  .resource {
+    display: flex; flex-direction: column; gap: .62rem; padding: 1.35rem;
+    background: var(--paper); border: 1.5px solid #cba67a; border-radius: 16px; transition: background .16s;
+  }
+  .resource:hover { background: #ffedbf; }
+  .resource h3 { display: flex; justify-content: space-between; gap: 12px; color: var(--red); font-size: 1.4rem; }
+  .resource :global(svg) { flex-shrink: 0; }
+  .resource p { flex: 1; }
+  .resource small { color: #6a4436; }
+</style>
