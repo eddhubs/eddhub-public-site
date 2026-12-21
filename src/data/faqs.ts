@@ -58,7 +58,7 @@ export const faqs = [
       "If there is a Direct Debit error, you can contact your bank immediately under the Direct Debit Guarantee. You can also cancel the mandate with your bank. Valid unpaid charges remain due. Contact Support with the invoice reference, keeping bank and card details out of messages.",
   },
   {
-    question: "How do I compare EDD with Just Eat delivery?",
+    question: "How do I compare EDD with my current delivery costs?",
     answer:
       "Use the extra commission you pay to have orders delivered. Exclude any ordering fees you’d still pay. The calculator uses 15% as an example and assumes the customer’s £5 delivery charge covers £5 driver pay. It compares both plans with and without an extra £1 from the takeaway to the driver. That adds £1.02 to the takeaway’s costs under the new terms.",
   },

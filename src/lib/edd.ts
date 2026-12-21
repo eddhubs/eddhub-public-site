@@ -110,7 +110,7 @@ const answers: Topic[] = [
   {
     name: "Cost comparison",
     examples:
-      "just eat delivery fees|can edd beat just eat fees|compare just eat|15 percent|15|is edd cheaper than just eat|can i save money|calculator|calculate my savings|compare costs|how much can my takeaway save|commission|what if i pay an extra pound|who pays the extra £1|extra pound|better than 15 percent|order value",
+      "compare delivery fees|could you be paying less for delivery|compare edd with my current delivery costs|15 percent|15|is edd cheaper than my current delivery service|can i save money|calculator|calculate my savings|compare costs|how much can my takeaway save|commission|what if i pay an extra pound|who pays the extra £1|extra pound|better than 15 percent|order value",
     text: "Enter monthly orders, average food order value and extra delivery commission. Both plans include the 2% weekly fee, assuming the customer’s £5 delivery charge covers £5 driver pay. Adding £1 for the driver costs the takeaway £1.02.",
     link: fees + "#compare",
     label: "Compare monthly costs",
