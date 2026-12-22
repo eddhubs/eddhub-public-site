@@ -1,3 +1,5 @@
+import { motto, roleMotto } from "./motto.ts";
+
 export const site = {
   name: "EDD Hub",
   longName: "Emergency Delivery Driver Hub",
@@ -21,19 +23,19 @@ export const slipNote = "With Document reading and Automatic driver pay enabled 
 
 export const seo = {
   home: {
-    title: "Keep more. Make more. | EDD Hub",
+    title: motto + " | EDD Hub",
     description:
-      "Takeaways could save on deliveries. Drivers get a say in their pay. Join the Perth pilot or register interest and invite EDD Hub to your town.",
+      "Drivers get a say in their pay. Takeaways could save on deliveries. Join the Perth pilot or register interest and invite EDD Hub to your town.",
     path: "/"
   },
   takeaways: {
-    title: "Takeaways | EDD Hub delivery support",
+    title: roleMotto.takeaway + " | EDD Hub takeaway deliveries",
     description:
       "Keep delivery costs under your control with Snap and Send. Check each run before sending. EDD handles weekly payments automatically.",
     path: "/for-takeaways"
   },
   drivers: {
-    title: "Drive with EDD Hub | Local delivery opportunities",
+    title: roleMotto.driver + " | Drive with EDD Hub",
     description:
       "Don’t just reject. Have a say! Check the pay and route first. Accept, pass or bid for more on eligible runs.",
     path: "/for-drivers"
@@ -51,7 +53,7 @@ export const seo = {
     path: "/pricing"
   },
   locations: {
-    title: "Bring EDD Hub to your town | Keep more. Make more.",
+    title: "Bring EDD Hub to your town | " + motto,
     description:
       "Register as a takeaway or driver and invite someone nearby. When enough local takeaways and drivers join the list, we’ll invest in launching EDD Hub in your area.",
     path: "/locations"

@@ -1,3 +1,4 @@
+import { motto } from "../data/motto.ts";
 import { pricing } from "../data/pricing.ts";
 
 export type ResultKind = "answered" | "enquiry" | "off-topic" | "private";
@@ -158,7 +159,7 @@ const answers: Topic[] = [
   {
     name: "Areas",
     examples:
-      "where is edd available|where do you operate|what areas do you cover|locations|perth|dundee|fife|is edd in dundee|where are you based|what cities|where does edd operate|are you in glasgow|can i use you in london|glasgow|edinburgh|do you operate in my area|waiting list|what towns do you cover|can i bring edd to my town|bring edd to my area|register interest|register my town|how do i register interest in my area|keep more make more|share an invite|how do i invite a driver|how do i invite a takeaway|when will you launch in my town|who goes next|how many people need to sign up|can i invite others|how can i share the invite|can i invite my friends|how do i tell other drivers|how do i tell other takeaways|can i share this with a takeaway|how do i share my town",
+      "where is edd available|where do you operate|what areas do you cover|locations|perth|dundee|fife|is edd in dundee|where are you based|what cities|where does edd operate|are you in glasgow|can i use you in london|glasgow|edinburgh|do you operate in my area|waiting list|what towns do you cover|can i bring edd to my town|bring edd to my area|register interest|register my town|how do i register interest in my area|share an invite|how do i invite a driver|how do i invite a takeaway|when will you launch in my town|who goes next|how many people need to sign up|can i invite others|how can i share the invite|can i invite my friends|how do i tell other drivers|how do i tell other takeaways|can i share this with a takeaway|how do i share my town",
     text: "We’re starting in Perth, Scotland. Elsewhere, register your town as a takeaway or driver and share the invite with someone local. When enough of both sign up in your area, we’ll invest in launching there. There’s no confirmed date yet.",
     link: "/locations/",
     label: "Bring EDD to my town",
@@ -341,8 +342,20 @@ export function answer(question: string): Reply {
   if (/\bhow (do|can) i pay (my |the )?drivers?\b/.test(q)) {
     return reply(answers.find((topic) => topic.name === "Weekly billing")!);
   }
+  if (
+    /\bmake more[\s.,!–-]+keep more\b|\b(?:your|edd(?: hub)?(?:[’']s)?) (?:motto|slogan)\b/.test(q) ||
+    /^(?:what does |who is )?[“"]?(?:make|keep) more[.”"]*(?: mean| for)?[?!.]*$/.test(q)
+  ) {
+    return {
+      kind: "answered",
+      topic: "Our motto",
+      text: motto + " Drivers can bid for higher pay where bidding is open, but another driver can take the original offer first. Takeaways set the price for each run and keep delivery costs under their control.",
+      link: "/locations/",
+      label: "Bring EDD to my town",
+    };
+  }
   if (/^(?:(?:do you cover|can you come to) [\p{L} .’'-]{2,70}|(?:when (?:will|can|do) (?:you|edd(?: hub)?) (?:start|launch|come|arrive)|(?:is edd(?: hub)?|are you) (?:available |coming )?|do you (?:operate|deliver|work)) ?(?:in|to) [\p{L} .’'-]{2,70})[?!.]*$/u.test(q)
-    || /\b(?:register (?:my |our )?interest|bring edd(?: hub)? to|keep more[. ,]+make more|join (?:the |your )?(?:waiting list|waitlist))\b/.test(q)) {
+    || /\b(?:register (?:my |our )?interest|bring edd(?: hub)? to|join (?:the |your )?(?:waiting list|waitlist))\b/.test(q)) {
     return reply(answers.find((topic) => topic.name === "Areas")!);
   }
   const query = tokens(

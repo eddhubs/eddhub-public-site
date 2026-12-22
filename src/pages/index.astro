@@ -9,6 +9,7 @@ import Guide from "../components/Guide.astro";
 import RunStory from "../components/RunStory.astro";
 import Compare from "../components/Compare.astro";
 import Finish from "../components/Finish.astro";
+import { roleMotto } from "../data/motto";
 import { seo } from "../data/site";
 ---
 
@@ -18,10 +19,10 @@ import { seo } from "../data/site";
       <div class="wrap hero-spread">
         <div class="headline">
           <h1>
-            Keep more.
+            {roleMotto.driver}
             <br />
             <em>
-              Make more.
+              {roleMotto.takeaway}
               <svg viewBox="0 0 420 26" preserveAspectRatio="none" aria-hidden="true">
                 <path fill="currentColor" d="M4 15Q182-11 408 10Q423 13 415 17Q211 6 14 25Q-5 25 4 15Z" />
                 <path fill="currentColor" d="M227 19Q285 10 380 18Q395 20 390 23Q300 19 237 24Z" />
@@ -29,18 +30,18 @@ import { seo } from "../data/site";
             </em>
           </h1>
           <p>
-            High delivery fees. Low driver offers. <strong>Let’s change both.</strong>{" "}
-            Takeaways set the price for a run. Drivers can take it, pass or bid for more where bidding is open.
+            Low driver offers. High delivery fees. <strong>Let’s change both.</strong>{" "}
+            Drivers can accept, pass or ask for more when bidding is open. Takeaways set the price for each run.
           </p>
           <div class="actions">
-            <a class="pill red" href="/for-takeaways/">
-              <Mark name="shop" />
-              I’m a takeaway
-              <Mark name="arrow" size={20} />
-            </a>
             <a class="pill outline" href="/for-drivers/">
               <Mark name="helmet" />
               I’m a driver
+              <Mark name="arrow" size={20} />
+            </a>
+            <a class="pill red" href="/for-takeaways/">
+              <Mark name="shop" />
+              I’m a takeaway
               <Mark name="arrow" size={20} />
             </a>
           </div>

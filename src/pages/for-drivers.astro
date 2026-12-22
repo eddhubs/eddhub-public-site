@@ -1,4 +1,5 @@
 ---
+import RoleMotto from "../components/RoleMotto.astro";
 import AreaLink from "../components/AreaLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Mark from "../components/Mark.astro";
@@ -13,8 +14,11 @@ import { seo } from "../data/site";
   <main>
     <SceneHero scale="wide">
       <Fragment slot="headline">Don’t <i>just</i> reject.<br /><Underline>Have a say!</Underline></Fragment>
-      <p><strong>Too far for a fiver?</strong> Where bidding is open, you can ask for £6.
-        Your bid is private. If someone takes the original offer first, <strong>you miss the run.</strong></p>
+      <p>
+        <RoleMotto role="driver" /> Too far for a fiver?<br />
+        Where bidding is open, ask for £6 instead. Your bid is private.
+        If someone takes £5 first, <strong>you miss the run.</strong>
+      </p>
       <Fragment slot="actions">
         <a class="pill red" href="https://eddhub.app/driver/register">Apply to drive <Mark name="up" size={18} /></a>
         <a class="text-link" href="#driver-pay">How pay works <Mark name="arrow" size={18} /></a>

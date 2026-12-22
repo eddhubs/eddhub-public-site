@@ -289,14 +289,16 @@ test("City signups group towns by consistent spelling and block contact details"
 test("Local invitations carry the town alone and invite both sides", () => {
   const draft = invitation("  St.  Andrews  ");
   assert.equal(draft.url, "https://eddhub.co.uk/locations/?town=St.+Andrews");
-  assert.match(draft.text, /St\. Andrews/);
+  assert.equal(draft.title, "Make more. Keep more. | EDD Hub");
+  assert.match(draft.text, /^Make more\. Keep more\.\nLet’s bring EDD Hub to St\. Andrews!/);
+  assert.match(draft.text, /Drive locally\?.*\nRun a takeaway\?/);
   assert.match(draft.text, /Keep delivery costs under your control/);
   assert.match(draft.text, /Don’t just reject\. Have a say!/);
   assert.match(draft.text, /pass this on/);
 });
 
 test("EDD explains expansion and sharing without offering unrelated answers", () => {
-  for (const question of ["Are you in Aberdeen?", "Can you come to Dundee?", "Can I invite others?", "How do I register interest in my area?", "Keep more. Make more.", "How many people need to sign up?"]) {
+  for (const question of ["Are you in Aberdeen?", "Can you come to Dundee?", "Can I invite others?", "How do I register interest in my area?", "How many people need to sign up?"]) {
     const reply = answer(question);
     assert.equal(reply.topic, "Areas", question);
     assert.equal(reply.link, "/locations/");
@@ -304,6 +306,18 @@ test("EDD explains expansion and sharing without offering unrelated answers", ()
     assert.match(reply.text, /share the invite/);
   }
   assert.equal(answer("Can you give me a carbonara recipe in Dundee?").kind, "off-topic");
+});
+
+test("EDD explains the two parts of the motto without guaranteeing pay", () => {
+  for (const question of ["Make more. Keep more.", "make more keep more", "What is your motto?", "What does Make more mean?", "Who is Keep more for?"]) {
+    const response = answer(question);
+    assert.equal(response.kind, "answered", question);
+    assert.match(response.text, /^Make more\. Keep more\. Drivers can bid for higher pay/);
+    assert.match(response.text, /another driver can take the original offer first/);
+    assert.match(response.text, /Takeaways set the price/);
+    assert.equal(response.link, "/locations/");
+  }
+  assert.equal(answer("Make more. Keep more. Give me a carbonara recipe.").kind, "off-topic");
 });
 
 test("Former campaign questions never promise payment or link to retired pages", () => {

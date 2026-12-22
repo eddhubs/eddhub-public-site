@@ -326,6 +326,7 @@ try {
     assert.equal((await r.json()).recorded, true);
     await page.locator(".edd").last().filter({ hasText: rx }).waitFor();
   };
+  await ask("What is your motto?", /Make more\. Keep more\. Drivers can bid.*Takeaways set the price/);
   await ask("Can I bid on jobs?", /miss the job/);
   await ask("Can I have a carbonara recipe?", /only answer questions about EDD Hub/);
   await shot("chat-phone");
@@ -467,6 +468,7 @@ try {
     assert.ok(await page.locator('main a[href="https://eddhub.app/' + role + '/register"]').isVisible());
   }
   await goto("/for-takeaways/");
+  await shot("takeaway-phone");
   await contains(".butter h2", /Keep delivery costs\s+under your control/);
   await click(".area-link");
   await page.waitForLoadState();
@@ -487,7 +489,7 @@ try {
   assert.equal(await localEmail.inputValue(), "");
   assert.equal(interestPosts.length, 2);
   assert.equal(interestPosts[1].enquiryType, "takeaway");
-  assert.equal(interestPosts[1].campaign, "keep-more-make-more");
+  assert.equal(interestPosts[1].campaign, "make-more-keep-more");
   assert.equal(interestPosts[1].city, "St. Andrews");
   await click("[data-share]");
   await click("[data-copy]");
@@ -495,6 +497,8 @@ try {
   const whatsApp = new URL(await page.locator("[data-whatsapp]").getAttribute("href"));
   assert.equal(whatsApp.origin, "https://wa.me");
   assert.equal(whatsApp.searchParams.get("text"), copy);
+  assert.equal(draft.title, "Make more. Keep more. | EDD Hub");
+  assert.ok(copy.startsWith("Make more. Keep more.\n"));
   assert.equal(copy, draft.text + "\n" + draft.url);
   assert.doesNotMatch(copy, /demo|example\.test|as=/);
   assert.equal(draft.url, "https://eddhub.co.uk/locations/?town=St.+Andrews");
@@ -550,7 +554,7 @@ try {
   await owner.setViewportSize({ width: 1240, height: 920 });
   await owner.goto(inbox);
   await owner.locator("#review").waitFor({ state: "visible" });
-  assert.match(await owner.locator("#counts").innerText(), /1 chat · 3 questions · 1 unanswered/);
+  assert.match(await owner.locator("#counts").innerText(), /1 chat · 4 questions · 1 unanswered/);
   await owner.locator("#threads summary").click();
   await shot("inbox", owner);
   await audit(owner, "private review");
@@ -564,6 +568,29 @@ try {
   for (const path of paths) {
     await goto(path);
     report.pages++;
+    const line = "Make more. Keep more.";
+    const campaigns = ["/locations/", "/locations/dundee/", "/locations/fife/"];
+    const banner = page.locator(".area-banner h2");
+    if (await banner.count()) {
+      assert.equal((await banner.innerText()).replace(/\s+/g, " "), line, path);
+    }
+    if (path === "/" || campaigns.includes(path)) {
+      assert.equal(await page.getByRole("heading", { level: 1, name: line, exact: true }).count(), 1, path);
+    }
+    if (campaigns.includes(path)) {
+      assert.equal(await page.locator(".promise strong").first().innerText(), "Drivers");
+      for (const attr of ['property="og:image:alt"', 'name="twitter:image:alt"'])
+        assert.ok((await page.locator("meta[" + attr + "]").getAttribute("content")).startsWith(line));
+    }
+    if (path === "/" || path === "/locations/") assert.ok((await page.title()).includes(line));
+    if (path === "/for-drivers/" || path === "/for-takeaways/") {
+      const phrase = path === "/for-drivers/" ? "Make more." : "Keep more.";
+      assert.ok((await page.title()).startsWith(phrase));
+      assert.equal(await page.locator(".pitch .role-motto").innerText(), phrase);
+      assert.ok(await page.locator(".pitch .role-motto").isVisible());
+      assert.ok((await page.locator(".pitch .lead").innerText()).startsWith(phrase + " "));
+    }
+    assert.doesNotMatch(await page.locator("body").innerText(), /Keep more\.\s*Make more\./i, path);
     const details = await page.evaluate(() => ({
       ids: Array.from(document.querySelectorAll("[id]"), (e) => e.id),
       links: Array.from(document.querySelectorAll("a[href]"), (e) => e.href),

@@ -1,0 +1,32 @@
+---
+import { roleMotto } from "../data/motto";
+interface Props {
+  role: keyof typeof roleMotto;
+}
+const { role } = Astro.props;
+---
+<strong class="role-motto">{roleMotto[role]}</strong>
+
+<style>
+  .role-motto {
+    display: inline-block;
+    position: relative;
+    isolation: isolate;
+    font: 800 1.38em/1.05 var(--display);
+    letter-spacing: -.025em;
+    word-spacing: .025em;
+    color: var(--ink);
+    margin-inline: .06em .12em;
+    white-space: nowrap;
+  }
+  .role-motto::before {
+    content: "";
+    position: absolute;
+    inset: 46% -.1em 0;
+    z-index: -1;
+    background: var(--gold);
+    clip-path: polygon(1% 18%, 97% 0, 99% 18%, 95% 29%, 100% 37%, 98% 80%, 3% 100%, 0 84%, 4% 70%, 0 55%);
+    transform-origin: left;
+    animation: pen .4s .3s both;
+  }
+</style>

@@ -1,5 +1,6 @@
 // Regenerate the local interest card from the website components.
 // Run against a freshly built site with npm run review running on loopback.
+import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 const browser = await chromium.launch(process.env.EDD_BROWSER_PATH
   ? { executablePath: process.env.EDD_BROWSER_PATH }
@@ -7,6 +8,7 @@ const browser = await chromium.launch(process.env.EDD_BROWSER_PATH
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce" });
   await page.goto("http://127.0.0.1:4329/locations/");
+  assert.equal((await page.locator(".pitch h1").innerText()).replace(/\s+/g, " ").trim(), "Make more. Keep more.");
   await page.evaluate(async () => {
     const logo = document.querySelector(".wordmark img");
     const headline = document.querySelector(".pitch h1");

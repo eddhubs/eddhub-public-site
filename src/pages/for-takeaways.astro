@@ -1,4 +1,5 @@
 ---
+import RoleMotto from "../components/RoleMotto.astro";
 import AreaLink from "../components/AreaLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Mark from "../components/Mark.astro";
@@ -29,8 +30,8 @@ import { seo, slipNote } from "../data/site";
             </svg>
           </h1>
           <p class="lead">
-            <strong>All your drivers out?</strong> Snap an order slip, check the
-            address and pay, then send your offer to local drivers. <strong>You set the price.</strong>
+            <RoleMotto role="takeaway" /> You set the price.<br />
+            <strong>All your drivers out?</strong> Snap the slip, check the address and pay, then send your offer to local drivers.
           </p>
           <div class="actions">
             <a class="pill red" href="https://eddhub.app/takeaway/register">

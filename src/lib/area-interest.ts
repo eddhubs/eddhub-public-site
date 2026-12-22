@@ -1,4 +1,6 @@
-export const campaign = "keep-more-make-more";
+import { motto } from "../data/motto.ts";
+
+export const campaign = "make-more-keep-more";
 export const areaSource = "eddhub-public-site-area-interest";
 export const townHint = "Enter a town or city, without a street address, postcode or contact details.";
 
@@ -25,9 +27,9 @@ export function invitation(town: string) {
   const local = city && !isPerth(city);
   if (local) url.searchParams.set("town", city);
   return {
-    title: "Keep more. Make more. | EDD Hub",
-    text: "Let’s bring EDD Hub to " + (local ? city : "your town") +
-      "!\nRun a takeaway? Keep delivery costs under your control.\nDrive locally? Don’t just reject. Have a say! Bid for more on eligible runs.\nRegister your interest and pass this on to a local driver or takeaway.",
+    title: motto + " | EDD Hub",
+    text: motto + "\nLet’s bring EDD Hub to " + (local ? city : "your town") +
+      "!\nDrive locally? Don’t just reject. Have a say! Bid for more on eligible runs.\nRun a takeaway? Keep delivery costs under your control.\nRegister your interest and pass this on to a local driver or takeaway.",
     url: url.href,
   };
 }

@@ -95,7 +95,7 @@ try {
   assert.equal(enquiryRows.length, 4);
   console.log("All four enquiry types passed through the Worker to a local stand-in for storage.");
   const townSignup = {
-    campaign: "keep-more-make-more", city: "  St.   Andrews ", email: "Demo@Example.test",
+    campaign: "make-more-keep-more", city: "  St.   Andrews ", email: "Demo@Example.test",
     website: "", startedAt: fixture.startedAt, enquiryType: "driver",
   };
   for (const enquiryType of ["driver", "takeaway"]) {
@@ -110,7 +110,8 @@ try {
     assert.equal(row.email, "demo@example.test");
     assert.equal(row.enquiry_type, enquiryType);
     assert.equal(row.source, "eddhub-public-site-area-interest");
-    assert.ok(row.subject.startsWith("Keep more. Make more.") && row.subject.includes("St. Andrews"));
+    const role = enquiryType === "driver" ? "Driver" : "Takeaway";
+    assert.equal(row.subject, "Make more. Keep more. · " + role + " · St. Andrews");
     assert.match(row.message, /email me about EDD Hub launching/);
     assert.deepEqual(row.metadata, {
       campaign: townSignup.campaign, areaKey: "st andrews", submittedPath: "/locations/", request: "local-launch-updates",
@@ -124,6 +125,10 @@ try {
     assert.equal(res.status, 400);
   }
   assert.equal(enquiryRows.length, 6);
+  const olderForm = await send("/api/website-enquiry", { ...townSignup, campaign: "keep-more-make-more" });
+  assert.equal(olderForm.status, 201);
+  assert.equal(enquiryRows.at(-1).metadata.campaign, townSignup.campaign);
+  assert.equal(enquiryRows.at(-1).subject, "Make more. Keep more. · Driver · St. Andrews");
   console.log("Both local interest roles, record fields, labels, pilot routing and invalid signups verified.");
   const db = await mf.getD1Database("EDD_CHAT_DB");
   const sql = readFileSync("migrations/0001_website_chat.sql", "utf8").replace(/^--.*$/gm, "");

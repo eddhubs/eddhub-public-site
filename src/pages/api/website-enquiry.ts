@@ -1,4 +1,5 @@
 import { getSecret } from "astro:env/server";
+import { motto } from "../../data/motto";
 import { areaKey, areaSource, campaign, isPerth, townHint, townName } from "../../lib/area-interest";
 
 export const prerender = false;
@@ -121,7 +122,8 @@ function validatePayload(payload: IncomingPayload, requestTime: number) {
     return { error: "Please check the form and try again." };
   }
 
-  const interest = payload.campaign === campaign;
+  // Accept forms left open before the wording changed. New records always use the current campaign.
+  const interest = payload.campaign === campaign || payload.campaign === "keep-more-make-more";
   if (payload.campaign !== undefined && !interest) return { error: "Please choose a valid form." };
 
   // The short area form has no free-text message or optional contact fields.
@@ -137,7 +139,7 @@ function validatePayload(payload: IncomingPayload, requestTime: number) {
     if (!normalized.city) return { error: townHint };
     if (isPerth(normalized.city)) return { error: "Perth is our pilot area. Use the Perth links to apply." };
     const role = normalized.enquiryType === "takeaway" ? "Takeaway" : "Driver";
-    normalized.subject = "Keep more. Make more. · " + role + " · " + normalized.city;
+    normalized.subject = motto + " · " + role + " · " + normalized.city;
     normalized.message = role + " interest in " + normalized.city +
       ". Please email me about EDD Hub launching in this area.";
   }

@@ -5,22 +5,23 @@ import Underline from "./Underline.astro";
 import Mark from "./Mark.astro";
 import TownScene from "./TownScene.astro";
 import { locations } from "../data/locations";
+import { motto, roleMotto } from "../data/motto";
 import { seo } from "../data/site";
 
 const { town = "" } = Astro.props;
 const meta = town === "Dundee" ? seo.dundee : town === "Fife" ? seo.fife : seo.locations;
 ---
-<BaseLayout {...meta} chatInHeader ogImage="/images/brand/edd-your-town.png" ogSize={[1200, 630]}
-  ogAlt="Keep more. Make more. Bring EDD Hub to your town. EDD rides across a folded map."
+<BaseLayout {...meta} chatInHeader ogImage="/images/brand/edd-your-town.png?v=2" ogSize={[1200, 630]}
+  ogAlt={motto + " Bring EDD Hub to your town. EDD rides across a folded map."}
 >
   <main>
     <section class="campaign">
       <div class="wrap stage">
         <div class="pitch">
-          <h1>Keep more.<br /><Underline>Make more.</Underline></h1>
+          <h1>{roleMotto.driver}<br />{" "}<Underline>{roleMotto.takeaway}</Underline></h1>
           <div class="promise">
-            <p><Mark name="shop" size={21}/><span><strong>Takeaways</strong> Keep delivery costs under your control.</span></p>
             <p><Mark name="helmet" size={21}/><span><strong>Drivers</strong> Don’t just reject. Have a say!</span></p>
+            <p><Mark name="shop" size={21}/><span><strong>Takeaways</strong> Keep delivery costs under your control.</span></p>
           </div>
           <a class="illustration" href="#register-interest"><TownScene town={town} eager /><span class="sr-only"> Register local interest</span></a>
           <a href="/locations/perth/" class="in-perth"><Mark name="pin" size={18}/> In Perth? Join the pilot <Mark name="arrow" size={17} /></a>
