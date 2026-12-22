@@ -2,7 +2,7 @@ import { chromium } from "playwright-core";
 import AxeBuilder from "@axe-core/playwright";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { readdirSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import assert from "node:assert/strict";
 const base = "http://127.0.0.1:4339",
   inbox = "http://127.0.0.1:4340";
@@ -18,6 +18,12 @@ const files = readdirSync("dist/client", { recursive: true }).map((path) => path
 const paths = files
   .filter((f) => f.endsWith("index.html") && !/^(?:legal-editions|legal-updates|edd-inbox)\//.test(f))
   .map((f) => "/" + f.replace(/index.html$/, ""));
+// Ensure links, metadata, help prompts and prerendered pages all retire together.
+const oldOffer = /driver-launch-bonus|bonus-bar|driver (?:launch )?bonus|£50\b|10 eligible runs|first 20 (?:per city|drivers)/i;
+assert.ok(!files.some((path) => /driver-launch-bonus/i.test(path)), "Stale campaign file in build");
+for (const file of ["sitemap.xml", ...paths.map((path) => path.slice(1) + "index.html")])
+  assert.doesNotMatch(readFileSync("dist/client/" + file, "utf8"), oldOffer, file);
+const signup = 'a[href="https://eddhub.app/driver/register"]';
 const out = ".wrangler/review";
 mkdirSync(out, { recursive: true });
 const server = spawn(process.execPath, ["scripts/preview.mjs", "--qa"], {
@@ -294,8 +300,12 @@ try {
   await page.locator("[data-open-edd]:focus").waitFor();
   const faq = page.locator("#faq-search");
   const allAnswers = await page.locator(".answer-list details").count();
+  await faq.fill("slip");
+  const photo = page.locator(".answer-list details:visible").first();
+  assert.match(await photo.locator("summary").innerText(), /create a run from a photo/i);
+  assert.match(await photo.textContent(), /slip/i);
   await faq.fill("driver bonus");
-  assert.match(await page.locator(".answer-list details:visible").first().innerText(), /bonus/i);
+  assert.equal(await page.locator(".answer-list details:visible").count(), 0);
   await faq.fill("no_matching_question");
   assert.equal(await page.locator(".answer-list details:visible").count(), 0);
   assert.ok(await page.locator(".lookup .empty a").isVisible());
@@ -405,22 +415,25 @@ try {
   assert.equal(submitted.length, 5);
   await page.unroute(base + "/api/website-enquiry");
 
-  await goto("/");
-  await contains(".bonus-bar", /First 20 per city · 10 eligible runs/);
-  await click(".bonus-bar a:first-child");
-  await page.waitForURL(base + "/driver-launch-bonus/");
-  await contains("main", /Every city we launch in gets 20 places/);
-  assert.doesNotMatch(await page.locator("main").innerText(), /perth/i);
-  assert.ok((await page.locator('meta[property="og:image"]').getAttribute("content")).endsWith("/driver-launch-bonus.jpg"));
-  await shot("bonus-phone");
-  await click(".bonus-bar a:last-child");
-  await page.waitForURL(base + "/driver-launch-bonus/terms/");
-  await contains("#promotion-limit", /separately in each city/);
-  await contains("#eligible-run", /pickup location/);
-  await contains("#one-bonus", /cannot take another city/);
-  await contains("#changes", /does not reset/);
-  assert.doesNotMatch(await page.locator("article").innerText().then(s => s.replace("1D Cross Street, Perth, PH2 8JQ", "")), /perth/i);
-  await shot("bonus-terms-phone");
+  // Retired links must not redirect, even with printed tracking parameters.
+  for (const slug of ["perth-driver-launch-bonus", "driver-launch-bonus"]) {
+    for (const path of ["/" + slug, "/" + slug + "/", "/" + slug + "/terms/", "/media/campaigns/" + slug + ".jpg"]) {
+      const retired = await fetch(base + path + "?source=flyer", { redirect: "manual" });
+      assert.equal(retired.status, 410);
+      assert.equal(retired.headers.get("location"), null);
+      assert.equal(await retired.text(), "Gone");
+    }
+  }
+  await goto("/locations/perth/");
+  assert.ok(await page.locator(signup).isVisible());
+  await click(".perth .scene-sign");
+  await page.waitForURL(base + "/for-drivers/");
+  assert.equal(await page.locator(signup).count(), 2);
+  assert.ok(await page.locator(".pitch " + signup).isVisible());
+  await shot("driver-phone");
+  await click('a[href="#driver-pay"]');
+  await belowHeader("#driver-pay");
+  await contains("#driver-pay", /never deduct a service fee or a payout fee/);
 
   // Exercise both sides of a local invitation. No contact, clipboard or share leaves this fixture.
   const interestPosts = [];
@@ -516,7 +529,7 @@ try {
     await page.setViewportSize({width, height});
     await goto("/legal/privacy-notice/#website-enquiries");
     await belowHeader("#website-enquiries");
-    assert.equal(await page.locator(".bonus-bar").evaluate((el) => el.getBoundingClientRect().top), 0);
+    assert.equal(await page.locator(".site-head").evaluate((el) => el.getBoundingClientRect().top), 0);
     assert.ok(await page.evaluate(() => scrollY > 0));
     if (width < 980) {
       await click("#menu-btn");
@@ -573,7 +586,7 @@ try {
       if (overflow > 1) report.errors.push(path + " " + width + " overflow by " + overflow);
     }
     if (
-      ["/", "/contact/", "/locations/", "/for-drivers/", "/for-takeaways/", "/pricing/", "/driver-launch-bonus/"].includes(path)
+      ["/", "/contact/", "/locations/", "/for-drivers/", "/for-takeaways/", "/pricing/", "/locations/perth/"].includes(path)
     )
       await shot(path === "/" ? "home-desktop" : path.split("/")[1] + "-desktop");
     if (path === "/")

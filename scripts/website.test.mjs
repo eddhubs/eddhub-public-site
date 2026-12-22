@@ -86,12 +86,12 @@ const topics = {
   "How do you pay drivers?": "Driver pay",
   "How do I pay my driver?": "Weekly billing",
   "Can I bid for more?": "Bidding",
-  "How many runs do I need for my bonus?": "Driver bonus",
+  "What is a run?": "Bundles",
   "What do you charge for 4 drops?": "Bundle fees",
   "What does EDD Hub do?": "About EDD",
   "When will I get paid?": "Driver pay",
-  "Is there a £50 bonus?": "Driver bonus",
-  "How do I get the £50 bonus?": "Driver bonus",
+  "Driver registration": "Drive with EDD",
+  "How much is driver pay?": "Driver pay",
   "What if I pay an extra pound?": "Cost comparison",
   "How do I compare EDD with my current delivery costs?": "Cost comparison",
   "How do I scan a slip?": "Slip scanning",
@@ -306,14 +306,26 @@ test("EDD explains expansion and sharing without offering unrelated answers", ()
   assert.equal(answer("Can you give me a carbonara recipe in Dundee?").kind, "off-topic");
 });
 
-test("The £50 driver bonus opens separately in each city with one entitlement per person", () => {
-  for (const question of ["Can I get a bonus in two cities?", "How do I get £50?", "Does every city get a launch bonus?", "Can I combine runs from two cities?", "What about the Perth driver bonus?"]) {
+test("Former campaign questions never promise payment or link to retired pages", () => {
+  for (const question of [
+    "How many runs do I need for my bonus?", "Is there a £50 bonus?", "How do I get the £50 bonus?",
+    "Can I get a bonus in two cities?", "How do I get £50?", "Does every city get a launch bonus?",
+    "Can I combine runs from two cities?", "What about the Perth driver bonus?", "First 20 drivers",
+    "Can I still get the launch promotion?", "10 runs for £50?", "How many drivers per city?",
+  ]) {
     const reply = answer(question);
-    assert.equal(reply.topic, "Driver bonus", question);
-    assert.equal(reply.link, "/driver-launch-bonus/terms/");
-    assert.match(reply.text, /first 20/);
-    assert.match(reply.text, /10 eligible runs in that city/);
-    assert.match(reply.text, /One £50 bonus per driver across all cities/);
-    assert.doesNotMatch(reply.text, /Perth/);
+    assert.notEqual(reply.kind, "answered", question);
+    assert.equal(reply.link, "/contact/#general-enquiry", question);
+    assert.doesNotMatch(JSON.stringify(reply), /bonus|£50|eligible runs|first 20/i);
   }
+});
+
+test("Ordinary run pay, driver checks and the application route remain available", () => {
+  const bundle = answer("What is a run?");
+  assert.equal(bundle.topic, "Bundles");
+  assert.match(bundle.text, /fee covers the whole run/);
+  assert.doesNotMatch(bundle.text, /bonus|£50|eligible runs/i);
+  assert.equal(answer("Do I need hire and reward insurance?").topic, "Driver checks");
+  assert.equal(answer("How do I apply as a driver?").link, "/for-drivers/");
+  assert.match(answer("How much is driver pay?").text, /eligible payouts/);
 });

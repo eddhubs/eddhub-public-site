@@ -6,17 +6,6 @@ const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
 <header class="site-head">
-  <div class="bonus-bar">
-    <a href="/driver-launch-bonus/">
-      <Mark name="gift" size={18} />
-      <strong>£50 driver launch bonus</strong>
-      <span>First 20 per city · 10 eligible runs</span>
-      <b>
-        See the deal <Mark name="arrow" size={17} />
-      </b>
-    </a>
-    <a href="/driver-launch-bonus/terms/">Terms</a>
-  </div>
   <div class="mast">
     <div class="wrap mast-row">
       <a href="/" class="wordmark" aria-label="EDD Hub home">
@@ -60,7 +49,7 @@ const here = Astro.url.pathname.replace(/\/$/, "");
   </div>
 </header>
 <script>
-  // Reserve the actual height of both rows for anchors, focus and the mobile menu.
+  // Reserve the measured header height for anchors, focus and the mobile menu.
   const head = document.querySelector<HTMLElement>(".site-head")!;
   function measureHeader() {
     document.documentElement.style.setProperty("--header-height", head.offsetHeight + "px");

@@ -29,14 +29,6 @@ const answers: Topic[] = [
     label: "Follow a run",
   },
   {
-    name: "Driver bonus",
-    examples:
-      "bonus|50|50 quid deal|driver bonus|is the bonus in every city|can i get a bonus in two cities|does every city get a launch bonus|how many drivers per city|can i combine runs from two cities|how do i qualify for the bonus|how many runs to qualify|how many runs do i need for my bonus|how many runs do i need to get 50|how many jobs for the bonus|how do i claim the 50|first 20 drivers|how do i get my £50|ten eligible runs|launch promotion|reward",
-    text: "Each city we launch in has its own first 20 qualifying drivers. Complete 10 eligible runs in that city on your own approved account and stay in good standing. The pickup decides the city. A bundle counts once. One £50 bonus per driver across all cities. Signing up doesn’t reserve a place.",
-    link: "/driver-launch-bonus/terms/",
-    label: "Bonus terms",
-  },
-  {
     name: "Bidding",
     examples:
       "bid|can i bid on jobs|how does bidding work|can drivers negotiate pay|what if i ask for more money|can i counter offer|can i miss a job|do i lose the job if i bid|will i miss work|who wins my bid|will my offer be accepted|what if a driver takes the original offer|private bid|higher offer|how do i make a counter offer|can i bid for more|how does driver bidding work|how driver bidding works|tell me about driver bids|driver bids|can drivers bid|can i offer a higher price|can i see other bids|when do drivers see my bid|can drivers see bids|do i have to accept bids|ask for more|what if i bid higher",
@@ -127,7 +119,7 @@ const answers: Topic[] = [
     name: "Bundles",
     examples:
       "bundle|multi drop|how many drops can i send|can i combine deliveries|how many orders|can i bundle jobs|how many deliveries per run|four drops|what is a run",
-    text: "A run is one job with one to four delivery drops. Keep the delivery slips in drop order. The agreed driver fee covers the whole run. A bundle also counts as one run towards the £50 driver launch bonus.",
+    text: "A run is one job with one to four delivery drops. Keep the delivery slips in drop order. The agreed driver fee covers the whole run.",
     link: "/how-it-works/",
     label: "See how runs work",
   },
@@ -237,7 +229,7 @@ const unrelated =
 const personal =
   /@|(?:\d[ .()+-]?){6,}|\b[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{2}\b|\b(?:my name is|i live at|sort code|card number|my address|password is|my number|bank details|otp)\b|https?:|[<>]/i;
 const domain =
-  /\b(?:edd|hub|driver\w*|takeaway\w*|delivery|deliveries|dispatch|slip|pilot|support|billing|bacs|direct debit|mandate|payout|account|app|job\w*|payment\w*|registration|onboarding|vehicle|company|fees?|subscription|order\w*|bids?|bidding|counter.offers?|insurance|licen[sc]e|drops?|bonus|runs?|mobile|ios|android|iphone|uniform|weekly|commission|perth|charge\w*|prices?|pay|customers?|registration|are you in|work in)\b/i;
+  /\b(?:edd|hub|driver\w*|takeaway\w*|delivery|deliveries|dispatch|slip|pilot|support|billing|bacs|direct debit|mandate|payout|account|app|job\w*|payment\w*|registration|onboarding|vehicle|company|fees?|subscription|order\w*|bids?|bidding|counter.offers?|insurance|licen[sc]e|drops?|runs?|mobile|ios|android|iphone|uniform|weekly|commission|perth|charge\w*|prices?|pay|customers?|registration|are you in|work in)\b/i;
 const skip = new Set(
   "a am an and are as at be by can could did do does for from have hi hey how i if in is it me my of on or our please should tell that the there this to what when where which who will with would you your edd hub".split(
     " ",
@@ -266,7 +258,6 @@ const aliases: Record<string, string> = {
   licence: "license",
   deliveries: "delivery",
   signup: "register",
-  bonuses: "bonus",
   payouts: "payout",
 };
 function tokens(q: string) {
@@ -308,6 +299,8 @@ export function answer(question: string): Reply {
     .trim();
   if (personal.test(q)) return sensitive;
   if (unrelated.test(q)) return offTopic;
+  // Route promotional questions to enquiries before a loose match can suggest signing up.
+  if (/\b(?:bonus(?:es)?|promotions?|incentives?)\b/.test(q)) return fallback;
   if (
     /^(?:hello|hi|hey|hiya|what is edd(?: hub)?|what do you do|who are you|how does (?:it|edd(?: hub)?) work|what does edd(?: hub)? do|tell me about edd(?: hub)?|(?:can you )?tell me how it works|what does edd(?: hub)? stand for|edd(?: hub)?)[ !?.]*$/.test(
       q,
@@ -347,9 +340,6 @@ export function answer(question: string): Reply {
   }
   if (/\bhow (do|can) i pay (my |the )?drivers?\b/.test(q)) {
     return reply(answers.find((topic) => topic.name === "Weekly billing")!);
-  }
-  if (/(?:\b(?:driver|launch) bonus\b|£50 (?:driver |launch )?bonus\b)/.test(q)) {
-    return reply(answers.find((topic) => topic.name === "Driver bonus")!);
   }
   if (/^(?:(?:do you cover|can you come to) [\p{L} .’'-]{2,70}|(?:when (?:will|can|do) (?:you|edd(?: hub)?) (?:start|launch|come|arrive)|(?:is edd(?: hub)?|are you) (?:available |coming )?|do you (?:operate|deliver|work)) ?(?:in|to) [\p{L} .’'-]{2,70})[?!.]*$/u.test(q)
     || /\b(?:register (?:my |our )?interest|bring edd(?: hub)? to|keep more[. ,]+make more|join (?:the |your )?(?:waiting list|waitlist))\b/.test(q)) {

@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync, mkdirSync, realpathSync, statSync } from "node:fs";
 import { extname, resolve, sep } from "node:path";
 import { randomBytes } from "node:crypto";
+import { retiredDriverLink } from "../src/lib/retired-driver-links.ts";
 import { chatService } from "../src/lib/chat-service.ts";
 
 const qa = process.argv.includes("--qa");
@@ -114,6 +115,11 @@ function start(port, owner) {
         );
       if (!["GET", "HEAD"].includes(req.method)) return end(405);
       if (path.includes("\\") || path.includes(":") || path.includes("\0")) return end(400);
+      const retired = !owner && retiredDriverLink(url, req.method);
+      if (retired) {
+        res.writeHead(retired.status, Object.fromEntries(retired.headers));
+        return res.end(await retired.text());
+      }
       let file = realpathSync(resolve(root, "." + (owner && path === "/" ? "/edd-inbox/" : path)));
       if (statSync(file).isDirectory()) file = realpathSync(resolve(file, "index.html"));
       if (!file.startsWith(root + sep)) return end(403);

@@ -23,7 +23,7 @@ The predev and prebuild scripts copy the browser reader and its notices into the
 
 ## Production
 
-Read [Snap and Send](docs/WEBSITE_SNAP_AND_SEND_2026_12_19.md) for the current release and calculator assumptions. [Keep more. Make more.](docs/WEBSITE_CITY_INTEREST_2026_12_19.md) covers local interest, the city launch bonus and the promotion terms. See [Contact and sticky navigation](docs/WEBSITE_CONTACT_2026_12_19.md) for the four general enquiry topics. See [the practice screens](docs/WEBSITE_PRACTICE_RELEASE_2026_12_15.md) for the scanner and app references. [The initial release record](docs/WEBSITE_RELEASE_2026_12_15.md) covers the private inbox, rate limits and rollback restrictions.
+Read [Snap and Send](docs/WEBSITE_SNAP_AND_SEND_2026_12_19.md) for the current release and calculator assumptions. [Keep more. Make more.](docs/WEBSITE_CITY_INTEREST_2026_12_19.md) records the original local interest campaign. Historical promotions in that record are outside this candidate. See [Contact and sticky navigation](docs/WEBSITE_CONTACT_2026_12_19.md) for the four general enquiry topics. See [the practice screens](docs/WEBSITE_PRACTICE_RELEASE_2026_12_15.md) for the scanner and app references. [The initial release record](docs/WEBSITE_RELEASE_2026_12_15.md) covers the private inbox, rate limits and rollback restrictions.
 
 The contact forms use `/api/website-enquiry` and the existing Supabase `website_enquiries` table. Keep `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `EDD_REVIEW_TOKEN` in encrypted Worker secrets. Keep these values out of the repository, browser bundles, screenshots and logs. Never add a PUBLIC_ prefix. The separate chat database is only for the website.
 
@@ -31,6 +31,6 @@ The contact forms use `/api/website-enquiry` and the existing Supabase `website_
 
 See [edition 2.2](docs/WEBSITE_LEGAL_2026_12_16.md) for the current website terms, privacy changes and release checks. [The earlier weekly billing release](docs/WEBSITE_BACS_PRICING_2026_12_15.md) explains the calculator assumptions.
 
-Update charges in `src/data/pricing.ts`. Check the calculator, example text, FAQs, relevant terms and EDD answers together. Keep bidding, payment eligibility and driver bonus availability aligned with current terms.
+Update charges in `src/data/pricing.ts`. Check the calculator, example text, FAQs, relevant terms and EDD answers together. Keep bidding and payment eligibility aligned with current terms.
 
 For legal updates, preserve the approved wording, dates, HTML, edition downloads and supplements. Check the links from /legal/, account deletion, cookie controls and the chat disclosure. Run the checks above and review the built pages before publishing.

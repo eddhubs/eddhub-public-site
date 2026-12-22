@@ -78,13 +78,6 @@ export const faqs = [
       "If the takeaway cancels after arrival and before pickup, a £3 payment to the driver may apply after review. There is no pickup fee. Under the new terms the £3 counts towards the takeaway’s weekly service fee.",
   },
   {
-    question: "Who can get the £50 driver bonus?",
-    link: "/driver-launch-bonus/terms/",
-    label: "Read the bonus terms",
-    answer:
-      "Every city we launch in gets 20 places. The first 20 approved drivers to complete 10 eligible runs there and meet the terms get £50 on top of run pay. A bundle counts once. One bonus per driver across all cities. Signing up doesn’t reserve a place.",
-  },
-  {
     question: "Can I create a run from a photo?",
     answer:
       "Yes. Use Snap and Send to photograph the slip. Check the suggested address, postcode and driver pay before you send. You can correct the details or type them yourself.",

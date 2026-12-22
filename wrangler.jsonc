@@ -1,0 +1,7 @@
+{
+  // Run the site's path check first and retain the existing Astro build defaults.
+  "main": "./src/entry.ts",
+  "build": { "watch_dir": "./src" },
+  "define": {},
+  "observability": { "enabled": true }
+}

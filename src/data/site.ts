@@ -35,7 +35,7 @@ export const seo = {
   drivers: {
     title: "Drive with EDD Hub | Local delivery opportunities",
     description:
-      "Don’t just reject. Have a say! Check the pay and route first. Accept, pass or bid for more on eligible runs. See how to qualify for the £50 driver bonus.",
+      "Don’t just reject. Have a say! Check the pay and route first. Accept, pass or bid for more on eligible runs.",
     path: "/for-drivers"
   },
   howItWorks: {
@@ -85,18 +85,6 @@ export const seo = {
     description:
       "Learn how EDD Hub supports clearer delivery coordination with driver review, job references, status timelines, and issue reporting.",
     path: "/safety-and-trust"
-  },
-  driverLaunchBonus: {
-    title: "£50 Driver Launch Bonus | EDD Hub",
-    description:
-      "The first 20 drivers to qualify in each city earn £50 on top of run pay. Complete 10 eligible runs in one city. One bonus per driver. Terms apply.",
-    path: "/driver-launch-bonus"
-  },
-  driverLaunchBonusTerms: {
-    title: "Driver Launch Bonus Terms | EDD Hub",
-    description:
-      "£50 for the first 20 qualifying drivers in each city. Check eligible runs, the one-bonus limit and when EDD Hub pays.",
-    path: "/driver-launch-bonus/terms"
   },
   faqs: {
     title: "FAQs | EDD Hub",

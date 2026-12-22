@@ -20,6 +20,12 @@ const enquiryRows = [];
 const store = "https://enquiry-storage.example.test";
 const mf = new Miniflare({
   modulesRoot: root,
+  // Match the static-asset-first routing used by the public website.
+  assets: {
+    directory: resolve(root, build.assets.directory),
+    binding: build.assets.binding,
+    routerConfig: { has_user_worker: true, invoke_user_worker_ahead_of_assets: false },
+  },
   modules: modules.map((f) => ({ type: "ESModule", path: resolve(root, f) })),
   compatibilityDate: build.compatibility_date,
   compatibilityFlags: build.compatibility_flags,
@@ -41,18 +47,35 @@ const send = (path, data, key = "") =>
     body: JSON.stringify(data),
   });
 try {
-  for (const [old, current] of [
-    ["/perth-driver-launch-bonus/", "/driver-launch-bonus/"],
-    ["/perth-driver-launch-bonus", "/driver-launch-bonus/"],
-    ["/perth-driver-launch-bonus/terms/", "/driver-launch-bonus/terms/"],
-    ["/perth-driver-launch-bonus/terms", "/driver-launch-bonus/terms/"],
-    ["/media/campaigns/perth-driver-launch-bonus.jpg", "/media/campaigns/driver-launch-bonus.jpg"],
-  ]) {
-    const response = await mf.dispatchFetch(origin + old + "?source=flyer", { redirect: "manual" });
-    assert.equal(response.status, 301, old);
-    assert.equal(new URL(response.headers.get("location"), origin).href, origin + current + "?source=flyer");
+  // Abandoned URLs must never lead to Drivers, another landing page or artwork.
+  for (const slug of ["driver-launch-bonus", "perth-driver-launch-bonus"]) {
+    const pages = [
+      "", "/", ".html", "/index.html", "/terms", "/terms/", "/terms.html", "/terms/index.html",
+      "/terms//", "//terms",
+    ];
+    const paths = [...pages.map((suffix) => "/" + slug + suffix), "/media/campaigns/" + slug + ".jpg"];
+    for (const path of paths) {
+      for (const query of ["", "?source=flyer&utm_medium=qr"]) {
+        for (const method of ["GET", "HEAD"]) {
+          const url = origin + path + query;
+          const res = await mf.dispatchFetch(url, { method, redirect: "manual" });
+          assert.equal(res.status, 410, method + " " + url);
+          assert.equal(res.headers.get("location"), null);
+          assert.equal(res.headers.get("x-robots-tag"), "noindex");
+          assert.match(res.headers.get("content-type"), /^text\/plain/);
+          assert.equal(await res.text(), method === "GET" ? "Gone" : "");
+        }
+      }
+    }
   }
-  console.log("Old flyer, terms and artwork links point to the all-city offer.");
+  console.log("Both sets of retired URLs return plain 410 responses without redirects.");
+  for (const path of ["/for-drivers/", "/locations/perth/"]) {
+    const response = await mf.dispatchFetch(origin + path, { redirect: "manual" });
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    assert.ok(html.includes('href="https://eddhub.app/driver/register"'), path);
+    assert.doesNotMatch(html, /driver-launch-bonus|£50\b|10 eligible runs/i);
+  }
   const fixture = {
     name: "Website Example", email: "demo@example.test", message: "Fictional enquiry", website: "",
     startedAt: String(Date.now() - 5000),
