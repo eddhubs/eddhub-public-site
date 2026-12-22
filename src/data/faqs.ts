@@ -70,7 +70,7 @@ export const faqs = [
   {
     question: "Can I ask for more than the posted pay?",
     answer:
-      "Yes. Where Counter-offer is available, send your price and pickup time privately. Another driver can still take the posted price. If your bid is chosen, confirm in the app before time runs out.",
+      "Yes. Tap Counter-offer to send your price and pickup time privately. Another driver can still take the posted price. If your bid is chosen, confirm in the app before time runs out.",
   },
   {
     question: "What if the takeaway cancels after the driver arrives?",

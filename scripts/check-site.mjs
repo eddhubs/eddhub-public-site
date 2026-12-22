@@ -245,21 +245,29 @@ try {
   await contains("h2#document-reading", /Image reading and human review/);
   await contains("h2#website-enquiries", /website chat/);
   await goto("/for-drivers/");
-  await contains(".pitch", /you miss the run/i);
+  const hook = await page.locator(".pitch .lead").innerText();
+  assert.equal(hook.replace(/\s+/g, " ").trim(), "Make more. 6 is too little? Ask for 7.");
+  assert.deepEqual(await page.locator(".offer-picture .offer text, .offer-picture .answer text").allTextContents(), ["6", "7?"]);
+  await contains(".offer-picture .scene-sign", /Try a bid/);
+  await contains(".scene-hero .note", /Only bid when safely parked.*you miss the run/);
   assert.ok(await page.locator(".offer-demo .practice").isHidden());
   await click(".offer-demo .scene-sign");
   await audit(page, "driver offer from the shop");
+  await contains(".offer-head b", /£6\.00/);
   await click("[data-next=bid]");
+  await contains(".sum", /£7\.00/);
+  await click("[data-extra='25']");
+  await contains(".sum", /£6\.25/);
   await click("[data-extra='100']");
   await click("[data-eta='10']");
-  await contains(".sum", /£6.00/);
+  await contains(".sum", /£7\.00/);
   await click("[data-extra=custom]");
-  await page.locator(".test-bid input").fill("4");
+  await page.locator(".test-bid input").fill("6");
   await click("[data-next=sent]");
   assert.ok(await page.locator("[data-stage=bid]").isVisible());
   await page.locator(".test-bid input").fill("7.25");
   await click("[data-next=sent]");
-  await contains("[data-stage=sent]", /£7.25/);
+  await contains("[data-stage=sent]", /£7\.25/);
   await contains("[data-stage=sent]", /10 minutes/);
   await click("[data-next=start]");
   for (const steps of [
@@ -274,7 +282,11 @@ try {
         .locator('[data-next="' + next + '"]')
         .first()
         .click();
-    assert.ok(await page.locator('[data-stage="' + steps.at(-1) + '"]').isVisible());
+    const outcome = steps.at(-1);
+    const stage = page.locator('[data-stage="' + outcome + '"]');
+    assert.ok(await stage.isVisible());
+    if (outcome === "accept" || outcome === "miss") assert.match(await stage.innerText(), /£6\b/);
+    if (outcome === "win") assert.match(await stage.innerText(), /£7\.00/);
     await click('[data-next="start"]');
   }
   await click("[data-next=bid]");
@@ -469,6 +481,9 @@ try {
   }
   await goto("/for-takeaways/");
   await shot("takeaway-phone");
+  await contains(".hook", /You set the £/);
+  assert.equal(await page.locator(".pound[aria-hidden=true]").innerText(), "£");
+  assert.equal(await page.locator(".hook .sr-only").innerText(), "price.");
   await contains(".butter h2", /Keep delivery costs\s+under your control/);
   await click(".area-link");
   await page.waitForLoadState();
@@ -588,9 +603,17 @@ try {
       assert.ok((await page.title()).startsWith(phrase));
       assert.equal(await page.locator(".pitch .role-motto").innerText(), phrase);
       assert.ok(await page.locator(".pitch .role-motto").isVisible());
-      assert.ok((await page.locator(".pitch .lead").innerText()).startsWith(phrase + " "));
+      assert.ok((await page.locator(".pitch .lead").innerText()).replace(/\s+/g, " ").startsWith(phrase + " "));
     }
     assert.doesNotMatch(await page.locator("body").innerText(), /Keep more\.\s*Make more\./i, path);
+    if (!path.startsWith("/legal/")) {
+      assert.doesNotMatch(await page.content(), /(?:where|when|if) (?:bidding|counter-offer) is (?:enabled|open|available)|on eligible runs/i, path);
+    }
+    const notes = page.locator(".scene-hero .note, .slip-note, .story-note, .compare .fine");
+    assert.ok(await notes.evaluateAll(els => els.every(el => {
+      const size = parseFloat(getComputedStyle(el).fontSize);
+      return size >= 12 && size <= 12.5;
+    })), path);
     const details = await page.evaluate(() => ({
       ids: Array.from(document.querySelectorAll("[id]"), (e) => e.id),
       links: Array.from(document.querySelectorAll("a[href]"), (e) => e.href),
@@ -611,6 +634,10 @@ try {
       await page.setViewportSize({ width, height: width > 760 ? 920 : 844 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (overflow > 1) report.errors.push(path + " " + width + " overflow by " + overflow);
+      if (path === "/for-drivers/" || path === "/for-takeaways/") {
+        const fits = await page.locator(".punchline svg").evaluate(el => el.getBoundingClientRect().right <= innerWidth);
+        assert.ok(fits, path + " " + width + " hook clipped");
+      }
     }
     if (
       ["/", "/contact/", "/locations/", "/for-drivers/", "/for-takeaways/", "/pricing/", "/locations/perth/"].includes(path)

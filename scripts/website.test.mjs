@@ -308,6 +308,15 @@ test("EDD explains expansion and sharing without offering unrelated answers", ()
   assert.equal(answer("Can you give me a carbonara recipe in Dundee?").kind, "off-topic");
 });
 
+test("Bidding is part of the platform and the original offer can still win", () => {
+  const bid = answer("How do I make a counter offer?");
+  assert.match(bid.text, /Tap Counter-offer.*private bid/);
+  assert.match(bid.text, /miss the job/);
+  for (const text of [bid.text, answer("What is your motto?").text, invitation("Dundee").text]) {
+    assert.doesNotMatch(text, /(?:where|when|if) (?:bidding|counter-offer) is|on eligible runs/i);
+  }
+});
+
 test("EDD explains the two parts of the motto without guaranteeing pay", () => {
   for (const question of ["Make more. Keep more.", "make more keep more", "What is your motto?", "What does Make more mean?", "Who is Keep more for?"]) {
     const response = answer(question);

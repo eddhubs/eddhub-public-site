@@ -37,7 +37,7 @@ export const seo = {
   drivers: {
     title: roleMotto.driver + " | Drive with EDD Hub",
     description:
-      "Don’t just reject. Have a say! Check the pay and route first. Accept, pass or bid for more on eligible runs.",
+      "Don’t just reject. Have a say! Check the pay and route first. Accept, pass or bid for more.",
     path: "/for-drivers"
   },
   howItWorks: {

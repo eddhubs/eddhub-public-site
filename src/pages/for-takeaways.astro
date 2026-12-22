@@ -29,10 +29,10 @@ import { seo, slipNote } from "../data/site";
               </g>
             </svg>
           </h1>
-          <p class="lead">
-            <RoleMotto role="takeaway" /> You set the price.<br />
-            <strong>All your drivers out?</strong> Snap the slip, check the address and pay, then send your offer to local drivers.
-          </p>
+          <div class="lead">
+            <RoleMotto role="takeaway" />
+            <p><strong>All your drivers out?</strong> Snap the slip, check the address and pay, then send your offer to local drivers.</p>
+          </div>
           <div class="actions">
             <a class="pill red" href="https://eddhub.app/takeaway/register">
               Register a takeaway <Mark name="up" size={18} />
@@ -71,7 +71,7 @@ import { seo, slipNote } from "../data/site";
             before sending a run and use fictional slips for website practice.</p>
           <h3>Consider a driver’s bid</h3>
           <p>
-            Where bidding is enabled, you can review private bids if nobody takes your original price.
+            If nobody takes your original offer in time, review the drivers’ private bids.
             Pick a price and pickup time that suit you, then wait for the driver to confirm.
           </p>
           <h3>One automatic weekly payment</h3>
@@ -138,6 +138,7 @@ import { seo, slipNote } from "../data/site";
     line-height: 1.48;
     color: #4d3731;
   }
+  .lead > p { margin-top: .72em; }
   .lead strong { font-weight: 850; color: var(--ink); }
   .actions { margin-top: 1.55rem; gap: 12px 24px; }
   .slip-note { align-self: start; max-width: 36em; text-wrap: balance; }
@@ -168,7 +169,6 @@ import { seo, slipNote } from "../data/site";
     .actions { justify-content: center; gap: 4px 18px; margin-top: 18px; }
     .actions .pill { padding: 12px 16px; font-size: .96rem; gap: 7px; min-height: 48px; }
     .actions .text-link { font-size: .95rem; }
-    .slip-note { font-size: .81rem; }
   }
   @media (max-width: 500px) and (max-height: 740px) {
     .takeaway-hero { padding-top: 18px; }

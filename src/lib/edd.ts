@@ -33,7 +33,7 @@ const answers: Topic[] = [
     name: "Bidding",
     examples:
       "bid|can i bid on jobs|how does bidding work|can drivers negotiate pay|what if i ask for more money|can i counter offer|can i miss a job|do i lose the job if i bid|will i miss work|who wins my bid|will my offer be accepted|what if a driver takes the original offer|private bid|higher offer|how do i make a counter offer|can i bid for more|how does driver bidding work|how driver bidding works|tell me about driver bids|driver bids|can drivers bid|can i offer a higher price|can i see other bids|when do drivers see my bid|can drivers see bids|do i have to accept bids|ask for more|what if i bid higher",
-    text: "Where Counter-offer is available, bid privately with a higher total and pickup time. If someone takes the posted price, you miss the job. Otherwise the takeaway can choose a bid after the original offer expires. If picked, confirm before the timer runs out.",
+    text: "Tap Counter-offer to send a private bid with your price and pickup time. If someone takes the posted price, you miss the job. Otherwise the takeaway can choose a bid after the original offer expires. If picked, confirm before the timer runs out.",
     link: driver,
     label: "Try a practice bid",
   },
@@ -349,7 +349,7 @@ export function answer(question: string): Reply {
     return {
       kind: "answered",
       topic: "Our motto",
-      text: motto + " Drivers can bid for higher pay where bidding is open, but another driver can take the original offer first. Takeaways set the price for each run and keep delivery costs under their control.",
+      text: motto + " Drivers can bid for higher pay, but another driver can take the original offer first. Takeaways set the price for each run and keep delivery costs under their control.",
       link: "/locations/",
       label: "Bring EDD to my town",
     };

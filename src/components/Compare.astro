@@ -17,15 +17,15 @@ const initial = compareCosts(100, 2500)!;
         in your own rate.
       </p>
       <Guide line="Compare both totals. Could you offer drivers an extra £1 per delivery?" />
-      <p class="fine mt-6 max-w-md text-sm">
+      <p class="fine mt-6 max-w-md">
         15% is an example. Use the difference between your commission with delivery and the rate with your
         own drivers. Leave out fees you’d pay either way.
       </p>
-      <p class="fine mt-3 max-w-md text-sm">
+      <p class="fine mt-3 max-w-md">
         We assume one drop per order and a £5 delivery charge that covers the driver’s £5 pay.
         Offering £1 more costs you £1.02 including the service fee.
       </p>
-      <p class="fine mt-3 max-w-md text-sm">
+      <p class="fine mt-3 max-w-md">
         Both plans include the 2% weekly fee on driver pay and run fees. Estimates cover four weeks
         before VAT. Actual costs depend on driver pay and weekly rounding.
       </p>
@@ -269,6 +269,7 @@ const initial = compareCosts(100, 2500)!;
   });
 </script>
 <style>
+  .fine { font-size: var(--footnote-size); line-height: 1.5; }
   .fields {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;

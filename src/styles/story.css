@@ -202,7 +202,7 @@
 }
 .slip-note {
   max-width: 34em;
-  font-size: 0.85rem;
+  font-size: var(--footnote-size);
   line-height: 1.45;
   color: #623727;
 }

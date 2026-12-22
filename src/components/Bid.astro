@@ -8,7 +8,7 @@ import Practice from "./Practice.astro";
     <div class="row offer-head">
       <div>
         <small>Offered pay</small>
-        <b>£5.00</b>
+        <b>£6.00</b>
       </div>
       <span>
         Single · K7R4M
@@ -69,11 +69,11 @@ import Practice from "./Practice.astro";
           </button>
         </div>
         <strong class="sum" aria-live="polite" data-amount>
-          £5.50
+          £7.00
         </strong>
         <div class="increments">
           {[25, 50, 75, 100].map((n) => (
-            <button class="subtle" type="button" data-extra={n} aria-pressed={n === 50}>
+            <button class="subtle" type="button" data-extra={n} aria-pressed={n === 100}>
               {n === 100 ? "+£1" : "+" + n + "p"}
             </button>
           ))}
@@ -86,11 +86,11 @@ import Practice from "./Practice.astro";
           <input
             type="number"
             step="0.01"
-            min="5.01"
+            min="6.01"
             max="999.99"
             required
             inputmode="decimal"
-            value="6.50"
+            value="7.00"
           />
         </label>
         <b>Time to pickup</b>
@@ -104,7 +104,7 @@ import Practice from "./Practice.astro";
         <button type="button" class="primary" data-next="sent">
           Send offer
         </button>
-        <p class="muted">Only bid when safely parked. Another driver can still take £5.</p>
+        <p class="muted safety-note">Only bid when safely parked. Another driver can still take £6.</p>
       </div>
       <div data-stage="sent" hidden>
         <strong class="screen-title">
@@ -114,7 +114,7 @@ import Practice from "./Practice.astro";
           Pickup in <span data-time></span> minutes. Try either outcome.
         </p>
         <button type="button" class="subtle" data-next="miss">
-          Someone takes £5
+          Someone takes £6
         </button>
         <button type="button" class="primary" data-next="picked">
           My bid is picked
@@ -134,11 +134,11 @@ import Practice from "./Practice.astro";
         </button>
       </div>
       <p data-stage="accept" hidden>
-        You accepted £5.00 with pickup in <strong data-time></strong> minutes. Wait for assignment in the
+        You accepted £6.00 with pickup in <strong data-time></strong> minutes. Wait for assignment in the
         app before setting off.
       </p>
       <p data-stage="miss" hidden>
-        You missed this run. Another driver accepted £5 before the takeaway could select your bid.
+        You missed this run. Another driver accepted £6 before the takeaway could select your bid.
       </p>
       <p data-stage="pass" hidden>
         Offer declined. You can look for other runs. Work isn’t guaranteed.
@@ -161,7 +161,7 @@ import Practice from "./Practice.astro";
     const all = (sel: string) => panel.querySelectorAll<HTMLButtonElement>(sel);
     const custom = panel.querySelector<HTMLInputElement>("input")!;
     const reset = panel.querySelector<HTMLButtonElement>("[data-next=start]")!;
-    let extra = "50",
+    let extra = "100",
       time = "5";
     function update() {
       all("[data-extra]").forEach((b) =>
@@ -169,7 +169,7 @@ import Practice from "./Practice.astro";
       );
       all("[data-eta]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.eta === time)));
       custom.closest("label")!.hidden = extra !== "custom";
-      const amount = extra === "custom" ? custom.valueAsNumber : 5 + Number(extra) / 100;
+      const amount = extra === "custom" ? custom.valueAsNumber : 6 + Number(extra) / 100;
       all("[data-amount]").forEach(
         (el) => (el.textContent = Number.isFinite(amount) ? "£" + amount.toFixed(2) : "—"),
       );
@@ -180,8 +180,8 @@ import Practice from "./Practice.astro";
       if (next === "back") next = "start";
       if (next === "start") {
         time = "5";
-        extra = "50";
-        custom.value = "6.50";
+        extra = "100";
+        custom.value = "7.00";
       }
       reset.hidden = next === "start" || next === "bid";
       update();
@@ -228,6 +228,7 @@ import Practice from "./Practice.astro";
   });
 </script>
 <style>
+  .test-bid .safety-note { font-size: var(--footnote-size); }
   .test-bid .offer-head {
     background: #621d29;
     color: white;

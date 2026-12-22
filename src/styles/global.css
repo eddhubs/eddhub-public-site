@@ -24,6 +24,7 @@
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
+  --footnote-size: .75rem;
   --header-height: 94px;
   scroll-padding-top: calc(var(--header-height) + 6px);
 }

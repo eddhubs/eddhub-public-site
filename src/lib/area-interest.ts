@@ -29,7 +29,7 @@ export function invitation(town: string) {
   return {
     title: motto + " | EDD Hub",
     text: motto + "\nLet’s bring EDD Hub to " + (local ? city : "your town") +
-      "!\nDrive locally? Don’t just reject. Have a say! Bid for more on eligible runs.\nRun a takeaway? Keep delivery costs under your control.\nRegister your interest and pass this on to a local driver or takeaway.",
+      "!\nDrive locally? Don’t just reject. Have a say! Bid for more.\nRun a takeaway? Keep delivery costs under your control.\nRegister your interest and pass this on to a local driver or takeaway.",
     url: url.href,
   };
 }

@@ -5,14 +5,81 @@ interface Props {
 }
 const { role } = Astro.props;
 ---
-<strong class="role-motto">{roleMotto[role]}</strong>
+<p class="hook">
+  <strong class="role-motto">{roleMotto[role]}</strong>{" "}
+  <span class="punchline">
+    {role === "driver" ? (
+      <><span><b class="six">6</b> is too little?</span>{" "}<span>Ask for <b class="pop">7</b>.</span></>
+    ) : (
+      <>You set the <b class="pop pound" aria-hidden="true">£</b><span class="sr-only">price.</span></>
+    )}
+    <svg viewBox="0 0 36 42" aria-hidden="true">
+      <path d="M3 19 10 3m1 21 19-13m-15 22 16 1" />
+    </svg>
+  </span>
+</p>
 
 <style>
+  .hook {
+    color: var(--ink);
+    font: 740 1.23em/1.15 var(--display);
+    letter-spacing: -.035em;
+  }
+  .punchline {
+    position: relative;
+    display: block;
+    width: fit-content;
+    margin-top: .45em;
+    padding-right: .2em;
+  }
+  .punchline > span { white-space: nowrap; }
+  .punchline svg {
+    position: absolute;
+    width: .84em;
+    left: 100%;
+    top: -.15em;
+    stroke: var(--red);
+    stroke-width: 4;
+    stroke-linecap: round;
+    fill: none;
+    overflow: visible;
+  }
+  .six, .pop {
+    display: inline-block;
+    font-size: 1.82em;
+    line-height: .85;
+    font-weight: 800;
+    vertical-align: -.08em;
+    letter-spacing: -.04em;
+    transform: rotate(-8deg);
+    margin-inline-end: .035em;
+  }
+  .pop {
+    color: var(--red);
+    transform: rotate(6deg);
+    text-shadow: .035em .045em var(--gold);
+  }
+  .pound { font-size: 1.68em; transform: rotate(8deg); }
+  @media (max-width: 800px) {
+    .punchline { margin-inline: auto; }
+  }
+  @media (max-width: 359px) {
+    .hook { font-size: 1.09em; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .six, .pop { animation: lift .45s .22s ease-out both; }
+    .pop { animation-delay: .54s; }
+    .punchline svg { animation: pen .22s .73s both; transform-origin: left bottom; }
+    @keyframes lift {
+      0%, 100% { translate: 0; }
+      44% { translate: 0 -.13em; }
+    }
+  }
   .role-motto {
     display: inline-block;
     position: relative;
     isolation: isolate;
-    font: 800 1.38em/1.05 var(--display);
+    font: 800 1.32em/1.05 var(--display);
     letter-spacing: -.025em;
     word-spacing: .025em;
     color: var(--ink);
