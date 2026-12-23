@@ -78,6 +78,7 @@ const questions = [
   </div>
 </dialog>
 <script>
+  import { isInterestLink } from "../lib/area-interest";
   const panel = document.querySelector<HTMLDialogElement>("#ask-panel")!;
   const launch = document.querySelector<HTMLButtonElement>(".ask-edd")!;
   const log = panel.querySelector<HTMLElement>(".log")!;
@@ -167,8 +168,7 @@ const questions = [
       const el = bubble(reply.text, "edd");
       if (
         typeof reply.link === "string" &&
-        /^\/[a-z0-9/-]+(?:#[a-z0-9-]+)?$/i.test(reply.link) &&
-        !reply.link.startsWith("//")
+        ((/^\/[a-z0-9/-]+(?:#[a-z0-9-]+)?$/i.test(reply.link) && !reply.link.startsWith("//")) || isInterestLink(reply.link))
       ) {
         const a = document.createElement("a");
         a.href = reply.link;

@@ -6,17 +6,22 @@ interface Props {
 const { role } = Astro.props;
 ---
 <p class="hook">
-  <strong class="role-motto">{roleMotto[role]}</strong>{" "}
-  <span class="punchline">
-    {role === "driver" ? (
-      <><span><b class="six">6</b> is too little?</span>{" "}<span>Ask for <b class="pop">7</b>.</span></>
-    ) : (
-      <>You set the <b class="pop pound" aria-hidden="true">£</b><span class="sr-only">price.</span></>
-    )}
-    <svg viewBox="0 0 36 42" aria-hidden="true">
-      <path d="M3 19 10 3m1 21 19-13m-15 22 16 1" />
-    </svg>
-  </span>
+  {role === "driver" ? (
+    <>
+      <strong class="role-motto">{roleMotto.driver}</strong>{" "}
+      <span class="punchline">
+        <span><b class="six">6</b> is too little?</span>{" "}<span>Ask for <b class="pop more">more</b>.</span>
+        <svg viewBox="0 0 36 42" aria-hidden="true">
+          <path d="M3 19 10 3m1 21 19-13m-15 22 16 1" />
+        </svg>
+      </span>
+    </>
+  ) : (
+    <>
+      <span class="price-line">You set the <b class="pop pound" aria-hidden="true">£</b><span class="sr-only">price</span>,</span>{" "}
+      <span class="payoff">you get to <strong class="role-motto">{roleMotto.takeaway.toLowerCase()}</strong></span>
+    </>
+  )}
 </p>
 
 <style>
@@ -59,6 +64,10 @@ const { role } = Astro.props;
     transform: rotate(6deg);
     text-shadow: .035em .045em var(--gold);
   }
+  .more { font-size: 1.23em; transform: rotate(-4deg); }
+  .price-line, .payoff { display: block; }
+  .payoff { margin-top: .32em; }
+  .payoff .role-motto { font-size: 1.17em; }
   .pound { font-size: 1.68em; transform: rotate(8deg); }
   @media (max-width: 800px) {
     .punchline { margin-inline: auto; }

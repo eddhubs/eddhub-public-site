@@ -17,14 +17,14 @@ import { seo } from "../data/site";
     <SceneHero scale="wide">
       <Fragment slot="headline">Pay <i>by the</i> run.<br /><Underline>Keep <i>the</i> basket.</Underline></Fragment>
       <p><strong>Another pizza in the same order?</strong> Your run fee stays the same.
-        You set the driver pay. Add the run fee and a 2% weekly service fee under the new terms.</p>
+        You choose the driver pay. Your run fee depends on the number of drops and your plan.</p>
       <Fragment slot="actions">
         <a class="pill red" href="#plans">See run fees <Mark name="down" size={18} /></a>
         <a class="text-link" href="/legal/payment-billing/">Billing terms <Mark name="arrow" size={18} /></a>
       </Fragment>
       <AreaLink slot="links" role="takeaway" />
       <TillScene slot="scene" />
-      <Fragment slot="note">One drop costs {pricingComparison[0].subscribedFee} per run on the {pricing.monthlySubscription.amountLabel} plan or {pricingComparison[0].noSubscriptionFee} without it. Driver pay and the service fee are extra.</Fragment>
+      <Fragment slot="note">One drop costs {pricingComparison[0].subscribedFee} per run on the {pricing.monthlySubscription.amountLabel} plan or {pricingComparison[0].noSubscriptionFee} without it. Driver pay and the weekly service fee are extra.</Fragment>
     </SceneHero>
     <section class="detail butter" id="plans">
       <div class="wrap two">
@@ -72,7 +72,7 @@ import { seo } from "../data/site";
     <section class="detail" id="weekly-fee">
       <div class="wrap two">
         <div>
-          <h2>How the 2% works</h2>
+          <h2>Your weekly bill</h2>
           <p class="summary">
             The service fee starts with the first full billing week after you accept the new terms.
             Existing invoices and earlier weeks keep their original prices.
@@ -80,15 +80,15 @@ import { seo } from "../data/site";
           </p>
         </div>
         <div class="facts">
-          <h3>One fee per week</h3>
+          <h3>What’s included?</h3>
           <p>
             We add driver pay, run fees and any cancellation or return charges, then subtract delivery credits.
-            We take 2% of the positive balance before VAT and round once to the nearest penny.
+            We apply the service fee to any positive balance before VAT, rounding once to the nearest penny.
             The subscription is excluded. The same rate applies whichever payment method you use.
           </p>
           <h3>Cancellations</h3>
           <p>If you cancel after the driver arrives and before pickup, a £3 payment to the driver
-            may apply after review. There is no pickup fee. The 2% fee includes any approved £3 charge.</p>
+            may apply after review. There is no pickup fee. Any approved £3 charge counts towards the weekly subtotal.</p>
           <h3>A sample week</h3>
           <p>
             £500 in driver pay plus £150 in run fees makes £650. The service fee is £13,

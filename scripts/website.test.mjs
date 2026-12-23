@@ -352,3 +352,62 @@ test("Ordinary run pay, driver checks and the application route remain available
   assert.equal(answer("How do I apply as a driver?").link, "/for-drivers/");
   assert.match(answer("How much is driver pay?").text, /eligible payouts/);
 });
+
+import { faqs as publicQuestions } from "../src/data/faqs.ts";
+import { isInterestLink } from "../src/lib/area-interest.ts";
+
+test("Every published FAQ is answerable in Ask EDD from the same text", () => {
+  for (const {question, answer: copy, topic} of publicQuestions) {
+    const r = answer(question);
+    assert.equal(r.kind, "answered", question);
+    assert.equal(r.topic, topic, question);
+    assert.equal(r.text, copy);
+    assert.match(r.link, /^\/[a-z0-9/-]+(?:#[a-z0-9-]+)?$/i);
+  }
+});
+
+test("Separate applications in Perth from free local interest elsewhere", () => {
+  for(const [question, town, role] of [
+    ["Can I register in Manchester?", "Manchester"],
+    ["I live in Manchester, can I register?", "Manchester"],
+    ["Can I register in Manchester as a driver?", "Manchester", "driver"],
+    ["Is it possible to sign up my takeaway in Leeds?", "Leeds", "takeaway"],
+    ["Can I apply as a courier in Newcastle upon Tyne?", "Newcastle upon Tyne", "driver"],
+    ["Can I sign up in St. Andrews?", "St. Andrews"],
+    ["I am a driver in Leeds, can I sign up?", "Leeds", "driver"],
+    ["Can I drive in Manchester?", "Manchester", "driver"],
+    ["Are there runs in Manchester?", "Manchester"],
+  ]) {
+    const r = answer(question);
+    assert.equal(r.topic, "Areas", question);
+    assert.match(r.text, /register your interest.*free/i);
+    assert.match(r.text, /no confirmed launch date/i);
+    assert.ok(isInterestLink(r.link), r.link);
+    const url = new URL(r.link, "https://eddhub.co.uk");
+    assert.equal(url.searchParams.get("town"), town);
+    assert.equal(url.searchParams.get("as"), role ?? null);
+    assert.equal(url.hash, "#register-interest");
+    if (question.includes("runs")) assert.doesNotMatch(r.text,/^Yes/);
+  }
+  for(const question of ["Can I register in Perth?", "Can I apply in Perth, Scotland as a driver?"]) {
+    assert.equal(answer(question).link, "/locations/perth/");
+    assert.match(answer(question).text,/approval/);
+  }
+});
+
+test("Public flow questions and terms point to the correct step", () => {
+  for (const [question, topic] of [
+    ["Do I have to bid £7?", "Custom bid"], ["How do I opt out of the trial?", "Trial"],
+    ["How do I collect an order?", "At pickup"], ["What if the scan is wrong?", "Slip checks"],
+    ["Can I compare bids?", "Selecting a bid"], ["Where can I read the driver terms?", "Driver terms"],
+    ["What if I cannot deliver?", "Delivery issues"], ["How long does support take?", "Support times"],
+    ["Takeaway terms and conditions", "Takeaway terms"],
+  ]) assert.equal(answer(question).topic, topic, question);
+});
+
+test("Registration matching protects privacy, scope and navigation", () => {
+  for (const question of ["Can I register to vote in Manchester?", "Can I register my car in Manchester?", "Can I register in Manchester? carbonara", "Can I register in Manchester M1 1AE?", "Where is my application in Manchester?", "Can I register for the bonus in Manchester?"])
+    assert.notEqual(answer(question).kind,"answered",question);
+  for (const link of ["//external.example", "/locations/?town=Manchester&to=https://example.org#register-interest", "/locations/?town=Perth#register-interest", "/locations/?town=John%40email.com#register-interest", "/locations/?town=Edin&as=admin#register-interest"])
+    assert.equal(isInterestLink(link),false,link);
+});

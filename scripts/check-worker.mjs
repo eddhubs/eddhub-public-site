@@ -136,6 +136,7 @@ try {
   const thread = randomUUID();
   for (const [question, kind] of [
     ["How does bidding work?", "answered"],
+    ["Can I register in Manchester?", "answered"],
     ["Carbonara recipe", "off-topic"],
     ["Does EDD supply uniforms?", "enquiry"],
   ]) {
@@ -143,6 +144,7 @@ try {
     assert.equal(res.status, 200);
     const data = await res.json();
     assert.equal(data.reply.kind, kind);
+    if (question.includes("Manchester")) assert.equal(data.reply.link, "/locations/?town=Manchester#register-interest");
     assert.equal(data.recorded, true);
   }
   const denied = await send("/api/edd-review", {});
@@ -150,7 +152,7 @@ try {
   const read = await send("/api/edd-review", {}, token);
   assert.equal(read.status, 200);
   const conversations = await read.json();
-  assert.equal(conversations.entries.length, 3);
+  assert.equal(conversations.entries.length, 4);
   assert.ok(conversations.entries.every((m) => m.thread === thread));
   console.log(
     "Built Worker passed local D1 writes, company-only replies, unauthorised denial and private conversation review.",

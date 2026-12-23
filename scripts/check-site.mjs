@@ -246,8 +246,8 @@ try {
   await contains("h2#website-enquiries", /website chat/);
   await goto("/for-drivers/");
   const hook = await page.locator(".pitch .lead").innerText();
-  assert.equal(hook.replace(/\s+/g, " ").trim(), "Make more. 6 is too little? Ask for 7.");
-  assert.deepEqual(await page.locator(".offer-picture .offer text, .offer-picture .answer text").allTextContents(), ["6", "7?"]);
+  assert.equal(hook.replace(/\s+/g, " ").trim(), "Make more. 6 is too little? Ask for more.");
+  assert.deepEqual(await page.locator(".offer-picture .offer text, .offer-picture .answer text").allTextContents(), ["6", "More?"]);
   await contains(".offer-picture .scene-sign", /Try a bid/);
   await contains(".scene-hero .note", /Only bid when safely parked.*you miss the run/);
   assert.ok(await page.locator(".offer-demo .practice").isHidden());
@@ -437,6 +437,15 @@ try {
       assert.equal(await retired.text(), "Gone");
     }
   }
+  await goto("/locations/");
+  await click(".site-head .ask-edd");
+  await ask("Can I register in Manchester as a driver?", /register your interest in Manchester/i);
+  await page.locator(".edd a").last().click();
+  await page.waitForURL(url => url.pathname === "/locations/" && url.searchParams.get("town") === "Manchester");
+  await page.locator("[data-town]").waitFor();
+  assert.equal(await page.locator("[data-town]").inputValue(), "Manchester");
+  assert.ok(await page.locator('[name="enquiryType"][value="driver"]').isChecked());
+  assert.ok(await page.locator("[data-pilot]").isHidden());
   await goto("/locations/perth/");
   assert.ok(await page.locator(signup).isVisible());
   await click(".perth .scene-sign");
@@ -483,7 +492,7 @@ try {
   await shot("takeaway-phone");
   await contains(".hook", /You set the £/);
   assert.equal(await page.locator(".pound[aria-hidden=true]").innerText(), "£");
-  assert.equal(await page.locator(".hook .sr-only").innerText(), "price.");
+  assert.equal(await page.locator(".hook .sr-only").innerText(), "price");
   await contains(".butter h2", /Keep delivery costs\s+under your control/);
   await click(".area-link");
   await page.waitForLoadState();
@@ -569,8 +578,9 @@ try {
   await owner.setViewportSize({ width: 1240, height: 920 });
   await owner.goto(inbox);
   await owner.locator("#review").waitFor({ state: "visible" });
-  assert.match(await owner.locator("#counts").innerText(), /1 chat · 4 questions · 1 unanswered/);
-  await owner.locator("#threads summary").click();
+  assert.match(await owner.locator("#counts").innerText(), /2 chats · 5 questions · 1 unanswered/);
+  assert.equal(await owner.locator("#threads summary").count(), 2);
+  await owner.locator("#threads summary").filter({ hasText: "Manchester" }).click();
   await shot("inbox", owner);
   await audit(owner, "private review");
   await owner.locator("#filter").selectOption("enquiry");
@@ -601,9 +611,11 @@ try {
     if (path === "/for-drivers/" || path === "/for-takeaways/") {
       const phrase = path === "/for-drivers/" ? "Make more." : "Keep more.";
       assert.ok((await page.title()).startsWith(phrase));
-      assert.equal(await page.locator(".pitch .role-motto").innerText(), phrase);
+      assert.equal(await page.locator(".pitch .role-motto").innerText(), path === "/for-drivers/" ? phrase : "keep more.");
       assert.ok(await page.locator(".pitch .role-motto").isVisible());
-      assert.ok((await page.locator(".pitch .lead").innerText()).replace(/\s+/g, " ").startsWith(phrase + " "));
+      const hookText = (await page.locator(".pitch .hook").innerText()).replace(/\s+/g, " ").trim();
+      if (path === "/for-drivers/") assert.equal(hookText, "Make more. 6 is too little? Ask for more.");
+      else assert.match(hookText, /^You set the £\s*(?:price)?\s*, you get to keep more\.$/);
     }
     assert.doesNotMatch(await page.locator("body").innerText(), /Keep more\.\s*Make more\./i, path);
     if (!path.startsWith("/legal/")) {
@@ -635,7 +647,11 @@ try {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (overflow > 1) report.errors.push(path + " " + width + " overflow by " + overflow);
       if (path === "/for-drivers/" || path === "/for-takeaways/") {
-        const fits = await page.locator(".punchline svg").evaluate(el => el.getBoundingClientRect().right <= innerWidth);
+        const hookElements = path === "/for-drivers/" ? ".punchline svg, .punchline > span" : ".price-line, .payoff, .payoff .role-motto";
+        const fits = await page.locator(hookElements).evaluateAll(elements => elements.length === 3 && elements.every(el => {
+          const rect = el.getBoundingClientRect();
+          return rect.left >= 0 && rect.right <= innerWidth;
+        }));
         assert.ok(fits, path + " " + width + " hook clipped");
       }
     }

@@ -71,6 +71,7 @@ import Practice from "./Practice.astro";
         <strong class="sum" aria-live="polite" data-amount>
           £7.00
         </strong>
+        <p class="muted">Choose an increase or enter your own total.</p>
         <div class="increments">
           {[25, 50, 75, 100].map((n) => (
             <button class="subtle" type="button" data-extra={n} aria-pressed={n === 100}>

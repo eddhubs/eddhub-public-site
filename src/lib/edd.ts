@@ -1,3 +1,5 @@
+import { registrationAnswer } from "./edd-registration.ts";
+import { faqs } from "../data/faqs.ts";
 import { motto } from "../data/motto.ts";
 import { pricing } from "../data/pricing.ts";
 
@@ -20,7 +22,75 @@ const contact = "/contact/#general-enquiry";
 const driver = "/for-drivers/";
 const shop = "/for-takeaways/";
 const fees = "/pricing/";
+// Use the same published text for these topics as for the FAQ page.
+const billingTopics = [
+  {
+    name: "Trial", examples: "when does the free trial start|do i need a subscription|what happens after my free month|what if i cancel my plan|how do i opt out of the trial|does the trial renew|how long is the free trial|how do i cancel my trial|how do i cancel the subscription|is the first month free",
+    link: fees + "#plans", label: "Compare both plans",
+  },
+  {
+    name: "Run charges", examples: "when am i charged for a run|when do i pay a run fee|is there a charge for an unaccepted run|do I pay a run fee if nobody collects|when do you take the run fee",
+    link: fees + "#plans", label: "When charges apply",
+  },
+  {
+    name: "Billing queries", examples: "how do i dispute a collection|what if a direct debit is incorrect|what if a collection is wrong|how do i report a billing error",
+    link: "/legal/payment-billing/", label: "Payment and billing",
+  },
+].map(topic => ({...topic, text: faqs.find(f => f.topic === topic.name)!.answer}));
+
 const answers: Topic[] = [
+  ...billingTopics,
+  // Approved public guidance. Keep the reply with its source so a visitor
+  // can go straight from a practical question to the corresponding terms.
+  {
+    name: "Custom bid",
+    examples: "is £7 compulsory|do I have to ask for 7|can I ask for more than 7|must I bid 7|can I ask for a different amount|can I set my own bid|how do I enter a custom amount|what does custom amount mean|does my counter offer have to be a pound more|can I withdraw a bid|can I withdraw my counter offer|can I accept the original price after bidding",
+    text: "You choose the total. £7 on a £6 offer is only an example. Pick an increase or enter your own higher total and pickup time. You can withdraw a bid or take the original price while it’s open. Another driver can accept first, so a bid never guarantees the job.",
+    link: "/legal/driver-terms/#s7", label: "Countering a price",
+  },
+  {
+    name: "Selecting a bid",
+    examples: "how do I choose a driver bid|can I compare bids|can I see the driver name when choosing a bid|can I choose the fastest pickup|do I have to take the cheapest bid|what can the takeaway see when I bid|who can see my bid|can the takeaway see my name when I bid",
+    text: "If nobody accepts the original price, the takeaway can compare private bids by price and pickup time. Driver names, photos and contact details are hidden at that stage. A selected driver still needs to confirm.",
+    link: "/legal/takeaway-terms/#s5", label: "Choosing a counter-offer",
+  },
+  {
+    name: "At pickup",
+    examples: "what do I show at pickup|how do I collect an order|what is show run id|how do I check the bags|do I need an insulated bag|when do I mark arrived|do I need a delivery bag|what do I do when I arrive at the takeaway",
+    text: "Mark arrival at the pickup point. Use Show run ID to match the reference, check the number of orders and bags, and keep hot and cold items separate in suitable insulated bags. Mark collection once you have the right goods.",
+    link: "/legal/driver-terms/#s8", label: "Collection and handover",
+  },
+  {
+    name: "Delivery issues",
+    examples: "what if the customer is not home|the customer is not answering|customer not answering|I cannot reach the customer|nobody answers the door|what if I cannot deliver|unsafe delivery|what if the address is unsafe|failed delivery|can I mark it delivered|when do I mark delivered|how do I return an order",
+    text: "Use the issue control in the app and contact live Support. Keep the order safe and follow the instructions for that run. Don’t mark it delivered without a handover or authorised delivery. For a bundle, record each drop separately.",
+    link: "/legal/driver-safety/#s4", label: "Failed deliveries",
+  },
+  {
+    name: "Slip checks",
+    examples: "what if the scan is wrong|what if the slip is wrong|what should I check before dispatch|can I correct the address before sending|is the scanned address checked|who checks the slip|can I edit a scanned order",
+    text: "The takeaway checks the details before sending. Compare the address, order details and driver pay with the original slip. Correct any mistakes before dispatch. Use in-app Support for a problem with a live run.",
+    link: "/legal/order-slips/#s2", label: "Checking a scanned slip",
+  },
+  {
+    name: "Support times",
+    examples: "how quickly does support reply|when will support reply|how long does support take|is there live help|how do I report a problem with a live run|where do I get live support|how do I report an issue",
+    text: "For an active delivery, use live Support in the app. Those issues take priority. For other enquiries the team aims to reply within 48 hours. That’s the first response, and an investigation can take longer.",
+    link: "/legal/complaints-disputes/#s1", label: "Reporting a problem",
+  },
+  {
+    name: "Driver terms",
+    examples: "driver terms|driver agreement|courier terms and conditions|where can I read the driver terms|what do I agree to as a driver|driver contract",
+    text: "The driver terms cover eligibility, choosing runs, bidding, handover, payment and account rules. Review the agreement and the evidence required before applying.",
+    link: "/legal/driver-terms/", label: "Read the driver terms",
+  },
+  {
+    name: "Takeaway terms",
+    examples: "takeaway terms|restaurant agreement|takeaway terms and conditions|what do I agree to as a takeaway|takeaway contract|where can I find the takeaway agreement",
+    text: "The takeaway terms cover preparing and checking requests, driver offers and bids, handover, fees, cancellations and customer information.",
+    link: "/legal/takeaway-terms/", label: "Read the takeaway terms",
+  },
+
   {
     name: "About EDD",
     examples:
@@ -182,7 +252,7 @@ const answers: Topic[] = [
   {
     name: "Contact",
     examples:
-      "help|contact|talk to a human|customer support number|talk to support|how do i contact support|talk to a person|speak to a human|can i email you|enquiries|phone number|support|what if something goes wrong|complaint|report a problem",
+      "help|contact|how do i get support|talk to a human|customer support number|talk to support|how do i contact support|talk to a person|speak to a human|can i email you|enquiries|phone number|support|what if something goes wrong|complaint|report a problem",
     text: "For a live delivery, use Support in the app. For other questions, send an enquiry. The team aims to reply to non-live enquiries within 48 hours.",
     link: contact,
     label: "Open enquiries",
@@ -276,8 +346,12 @@ function tokens(q: string) {
 
 // Supervised nearest-neighbour classifier. Each training phrase labels one
 // permitted reply. Rare words count more, and unfamiliar queries can abstain.
+const normalQuestion = (s: string) => s.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").replace(/[.?!]+$/, "").trim();
+const faqAnswers = new Map(faqs.map(faq => [normalQuestion(faq.question), faq]));
+
 const training = answers.flatMap((topic) =>
-  topic.examples.split("|").map((q) => ({ topic, words: tokens(q) })),
+  topic.examples.split("|").concat(faqs.filter(f => f.topic === topic.name).map(f => f.question))
+    .map((q) => ({ topic, words: tokens(q) })),
 );
 const frequencies = new Map<string, number>();
 for (const { words } of training)
@@ -300,6 +374,12 @@ export function answer(question: string): Reply {
     .trim();
   if (personal.test(q)) return sensitive;
   if (unrelated.test(q)) return offTopic;
+  // Reuse approved public content. Never turn private chat or application records into answers.
+  const exact = faqAnswers.get(normalQuestion(q));
+  if (exact) {
+    const topic = answers.find(t => t.name === exact.topic)!;
+    return { ...reply(topic), text: exact.answer };
+  }
   // Route promotional questions to enquiries before a loose match can suggest signing up.
   if (/\b(?:bonus(?:es)?|promotions?|incentives?)\b/.test(q)) return fallback;
   if (
@@ -315,6 +395,8 @@ export function answer(question: string): Reply {
     !/\b(?:delete|close)\b/.test(q)
   )
     return fallback;
+  const local = registrationAnswer(q);
+  if (local) return local;
   if (
     /\b(?:fee|price|cost|charge|pricing|pay|much)\w*\b/.test(q) &&
     /\b(?:[234]|two|three|four|bundle\w*|multiple)\b/.test(q) &&

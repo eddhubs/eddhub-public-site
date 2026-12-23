@@ -33,3 +33,15 @@ export function invitation(town: string) {
     url: url.href,
   };
 }
+
+// Accept only the canonical town/role form URL, never a redirect or arbitrary query.
+export function isInterestLink(link: string) {
+  if (!link.startsWith("/locations/?town=") || !link.endsWith("#register-interest")) return false;
+  const params = new URLSearchParams(link.slice("/locations/?".length, -"#register-interest".length));
+  const town = townName(params.get("town"));
+  if (!town || isPerth(town)) return false;
+  const expected = new URLSearchParams({ town });
+  const role = params.get("as");
+  if (role === "takeaway" || role === "driver") expected.set("as", role);
+  return link === "/locations/?" + expected + "#register-interest";
+}
