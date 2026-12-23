@@ -247,7 +247,7 @@ try {
   await goto("/for-drivers/");
   const hook = await page.locator(".pitch .lead").innerText();
   assert.equal(hook.replace(/\s+/g, " ").trim(), "Make more. 6 is too little? Ask for more.");
-  assert.deepEqual(await page.locator(".offer-picture .offer text, .offer-picture .answer text").allTextContents(), ["6", "More?"]);
+  assert.deepEqual(await page.locator(".offer-picture .offer text, .offer-picture .answer text").allTextContents(), ["6", "7?"]);
   await contains(".offer-picture .scene-sign", /Try a bid/);
   await contains(".scene-hero .note", /Only bid when safely parked.*you miss the run/);
   assert.ok(await page.locator(".offer-demo .practice").isHidden());
