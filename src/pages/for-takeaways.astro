@@ -1,4 +1,5 @@
 ---
+import Info from "../components/Info.astro";
 import { introductions, headings } from "../data/search";
 import RoleMotto from "../components/RoleMotto.astro";
 import AreaLink from "../components/AreaLink.astro";
@@ -60,10 +61,8 @@ import { seo, slipNote } from "../data/site";
         </div>
         <div class="facts">
           <h3>Set your rates once</h3>
-          <p>
-            Choose area prices or a mileage rate and minimum. EDD suggests a total for up to four drops.
-            You can change it before sending.
-          </p>
+          <p>EDD suggests a total for up to four drops. You can change it before sending.</p>
+          <Info label="How to set your rates">Choose area prices or a mileage rate and minimum.</Info>
           <h3>Tell customers about delivery</h3>
           <p>Share the <a class="font-bold underline" href="/legal/privacy-notice/#delivery-customers">customer privacy notice</a>
             when taking orders. Send only the information needed for delivery. Check suggested details
@@ -74,12 +73,7 @@ import { seo, slipNote } from "../data/site";
             Pick a price and pickup time that suit you, then wait for the driver to confirm.
           </p>
           <h3>One automatic weekly payment</h3>
-          <p>
-            Check your account for Bacs Direct Debit availability. You can authorise a card separately.
-            Each Monday we request the weekly total.
-            Under the new terms, add a 2% service fee to driver pay and run charges. The subscription
-            is excluded. EDD pays drivers automatically.
-          </p>
+          <p>Authorise your weekly card separately in Billing. We request the weekly total on Monday. The 2% service fee applies to the delivery subtotal after credits, excluding subscription and VAT. We cover eligible driver shortfalls on your behalf and credit later payments once.</p>
           <a class="text-link" href="/legal/payment-billing/">
             How payments work <Mark name="arrow" size={18} />
           </a>

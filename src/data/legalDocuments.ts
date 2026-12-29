@@ -1,54 +1,35 @@
 import edition from "./legal-edition.json";
 
-const privacyIds = new Set(["03","04","07","10"]);
-export const legalDocuments = edition.documents.map(doc => ({
-  title: doc.title, slug: doc.slug, category: privacyIds.has(doc.id) ? "privacy-data" : "core-terms",
-  summary: doc.summary,
+export const publicLegalResources = edition.documents.map(doc => ({
+  ...doc,
+  category: doc.slug === "privacy-notice" ? "privacy-data" : "core-terms",
   version: "Version " + edition.version,
   effectiveDate: edition.editionDate,
-  contactEmail: privacyIds.has(doc.id) ? "privacy@eddhub.co.uk" : doc.id === "11" ? "billing@eddhub.co.uk" : "support@eddhub.co.uk",
-  classification: "PUBLIC"
 }));
-export const accountDeletionResource = {
-  title: "Account deletion",
-  slug: "account-deletion",
-  category: "privacy-data",
-  summary:
-    "How to request deletion in Account, check completion and get help if you cannot use the app.",
-  version: "Request procedure",
-  effectiveDate: edition.editionDate,
-  contactEmail: "privacy@eddhub.co.uk",
-  classification: "PUBLIC"
-} as const;
 
-export const publicLegalResources = [
-  ...legalDocuments,
-  accountDeletionResource
-] as const;
+// Keep historic app, email and search links usable without listing duplicate pages.
+export const legalAliases: Record<string, string> = {
+  "acceptable-use": "/legal/driver-terms/#conduct",
+  "complaints-disputes": "/legal/payment-billing/#complaints",
+  "cookie-notice": "/legal/privacy-notice/#cookies",
+  "data-rights-deletion": "/legal/privacy-notice/#rights",
+  "driver-declaration": "/legal/driver-terms/#declaration",
+  "driver-safety": "/legal/driver-terms/#safety",
+  "order-slips": "/legal/takeaway-terms/#order-slips",
+  "takeaway-declaration": "/legal/takeaway-terms/#declaration"
+};
 
 export const legalGroups = [
   {
     id: "core-terms",
-    title: "Core terms",
+    title: "Agreements and payment",
     intro: "Terms for drivers, takeaways and restaurants using EDD Hub."
   },
   {
     id: "privacy-data",
     title: "Privacy and data",
-    intro: "Privacy and cookie documents for website visitors and EDD Hub users."
+    intro: "How we handle applications, deliveries, email preferences and your rights."
   }
 ] as const;
 
-export const coreLegalSlugs = [
-  "privacy-notice",
-  "cookie-notice",
-  "driver-terms",
-  "takeaway-terms"
-] as const;
-
-export type LegalDocument = (typeof legalDocuments)[number];
-export type LegalSlug = LegalDocument["slug"];
-
-export function getLegalDocument(slug: LegalSlug) {
-  return legalDocuments.find((document) => document.slug === slug)!;
-}
+export type LegalDocument = (typeof publicLegalResources)[number];

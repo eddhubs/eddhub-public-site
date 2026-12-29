@@ -1,7 +1,7 @@
 import { registrationAnswer } from "./edd-registration.ts";
 import { faqs } from "../data/faqs.ts";
 import { motto } from "../data/motto.ts";
-import { pricing } from "../data/pricing.ts";
+import { bundleBenefit, pricing } from "../data/pricing.ts";
 
 export type ResultKind = "answered" | "enquiry" | "off-topic" | "private";
 export interface Reply {
@@ -64,19 +64,19 @@ const answers: Topic[] = [
     name: "Delivery issues",
     examples: "what if the customer is not home|the customer is not answering|customer not answering|I cannot reach the customer|nobody answers the door|what if I cannot deliver|unsafe delivery|what if the address is unsafe|failed delivery|can I mark it delivered|when do I mark delivered|how do I return an order",
     text: "Use the issue control in the app and contact live Support. Keep the order safe and follow the instructions for that run. Don’t mark it delivered without a handover or authorised delivery. For a bundle, record each drop separately.",
-    link: "/legal/driver-safety/#s4", label: "Failed deliveries",
+    link: "/legal/driver-terms/#earnings", label: "Failed deliveries",
   },
   {
     name: "Slip checks",
     examples: "what if the scan is wrong|what if the slip is wrong|what should I check before dispatch|can I correct the address before sending|is the scanned address checked|who checks the slip|can I edit a scanned order",
     text: "The takeaway checks the details before sending. Compare the address, order details and driver pay with the original slip. Correct any mistakes before dispatch. Use in-app Support for a problem with a live run.",
-    link: "/legal/order-slips/#s2", label: "Checking a scanned slip",
+    link: "/legal/takeaway-terms/#order-slips", label: "Checking a scanned slip",
   },
   {
     name: "Support times",
     examples: "how quickly does support reply|when will support reply|how long does support take|is there live help|how do I report a problem with a live run|where do I get live support|how do I report an issue",
     text: "For an active delivery, use live Support in the app. Those issues take priority. For other enquiries the team aims to reply within 48 hours. That’s the first response, and an investigation can take longer.",
-    link: "/legal/complaints-disputes/#s1", label: "Reporting a problem",
+    link: "/legal/payment-billing/#complaints", label: "Reporting a problem",
   },
   {
     name: "Driver terms",
@@ -103,15 +103,36 @@ const answers: Topic[] = [
     name: "Bidding",
     examples:
       "bid|can i bid on jobs|how does bidding work|can drivers negotiate pay|what if i ask for more money|can i counter offer|can i miss a job|do i lose the job if i bid|will i miss work|who wins my bid|will my offer be accepted|what if a driver takes the original offer|private bid|higher offer|how do i make a counter offer|can i bid for more|how does driver bidding work|how driver bidding works|tell me about driver bids|driver bids|can drivers bid|can i offer a higher price|can i see other bids|when do drivers see my bid|can drivers see bids|do i have to accept bids|ask for more|what if i bid higher",
-    text: "Tap Counter-offer to send a private bid with your price and pickup time. If someone takes the posted price, you miss the job. Otherwise the takeaway can choose a bid after the original offer expires. If picked, confirm before the timer runs out.",
+    text: "Tap Counter-offer, raise the price and tap a pickup time to send a private bid. Keeping the posted price opens a warning before immediate acceptance. If someone takes the posted price, you miss the job. Otherwise the takeaway can choose a bid after the original offer expires. If picked, confirm before the timer runs out.",
     link: driver,
     label: "Try a practice bid",
+  },
+  {
+    "name": "Choosing a bid",
+    "examples": "bid declined|what if the selected driver declines the bid|what happens if a takeaway selects a bid but then the driver declines it|what happens if the driver declines after I choose a bid|can I pick another driver if the first one refuses|what if a driver rejects a selected bid|do they get sent again to the bids|driver declined after I selected a bid|do I go back to bids|chosen driver did not confirm|selected driver timed out|if a driver refuses my counter offer",
+    "text": "A selected driver has up to 60 seconds to confirm. If they decline or time out, the remaining eligible bids reappear. You can choose another within the original ten minutes after the posted offer expired. If no bids remain, you can send the run out again. No driver is assigned automatically.",
+    "link": "/legal/takeaway-terms/#s4",
+    "label": "Takeaway terms"
+  },
+  {
+    "name": "Queued runs",
+    "examples": "can i queue a run|second run|can i get two jobs|queued run|queue system|what is a queued pickup|what does queued mean",
+    "text": "On your final drop, look for New run available on any Driver screen or in your run alerts. We check the route, handover time, vehicle, food readiness and your minimum rate. When safely stopped, accept a suitable pickup time, decline or make a counter-offer. If the takeaway chooses your bid, confirm in time to book it. Finish the current run before starting the next.",
+    "link": "/legal/driver-terms/#offers",
+    "label": "Driver terms"
+  },
+  {
+    "name": "Substitutes",
+    "examples": "substitute|substitution|replacement driver|someone else delivering|how do i transfer a delivery",
+    "text": "Go to Account, then Substitutes. Invite another eligible driver, agree their fee and both confirm. All drops must still be pending. After pickup, meet in person for the handover check. Wait for confirmation. You receive the original pay and pay the substitute separately.",
+    "link": "/legal/driver-terms/#substitution",
+    "label": "Driver terms"
   },
   {
     name: "Driver pay",
     examples:
       "driver pay|how much do drivers earn|who pays the driver|who pays drivers|how do you pay a driver|how much can i earn as a driver|when will i be paid|what do i get paid|how much do you pay drivers|how are drivers paid|what do i earn|how do you pay drivers|do you take a percentage from drivers|do drivers pay a fee|how much do i get per job|what is the hourly rate|what is the pay|when do i get paid|when will drivers get paid|payday|payout|how much per mile|driver wage|wages|weekly payout|friday|do you take a cut from driver pay|do drivers pay payout fees|do drivers pay the service fee|do drivers pay 2 percent|do you charge for payouts|are payouts free",
-    text: "Drivers see the whole run’s pay up front. EDD deducts no service or payout fee. Complete your payout checks through Stripe. The week closes Monday at 6am UK time. We submit eligible payouts the following Friday even if a takeaway payment is delayed. Bank arrival times vary.",
+    text: "Drivers see the whole run’s pay up front. EDD deducts no service or payout fee. Complete your payout checks through Stripe. The week closes Monday at 6am UK time. We submit eligible payouts the following Friday and cover eligible shortfalls on the takeaway’s behalf. Bank arrival times vary.",
     link: "/legal/payment-billing/",
     label: "Payment arrangements",
   },
@@ -119,7 +140,7 @@ const answers: Topic[] = [
     name: "Weekly billing",
     examples:
       "automatic payments|does edd automatically pay my drivers|does edd handle driver payments|how do takeaways pay|weekly billing|automatic driver pay|how does automatic driver pay work|how do takeaways pay the driver|who pays my delivery drivers automatically|invoice|how are takeaways charged|is driver pay automatic|do i have to pay drivers directly|do i need cash for the driver|do i pay the driver separately|do i pay the driver in cash|can i pay cash|how do you work out driver pay|are drivers paid automatically|what is automatic driver pay|how do i set area rates|how do i set up driver pay|do i have to pay the driver myself|can i set a mileage rate",
-    text: "Area or mileage rates suggest driver pay. Check the offer before sending. We request driver pay and fees on Mondays by authorised card or Bacs Direct Debit where available. EDD pays drivers automatically. Please don’t pay again at pickup.",
+    text: "Area or mileage rates suggest driver pay. Check the offer before sending. We request driver pay and fees on Mondays by separately authorised card. EDD pays drivers automatically. Please don’t pay again at pickup.",
     link: "/legal/payment-billing/",
     label: "How billing works",
   },
@@ -127,7 +148,7 @@ const answers: Topic[] = [
     name: "Direct Debit",
     examples:
       "bacs|direct debit|mandate|bacs direct debit|how do i pay by direct debit|how do i set up direct debit|how do i set up my mandate|when does the direct debit leave my bank|when is the direct debit collected|when are direct debits taken|how do i authorise bacs|when do you take payment|when is the money taken|when is my takeaway charged",
-    text: "Where available, authorise Bacs Direct Debit through Stripe for variable weekly payments. The week closes at 6am UK time on Monday. EDD submits the collection on Monday. Check the advance notice for your debit date, usually Wednesday. Allow longer for new mandates and bank holidays.",
+    text: "The new weekly arrangement uses an authorised card. If you have an existing Direct Debit, check its advance notice for the amount and date. Do not pay again while it is pending.",
     link: "/legal/payment-billing/",
     label: "Direct Debit terms",
   },
@@ -135,7 +156,7 @@ const answers: Topic[] = [
     name: "Backup card",
     examples:
       "backup card|saved card|payment card|card collection|weekly card payment|do you accept cards|pay by card|what cards|would you accept card|can i use a card|when will my card be charged|can i keep my card|will you charge my card too|do i need a card|when is my card charged",
-    text: "A card needs separate permission. We can use it without an active mandate at the start, or once after a debit fails for insufficient funds and Stripe confirms cancellation of that payment. Other failures go to review. We never charge it while the same Direct Debit is pending.",
+    text: "Accept the weekly terms in Billing and authorise your card separately through Stripe. A saved card alone gives no authority to charge. We request the outstanding balance after the Monday 6am UK close.",
     link: "/legal/payment-billing/",
     label: "Collection terms",
   },
@@ -152,7 +173,7 @@ const answers: Topic[] = [
     examples:
       "cancellation fee|is there a fee for cancellation|what if a takeaway cancels after i arrive|do i get paid if a job is cancelled|what if i cancel after the driver arrives|cancellation pay",
     text: "If the takeaway cancels after the driver arrives and before collection, the driver may receive £3 after review. There is no pickup fee. Under the new terms the £3 is included when calculating the takeaway’s 2% weekly service fee.",
-    link: "/legal/payment-billing/#s3",
+    link: "/legal/payment-billing/#earnings",
     label: "Cancellation policy",
   },
   {
@@ -174,7 +195,7 @@ const answers: Topic[] = [
     name: "Cost comparison",
     examples:
       "compare delivery fees|could you be paying less for delivery|compare edd with my current delivery costs|15 percent|15|is edd cheaper than my current delivery service|can i save money|calculator|calculate my savings|compare costs|how much can my takeaway save|commission|what if i pay an extra pound|who pays the extra £1|extra pound|better than 15 percent|order value",
-    text: "Enter monthly orders, average food order value and extra delivery commission. Both plans include the 2% weekly fee, assuming the customer’s £5 delivery charge covers £5 driver pay. Adding £1 for the driver costs the takeaway £1.02.",
+    text: faqs.find((f) => f.topic === "Cost comparison")!.answer,
     link: fees + "#compare",
     label: "Compare monthly costs",
   },
@@ -398,15 +419,15 @@ export function answer(question: string): Reply {
   const local = registrationAnswer(q);
   if (local) return local;
   if (
-    /\b(?:fee|price|cost|charge|pricing|pay|much)\w*\b/.test(q) &&
-    /\b(?:[234]|two|three|four|bundle\w*|multiple)\b/.test(q) &&
-    /\b(?:drops?|deliveries|bundle\w*)\b/.test(q)
+    /\b(?:fee|price|cost|charge|pricing|pay|much|cheap|save|saving)\w*\b/.test(q) &&
+    /\b(?:[234]|two|three|four|bundl\w*|multiple)\b/.test(q) &&
+    /\b(?:drops?|deliveries|bundl\w*)\b/.test(q)
   ) {
     return {
       kind: "answered",
       topic: "Bundle fees",
       text:
-        "For two, three or four drops, the subscribed platform fees are " +
+        bundleBenefit + " For two, three or four drops, the subscribed run fees are " +
         pricing.subscribedPlatformFees
           .slice(1)
           .map((f) => f.fee)

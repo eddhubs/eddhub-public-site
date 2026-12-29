@@ -18,7 +18,7 @@ const documentsByGroup = legalGroups
 <BaseLayout title={seo.legal.title} description={seo.legal.description} path={seo.legal.path}>
   <main>
     <PageHero
-      title="Legal documents"
+      title="Terms and privacy"
       intro="Find the terms for your next run, check what happens to your data or download an earlier edition."
     />
 
@@ -26,9 +26,11 @@ const documentsByGroup = legalGroups
       <p><strong>Edition {edition.version} · {edition.editionDate}</strong></p>
       <p class="mt-3">{edition.applicability}</p>
       <p class="mt-3">Ordering from a takeaway? <a class="font-bold underline" href="/legal/privacy-notice/#delivery-customers">How we use your delivery details</a></p>
-      <p class="mt-3"><a class="font-bold underline" href={"/legal-editions/" + edition.version + "/index.html"}>Edition {edition.version} register and downloads</a></p>
+      <p class="mt-3"><a class="font-bold underline" href={"/legal-editions/" + edition.version + "/index.html"}>Download the four PDFs</a></p>
+      <p class="mt-3"><a class="font-bold underline" href="/legal/account-deletion/">Request account deletion</a></p>
       <details class="mt-3">
         <summary>Earlier documents</summary>
+        <p><a class="font-bold underline" href="/legal-editions/2.2/index.html">Edition 2.2</a></p>
         <p><a class="font-bold underline" href="/legal-editions/2.1/index.html">Edition 2.1</a></p>
         <p><a class="font-bold underline" href="/legal-editions/2.0/index.html">Edition 2.0</a></p>
         <p><a class="font-bold underline" href="/legal-updates/2026-12-08/document-reading.html">8 December 2026 document reading supplement</a></p>

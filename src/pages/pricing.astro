@@ -8,7 +8,7 @@ import Compare from "../components/Compare.astro";
 import Finish from "../components/Finish.astro";
 import Guide from "../components/Guide.astro";
 import Mark from "../components/Mark.astro";
-import { pricing, pricingComparison } from "../data/pricing";
+import { bundleBenefit, pricing, pricingComparison } from "../data/pricing";
 import { seo } from "../data/site";
 ---
 
@@ -62,7 +62,7 @@ import { seo } from "../data/site";
             </tbody>
           </table>
           <p class="mt-5 text-sm">
-            The run fee applies once at recorded pickup. Add driver pay for the completed run
+            <strong>{bundleBenefit}</strong> The run fee applies once at recorded pickup. Add driver pay for the completed run
             and any agreed fee for a completed return. Under the new weekly agreement,
             both plans include the 2% service fee.
           </p>
@@ -108,23 +108,9 @@ import { seo } from "../data/site";
             payments.
           </p>
           <h3>Weekly payment setup</h3>
-          <p>
-            Check your account for available payment methods. If Bacs Direct Debit is available,
-            you can authorise a mandate through Stripe for the variable weekly total.
-            The week closes on Monday
-            at 6am UK time. We submit the collection on Monday. Check the advance notice for the amount
-            and debit date. With an active mandate, money usually leaves on Wednesday.
-            New mandates and bank holidays can take longer.
-          </p>
-          <h3>Choose whether to authorise a card</h3>
-          <p>
-            After accepting the updated weekly agreement, you must authorise a payment method before
-            sending more runs. A saved card needs fresh permission. With that permission, we can use
-            your card if you have no active mandate when collection
-            starts. If a debit fails for insufficient funds, we can try the card once after Stripe
-            confirms cancellation of the original payment. Other failures go to review.
-            We never charge the card while the debit is pending.
-          </p>
+          <p>Accept the weekly terms in Billing, then authorise your card through Stripe. The week closes at 6am UK time on Monday. We request the outstanding balance on Monday. Saving a card does not authorise a debit.</p>
+          <h3>If a collection falls short</h3>
+          <p>EDD Hub covers eligible driver pay on your behalf. You reimburse us through the original invoice. We credit later receipts once. If a previous Direct Debit is still pending, do not pay the same balance by card.</p>
           <h3>EDD pays drivers automatically</h3>
           <p>
             We submit eligible payouts on Friday without a payout fee. Bank arrival times vary.

@@ -1,8 +1,14 @@
 ---
+import Info from "./Info.astro";
+import { pricing } from "../data/pricing";
 import Mark from "./Mark.astro";
 import Guide from "./Guide.astro";
 import { compareCosts, monthly, pound, standardFee, subscribedFee } from "../lib/costs";
 const { pricingPage = false } = Astro.props;
+const bundleSaving = (fees: readonly { fee: string }[]) => {
+  const [single, , , four] = fees.map(({ fee }) => Number(fee.slice(1)));
+  return "£" + (4 * single - four).toFixed(2);
+};
 const initial = compareCosts(100, 2500)!;
 ---
 
@@ -17,12 +23,18 @@ const initial = compareCosts(100, 2500)!;
         in your own rate.
       </p>
       <Guide line="Compare both totals. Could you offer drivers an extra £1 per delivery?" />
-      <p class="fine mt-6 max-w-md">
-        15% is an example. Use the difference between your commission with delivery and the rate with your
-        own drivers. Leave out fees you’d pay either way.
+      <p class="bundle-note">
+        <strong>Bundled runs are even more cost-effective.</strong>
+        These figures assume one run per order. Send four drops together and save
+        <b>{bundleSaving(pricing.subscribedPlatformFees)}</b> in run fees with a subscription or
+        <b>{bundleSaving(pricing.noSubscriptionPlatformFees)}</b> without one.
       </p>
+      <p class="fine mt-6 max-w-md">15% is an example.</p>
+      <Info label="Which commission rate should I enter?">
+        Use the difference between your commission with delivery and the rate with your own drivers. Leave out fees you’d pay either way.
+      </Info>
       <p class="fine mt-3 max-w-md">
-        We assume one drop per order and a £5 delivery charge that covers the driver’s £5 pay.
+        We assume a £5 delivery charge covers the driver’s £5 pay.
         Offering £1 more costs you £1.02 including the service fee.
       </p>
       <p class="fine mt-3 max-w-md">
@@ -269,6 +281,19 @@ const initial = compareCosts(100, 2500)!;
   });
 </script>
 <style>
+  .bundle-note {
+    border-left: 4px solid var(--gold);
+    max-width: 30rem;
+    margin-top: 24px;
+    padding-left: 16px;
+  }
+  .bundle-note strong {
+    color: var(--red);
+    font: 800 1.2rem/1.2 var(--display);
+    text-wrap: balance;
+    margin-bottom: 6px;
+    display: block;
+  }
   .fine { font-size: var(--footnote-size); line-height: 1.5; }
   .fields {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -368,6 +393,7 @@ const initial = compareCosts(100, 2500)!;
       order: 2;
       max-width: 100%;
     }
+    .bundle-note { order: 1; max-width: 100%; margin-top: 6px; }
     .two :global(.guide) {
       margin-top: 0;
     }

@@ -47,6 +47,14 @@ const send = (path, data, key = "") =>
     body: JSON.stringify(data),
   });
 try {
+  for (const method of ["GET", "HEAD"]) {
+    const legacy = await mf.dispatchFetch(
+      origin + "/legal/02_EDD_Hub_Takeaway_Restaurant_Terms_and_Conditions.pdf?utm_source=old",
+      { method, redirect: "manual" },
+    );
+    assert.equal(legacy.status, 301);
+    assert.equal(legacy.headers.get("location"), "https://eddhub.co.uk/legal/takeaway-terms/");
+  }
   // Printed campaign links now lead to Drivers. The old offer and art stay retired.
   for (const slug of ["driver-launch-bonus", "perth-driver-launch-bonus"]) {
     const pages = [

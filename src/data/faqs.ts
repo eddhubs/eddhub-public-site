@@ -1,17 +1,32 @@
-import { pricing } from "./pricing.ts";
+import { bundleBenefit, pricing } from "./pricing.ts";
 
 export const faqs = [
+  {
+    "topic": "Choosing a bid",
+    "question": "What if the driver I choose declines my request?",
+    "answer": "A selected driver has up to 60 seconds to confirm. If they decline or time out, the remaining eligible bids reappear. You can choose another within the original ten minutes after the posted offer expired. If no bids remain, you can send the run out again. No driver is assigned automatically."
+  },
+  {
+    "topic": "Queued runs",
+    "question": "Can I queue a second run?",
+    "answer": "On your final drop, look for New run available on any Driver screen or in your run alerts. We check the route, handover time, vehicle, food readiness and your minimum rate. When safely stopped, accept a suitable pickup time, decline or make a counter-offer. If the takeaway chooses your bid, confirm in time to book it. Finish the current run before starting the next."
+  },
+  {
+    "topic": "Substitutes",
+    "question": "How do I use a substitute driver?",
+    "answer": "Go to Account, then Substitutes. Invite another eligible driver, agree their fee and both confirm. All drops must still be pending. After pickup, meet in person for the handover check. Wait for confirmation. You receive the original pay and pay the substitute separately."
+  },
   {
     topic: "Weekly billing",
     question: "Do I need to pay the driver at the counter?",
     answer:
-      "No. For weekly payments, authorise Bacs Direct Debit where available or give separate permission for card payments. EDD requests the agreed driver pay and fees each week and pays the driver automatically. A cash payment or separate transfer would pay the driver twice.",
+      "No. The takeaway authorises a weekly card collection through Stripe. EDD Hub arranges driver pay. Paying again at pickup would pay the driver twice.",
   },
   {
     topic: "Driver pay",
     question: "When will I get paid as a driver?",
     answer:
-      "Complete your payout checks through Stripe. The earnings week closes at 6am on Monday, UK time. EDD submits eligible payouts the following Friday even if a takeaway payment is delayed. Your bank may take longer to credit it.",
+      "Complete your payout checks through Stripe. The earnings week closes at 6am on Monday, UK time. EDD submits eligible payouts the following Friday and covers eligible shortfalls on the takeaway’s behalf. Your bank may take longer to credit it.",
   },
   {
     topic: "Weekly billing",
@@ -53,13 +68,13 @@ export const faqs = [
     topic: "Direct Debit",
     question: "When will my Direct Debit leave the bank?",
     answer:
-      "The week closes at 6am on Monday, UK time. EDD submits the weekly total on Monday. Check Billing and the advance notice for the amount and debit date. With an active mandate that’s usually Wednesday. First payments and bank holidays can take longer.",
+      "The new weekly arrangement uses an authorised card. If you have an existing Direct Debit, check its advance notice for the amount and date. Do not pay again while it is pending.",
   },
   {
     topic: "Backup card",
     question: "What happens to my saved card?",
     answer:
-      "Your original arrangement continues until the new one takes effect. A stored card needs new, separate permission. EDD may use it if there is no active mandate when collection starts. After a Direct Debit fails for insufficient funds, EDD may try the card once, only when Stripe confirms the original payment has been cancelled. Other failures go to review. EDD never charges a card while the debit is pending.",
+      "Accept the weekly terms in Billing and authorise your card separately through Stripe. A saved card alone gives no authority to charge. We request the outstanding balance after the Monday 6am UK close.",
   },
   {
     topic: "Billing queries",
@@ -71,7 +86,7 @@ export const faqs = [
     topic: "Cost comparison",
     question: "How do I compare EDD with my current delivery costs?",
     answer:
-      "Use the extra commission you pay to have orders delivered. Exclude any ordering fees you’d still pay. The calculator uses 15% as an example and assumes the customer’s £5 delivery charge covers £5 driver pay. It compares both plans with and without an extra £1 from the takeaway to the driver. That adds £1.02 to the takeaway’s costs under the new terms.",
+      "Enter your monthly orders, average food order value and extra commission for delivery. Leave out fees you’d pay anyway. We use 15% as an example and assume one run per order, with a £5 delivery charge covering £5 driver pay. Both plans include the 2% weekly service fee. Adding £1 for the driver costs the takeaway £1.02. " + bundleBenefit,
   },
   {
     topic: "Driver pay",
@@ -83,7 +98,7 @@ export const faqs = [
     topic: "Bidding",
     question: "Can I ask for more than the posted pay?",
     answer:
-      "Yes. Tap Counter-offer to send your price and pickup time privately. Another driver can still take the posted price. If your bid is chosen, confirm in the app before time runs out.",
+      "Yes. Tap Counter-offer, raise the price, then tap a pickup time to send a private bid. At the original price, you’ll be asked to confirm immediate acceptance. Another driver can still take the posted price. If your bid is chosen, confirm in the app before time runs out.",
   },
   {
     topic: "Cancellations",

@@ -1,0 +1,72 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<details class="edd-info">
+  <summary>
+    <span aria-hidden="true" class="info-icon">i</span>
+    <span>{label}</span>
+    <svg aria-hidden="true" fill="none" height="14" viewBox="0 0 16 16" width="14">
+      <path d="m3 6 5 5 5-5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+    </svg>
+  </summary>
+  <div class="info-body"><slot /></div>
+</details>
+<style>
+.edd-info {
+  max-width: 36rem;
+  color: var(--app-primary, var(--red, #8d2725));
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.edd-info > summary {
+  cursor: pointer;
+  border-radius: 0.35rem;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  font-size: 0.92rem;
+  font-weight: 750;
+  line-height: 1.28;
+  list-style: none;
+  display: flex;
+}
+.edd-info > summary::-webkit-details-marker {
+  display: none;
+}
+.edd-info > summary:focus-visible {
+  outline-offset: 2px;
+  outline: 3px solid;
+}
+.edd-info > summary:hover span:nth-child(2) {
+  text-decoration: underline;
+}
+.info-icon {
+  border: 1.7px solid;
+  border-radius: 50%;
+  flex: none;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  font:
+    700 1rem/1 Georgia,
+    serif;
+  display: inline-grid;
+}
+.edd-info svg {
+  flex: none;
+}
+.edd-info[open] svg {
+  transform: rotate(180deg);
+}
+.info-body {
+  color: var(--app-muted, #513830);
+  border-left: 3px solid #f4ba4d;
+  margin: 0 0 0.7rem 0.5rem;
+  padding: 0.1rem 0.75rem;
+  font-size: 0.91rem;
+  line-height: 1.52;
+}
+</style>

@@ -224,26 +224,25 @@ try {
   await contains("main", /Request account deletion/);
   await contains("main", /Save private request reference/);
   await goto("/legal/payment-billing/");
-  await contains("main aside a[href='#s1']", /Which terms apply/);
-  await contains("main #s1", /first full billing week/);
-  await contains("main #s4", /2% service fee/);
-  await contains("main #s4", /£663.00/);
-  await contains("main #s5", /Bacs Direct Debit/);
-  await contains("main #s6", /no payout or processing fee/);
-  await contains("main #s9", /pending/);
-  await contains("main #s9", /insufficient funds and cancellation/);
-  await contains("main #s9", /never automatically repeated/);
-  await contains('main a[href="/legal-editions/2.2/payment-billing.pdf"]', /Download edition 2\.2/);
+  await contains("main aside a[href='#scope']", /Scope and priority/);
+  await contains("main #calculation", /2% once/);
+  await contains("main #collection", /separately authorise Stripe/);
+  await contains("main #collection", /suspend further requests while the outcome is uncertain/);
+  await contains("main #shortfall", /never recover the shortfall from the driver or collect it twice/);
+  await contains("main #payouts", /without deducting our fees/);
+  await contains("main #authority", /Do not pay the same item by card/);
+  await contains('main a[href="/legal-editions/3.0/payment-billing.pdf"]', /Download PDF/);
   await contains("footer .imprint", /Registered in Scotland.*SC891642/);
-  await click("main article details summary");
-  await contains("main article details", /Edition 2\.1.*2\.0/s);
   assert.equal(await page.locator('main a[href="https://stripe.com/legal/bacs-direct-debit-guarantee"]').count(), 1);
+  await goto("/legal/");
+  await click("main details summary");
+  await contains("main details", /Edition 2[.]2.*2[.]1.*2[.]0/s);
   await goto("/legal/privacy-notice/#website-chat");
-  await contains("h2#website-chat", /Website chat with EDD/);
-  await contains("h2#delivery-customers", /takeaway arranges your delivery/);
-  await contains("h2#work-location", /Location during an assigned run/);
-  await contains("h2#document-reading", /Image reading and human review/);
-  await contains("h2#website-enquiries", /website chat/);
+  await contains("#website-enquiries", /Ask EDD/);
+  await contains("#delivery-customers h2", /takeaway arranges your delivery/);
+  await contains("#work-location h2", /Offers and active deliveries/);
+  await contains("#document-reading h2", /AI assistance and human decisions/);
+  await contains("#cookies h2", /Cookies and device storage/);
   await goto("/for-drivers/");
   const hook = await page.locator(".pitch .lead").innerText();
   assert.equal(hook.replace(/\s+/g, " ").trim(), "Make more. 6 is too little? Ask for more.");
@@ -254,42 +253,51 @@ try {
   await click(".offer-demo .scene-sign");
   await audit(page, "driver offer from the shop");
   await contains(".offer-head b", /£6\.00/);
-  await click("[data-next=bid]");
-  await contains(".sum", /£7\.00/);
+  await click('[data-arrival="10"]');
+  await contains("[data-stage=posted]", /pickup in 10 min/);
+  await click("[data-stage=posted] [data-next=back]");
+  await click("[data-stage=start] [data-next=bid]");
+  await contains(".sum", /£6[.]00/);
+  await click("[data-eta='5']");
+  await contains("[data-stage=same]", /immediately/);
+  await click("[data-stage=same] [data-next=bid]");
   await click("[data-extra='25']");
-  await contains(".sum", /£6\.25/);
-  await click("[data-extra='100']");
-  await click("[data-eta='10']");
-  await contains(".sum", /£7\.00/);
+  await contains(".sum", /£6[.]25/);
+  await click("[data-round]");
+  await contains(".sum", /£7[.]00/);
+  assert.ok(await page.locator("[data-round]").isDisabled());
   await click("[data-extra=custom]");
-  await page.locator(".test-bid input").fill("6");
-  await click("[data-next=sent]");
-  assert.ok(await page.locator("[data-stage=bid]").isVisible());
+  await page.locator(".test-bid input").fill("5.99");
+  assert.ok(await page.locator("[data-eta='10']").isDisabled());
   await page.locator(".test-bid input").fill("7.25");
-  await click("[data-next=sent]");
-  await contains("[data-stage=sent]", /£7\.25/);
+  await click("[data-eta='10']");
+  await contains("[data-stage=sent]", /£7[.]25/);
   await contains("[data-stage=sent]", /10 minutes/);
   await click("[data-next=start]");
   for (const steps of [
-    ["accept"],
+    ["posted", "accept"],
     ["pass"],
     ["bid", "sent", "miss"],
     ["bid", "sent", "picked", "expire"],
     ["bid", "sent", "picked", "win"],
   ]) {
-    for (const next of steps)
-      await page
-        .locator('[data-next="' + next + '"]')
-        .first()
-        .click();
+    for (const next of steps) {
+      if (next === "sent") {
+        await click("[data-extra='100']");
+        await click("[data-eta='5']");
+      } else {
+        await page.locator('[data-next="' + next + '"]:visible').first().click();
+      }
+    }
     const outcome = steps.at(-1);
     const stage = page.locator('[data-stage="' + outcome + '"]');
     assert.ok(await stage.isVisible());
-    if (outcome === "accept" || outcome === "miss") assert.match(await stage.innerText(), /£6\b/);
-    if (outcome === "win") assert.match(await stage.innerText(), /£7\.00/);
+    if (outcome === "accept") assert.match(await stage.innerText(), /£6[.]00/);
+    if (outcome === "miss") assert.match(await stage.innerText(), /missed this run/);
+    if (outcome === "win") assert.match(await stage.innerText(), /£7[.]00/);
     await click('[data-next="start"]');
   }
-  await click("[data-next=bid]");
+  await click("[data-stage=start] [data-next=bid]");
   await click(".close-offer");
   await page.locator(".offer-demo .scene-sign").waitFor();
   // Let the native toggle handler finish resetting the closed demo before reopening.
@@ -642,6 +650,7 @@ try {
       assert.equal(await page.locator(".ledger input").count(), 3);
       assert.doesNotMatch(await page.locator(".compare").innerText(), /base driver pay/i);
       await contains(".compare", /£5 delivery charge/);
+      await contains(".compare .bundle-note", /£2[.]50.*£5[.]50/s);
     }
     if (["/", "/how-it-works/", "/for-takeaways/"].includes(path)) {
       const title = path === "/for-takeaways/" ? "main h1" : "[data-takeaway-heading]";

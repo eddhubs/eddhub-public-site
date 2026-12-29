@@ -61,6 +61,8 @@ export const pricing = {
   qualifyingRunSaving: "£1"
 } as const;
 
+export const bundleBenefit = "Bundling two to four drops lowers the run fee per drop on both plans.";
+
 export const pricingComparison = pricing.subscribedPlatformFees.map((subscribedFee, index) => ({
   requestType: subscribedFee.requestType,
   subscribedFee: subscribedFee.fee,

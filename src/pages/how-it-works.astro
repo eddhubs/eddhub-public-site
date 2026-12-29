@@ -1,4 +1,5 @@
 ---
+import Info from "../components/Info.astro";
 import { introductions } from "../data/search";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SceneHero from "../components/SceneHero.astro";
@@ -44,16 +45,10 @@ import { seo } from "../data/site";
         </div>
         <div class="facts">
           <h3>Keep an eye on progress</h3>
-          <p>
-            The driver marks collection and each delivery. The takeaway can see status updates in the app.
-          </p>
+          <p>The takeaway can see status updates in the app.</p>
+          <Info label="How progress updates work">The driver marks collection and each delivery.</Info>
           <h3>Payment is automatic</h3>
-          <p>
-            The takeaway authorises Bacs Direct Debit where available or separately authorises
-            a card for weekly collection. The new terms include a
-            2% weekly service fee for the takeaway. EDD submits eligible driver payouts on Fridays,
-            with no payout fee.
-          </p>
+          <p>The takeaway accepts weekly billing and separately authorises a card through Stripe. The 2% service fee applies to the weekly delivery subtotal after credits. We submit eligible driver payouts on Friday and cover any shortfall on the takeaway’s behalf.</p>
           <h3>Something gone wrong?</h3>
           <p>
             Use in-app Support for a live run. For general questions use the enquiries page. Leave

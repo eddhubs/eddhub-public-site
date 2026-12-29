@@ -1,4 +1,5 @@
 ---
+import Info from "./Info.astro";
 import Mark from "./Mark.astro";
 import Practice from "./Practice.astro";
 ---
@@ -38,20 +39,17 @@ import Practice from "./Practice.astro";
           </div>
         </div>
         <strong>Est. 2 mi</strong>
-        <details>
-          <summary>Pickup address and instructions</summary>
-          <p>Rowan Street, Perth · Ask at the counter for K7R4M.</p>
-        </details>
-        <b>How soon can you reach the shop?</b>
+        <Info label="Pickup address and instructions">Rowan Street, Perth · Ask at the counter for K7R4M.</Info>
+        <b>Posted price · £6.00</b>
         <div class="buttons">
           <button type="button" data-next="pass">
             Decline
           </button>
-          <button type="button" class="primary" data-next="accept" data-arrival="5">
+          <button type="button" class="primary" data-next="posted" data-arrival="5">
             Accept
             <br />5 mins
           </button>
-          <button type="button" class="primary" data-next="accept" data-arrival="10">
+          <button type="button" class="primary" data-next="posted" data-arrival="10">
             Accept
             <br />
             10 mins
@@ -69,47 +67,55 @@ import Practice from "./Practice.astro";
           </button>
         </div>
         <strong class="sum" aria-live="polite" data-amount>
-          £7.00
+          £6.00
         </strong>
-        <p class="muted">Choose an increase or enter your own total.</p>
+        <Info label="How to change your bid">Choose an increase or enter your own total.</Info>
         <div class="increments">
           {[25, 50, 75, 100].map((n) => (
-            <button class="subtle" type="button" data-extra={n} aria-pressed={n === 100}>
+            <button class="subtle" type="button" data-extra={n} aria-pressed="false">
               {n === 100 ? "+£1" : "+" + n + "p"}
             </button>
           ))}
         </div>
-        <button type="button" class="subtle" data-extra="custom" aria-pressed="false">
-          Custom amount
-        </button>
+        <div class="increments">
+          <button type="button" class="subtle" data-round disabled>Round up</button>
+          <button type="button" class="subtle" data-extra="custom" aria-pressed="false">Custom</button>
+        </div>
         <label hidden>
           Total offer (£)
           <input
             type="number"
             step="0.01"
-            min="6.01"
+            min="6.00"
             max="999.99"
             required
             inputmode="decimal"
-            value="7.00"
+            value="6.00"
           />
         </label>
-        <b>Time to pickup</b>
-        <div class="buttons">
+        <b data-prompt>Choose pickup time to review the posted price</b>
+        <div class="increments">
           {[5, 10].map((n) => (
-            <button type="button" class="subtle" data-eta={n} aria-pressed={n === 5}>
-              {n} min
-            </button>
+            <button type="button" class="subtle" data-eta={n}>Review · {n} min</button>
           ))}
         </div>
-        <button type="button" class="primary" data-next="sent">
-          Send offer
-        </button>
         <p class="muted safety-note">Only bid when safely parked. Another driver can still take £6.</p>
+      </div>
+      <div data-stage="posted" hidden>
+        <b>Accept the posted £6.00 for pickup in <span data-time></span> min?</b>
+        <p>Confirming assigns this run to you immediately.</p>
+        <button type="button" data-next="back">Go back</button>
+        <button type="button" class="primary" data-next="accept">Confirm posted price · £6.00</button>
+      </div>
+      <div data-stage="same" hidden>
+        <b>You’re offering the same £6.00 for pickup in <span data-time></span> min.</b>
+        <p>Accepting assigns this run to you immediately. The takeaway won’t receive a counter-offer to review.</p>
+        <button type="button" data-next="bid">Edit bid</button>
+        <button type="button" class="primary" data-next="accept">Accept £6.00 now</button>
       </div>
       <div data-stage="sent" hidden>
         <strong class="screen-title">
-          Your offer · <span data-amount></span>
+          Bid pending · <span data-amount></span>
         </strong>
         <p>
           Pickup in <span data-time></span> minutes. Try either outcome.
@@ -139,7 +145,7 @@ import Practice from "./Practice.astro";
         app before setting off.
       </p>
       <p data-stage="miss" hidden>
-        You missed this run. Another driver accepted £6 before the takeaway could select your bid.
+        Oh no! Unfortunately you missed this run.
       </p>
       <p data-stage="pass" hidden>
         Offer declined. You can look for other runs. Work isn’t guaranteed.
@@ -162,15 +168,28 @@ import Practice from "./Practice.astro";
     const all = (sel: string) => panel.querySelectorAll<HTMLButtonElement>(sel);
     const custom = panel.querySelector<HTMLInputElement>("input")!;
     const reset = panel.querySelector<HTMLButtonElement>("[data-next=start]")!;
-    let extra = "100",
+    const round = panel.querySelector<HTMLButtonElement>("[data-round]")!;
+    const total = () => extra === "custom" ? custom.valueAsNumber : 6 + Number(extra) / 100;
+    let extra = "0",
       time = "5";
     function update() {
       all("[data-extra]").forEach((b) =>
         b.setAttribute("aria-pressed", String(b.dataset.extra === extra)),
       );
-      all("[data-eta]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.eta === time)));
       custom.closest("label")!.hidden = extra !== "custom";
-      const amount = extra === "custom" ? custom.valueAsNumber : 6 + Number(extra) / 100;
+      const amount = total();
+      const valid = extra !== "custom" || custom.validity.valid;
+      const raised = valid && amount > 6;
+      round.disabled = !valid || Math.ceil(amount) === amount || Math.ceil(amount) > 999.99;
+      round.textContent = round.disabled ? "Round up" : "Round up to £" + Math.ceil(amount).toFixed(2);
+      panel.querySelector("[data-prompt]")!.textContent = valid
+        ? raised ? "Choose pickup time to send your bid" : "Choose pickup time to review the posted price"
+        : "Enter a total from £6.00 to £999.99";
+      all("[data-eta]").forEach((b) => {
+        b.disabled = !valid;
+        b.className = raised ? "primary" : "subtle";
+        b.textContent = (raised ? "Bid £" + amount.toFixed(2) + " · " : valid ? "Review · " : "") + b.dataset.eta + " min";
+      });
       all("[data-amount]").forEach(
         (el) => (el.textContent = Number.isFinite(amount) ? "£" + amount.toFixed(2) : "—"),
       );
@@ -181,10 +200,10 @@ import Practice from "./Practice.astro";
       if (next === "back") next = "start";
       if (next === "start") {
         time = "5";
-        extra = "100";
-        custom.value = "7.00";
+        extra = "0";
+        custom.value = "6.00";
       }
-      reset.hidden = next === "start" || next === "bid";
+      reset.hidden = ["start", "bid", "same", "posted"].includes(next);
       update();
       panel.querySelectorAll<HTMLElement>("[data-stage]").forEach((el) => {
         el.hidden = el.dataset.stage !== next;
@@ -196,7 +215,7 @@ import Practice from "./Practice.astro";
       panel.dispatchEvent(
         new CustomEvent("practice-change", {
           bubbles: true,
-          detail: ["start", "pass", "accept"].includes(next) ? 0 : 1,
+          detail: ["start", "pass", "accept", "posted"].includes(next) ? 0 : 1,
         }),
       );
     }
@@ -210,8 +229,9 @@ import Practice from "./Practice.astro";
     all("[data-eta]").forEach(
       (b) =>
         (b.onclick = () => {
+          if (extra === "custom" && !custom.reportValidity()) return;
           time = b.dataset.eta!;
-          update();
+          stage(total() === 6 ? "same" : "sent");
         }),
     );
     all("[data-extra]").forEach(
@@ -222,7 +242,13 @@ import Practice from "./Practice.astro";
           if (extra === "custom") custom.focus();
         }),
     );
+    round.onclick = () => {
+      custom.value = Math.ceil(total()).toFixed(2);
+      extra = "custom";
+      update();
+    };
     custom.oninput = update;
+    update();
     panel.addEventListener("practice-step", (e) =>
       stage((e as CustomEvent<number>).detail ? "bid" : "start", false),
     );
@@ -297,17 +323,5 @@ import Practice from "./Practice.astro";
   .test-bid button[aria-pressed="true"] {
     background: #621d29;
     color: white;
-  }
-  details {
-    border-block: 1px solid #e6e1dc;
-    font-size: 0.84rem;
-  }
-  details p {
-    padding-bottom: 10px;
-  }
-  summary {
-    color: #621d29;
-    font-weight: 750;
-    padding: 12px 0;
   }
 </style>

@@ -107,40 +107,49 @@ const topics = {
 for (const [question, topic] of Object.entries(topics))
   test(question, () => assert.equal(answer(question).topic, topic));
 test("Answers distinguish payment authorisations and protect driver pay", () => {
-  assert.match(answer("How do I set up direct debit?").text, /authorise bacs direct debit through stripe/i);
-  assert.match(answer("direct debit").text, /where available/i);
+  assert.match(answer("How do I set up direct debit?").text, /weekly arrangement uses an authorised card/i);
+  assert.match(answer("direct debit").text, /do not pay again while it is pending/i);
   assert.match(answer("automatic payments").text, /authorised card/i);
   assert.match(answer("subscription").text, /automatically.*opt out/i);
   assert.match(answer("cancellation fee").text, /after review/i);
   const backup = answer("backup card").text;
-  assert.match(backup, /never charge it while .* pending/i);
-  assert.match(backup, /once after .*insufficient funds.*confirms cancellation/i);
-  assert.match(backup, /other failures go to review/i);
+  assert.match(backup, /authorise your card separately through Stripe/i);
+  assert.match(backup, /saved card alone gives no authority/i);
+  assert.match(backup, /Monday 6am UK close/i);
   assert.match(answer("Who pays the extra £1?").text, /costs the takeaway £1\.02/);
   assert.match(answer("Do drivers pay payout fees?").text, /deducts no service or payout fee/i);
   for (const q of ["how much does it cost", "how much for 3 drops", "service fee"])
     assert.match(answer(q).text, /2%/);
 });
+test("Ask EDD covers the live bidding, queue, substitute and bundle rules", () => {
+  assert.match(answer("What if the driver I choose declines my request?").text, /60 seconds.*remaining eligible bids/);
+  assert.match(answer("Can I queue a second run?").text, /final drop.*Finish the current run/);
+  assert.match(answer("How do I use a substitute driver?").text, /both confirm.*pay the substitute separately/);
+  assert.match(answer("Do I save by bundling deliveries?").text, /lowers the run fee per drop/);
+});
 test("Current and historical legal downloads are available, and the tariff matches the calculator", () => {
   const edition = JSON.parse(readFileSync("src/data/legal-edition.json", "utf8"));
-  assert.equal(edition.version, "2.2");
-  assert.equal(edition.editionDate, "16 December 2026");
-  assert.equal(edition.documents.length, 12);
-  for (const version of ["2.0", "2.1", edition.version]) {
-    for (const slug of ["index", ...edition.documents.map((doc) => doc.slug)]) {
+  assert.equal(edition.version, "3.0");
+  assert.equal(edition.editionDate, "23 December 2026");
+  assert.equal(edition.documents.length, 4);
+  const consolidated = ["acceptable-use", "complaints-disputes", "cookie-notice", "data-rights-deletion",
+    "driver-declaration", "driver-safety", "order-slips", "takeaway-declaration"];
+  for (const version of ["2.0", "2.1", "2.2", edition.version]) {
+    const historical = version === edition.version ? [] : consolidated;
+    for (const slug of ["index", ...edition.documents.map((doc) => doc.slug), ...historical]) {
       const path = "public/legal-editions/" + version + "/" + slug;
       assert.equal(readFileSync(path + ".pdf").subarray(0, 5).toString(), "%PDF-");
       assert.match(readFileSync(path + ".html", "utf8"), /EDD HUB|EDD Hub/);
     }
   }
   const billing = edition.documents.find((doc) => doc.slug === "payment-billing");
-  const tariff = billing.sections[1].body.find((p) => p.table).table.slice(1);
+  const tariff = billing.sections.find(s => s.id === "tariff").table.slice(1);
   const quote = compareCosts(1, 2500);
   assert.equal(tariff[0][1], "£" + (quote.subscribedRunFees / 100).toFixed(2));
   assert.equal(tariff[0][2], "£" + (quote.standardRunFees / 100).toFixed(2));
-  assert.match(JSON.stringify(billing), /2% service fee/);
-  assert.match(JSON.stringify(billing), /insufficient funds and cancellation/);
-  assert.match(JSON.stringify(billing), /backup attempt is never automatically repeated/);
+  assert.match(JSON.stringify(billing), /apply 2% once/);
+  assert.match(JSON.stringify(billing), /once later that day.*once the following day/);
+  assert.match(JSON.stringify(billing), /never recover the shortfall from the driver or collect it twice/);
 });
 test("Scope is limited to company answers, including mixed requests", () => {
   for (const question of [

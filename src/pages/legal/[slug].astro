@@ -1,72 +1,54 @@
 ---
 import LegalDocumentPage from "../../components/LegalDocumentPage.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { publicLegalResources, legalAliases } from "../../data/legalDocuments";
 import edition from "../../data/legal-edition.json";
-import { getLegalDocument } from "../../data/legalDocuments";
 
 export function getStaticPaths() {
-  return edition.documents.map(doc => ({params:{slug:doc.slug},props:{doc}}));
+  const slugs = [...publicLegalResources.map(doc => doc.slug), ...Object.keys(legalAliases)];
+  return slugs.map(slug => {
+    const destination = legalAliases[slug];
+    const canonical = destination?.split("#")[0] ?? "/legal/" + slug + "/";
+    const document = publicLegalResources.find(doc => "/legal/" + doc.slug + "/" === canonical);
+    if (!document || (destination && !document.sections.some(s => destination.endsWith("#" + s.id)))) {
+      throw new Error("Unknown legal destination for " + slug);
+    }
+    return { params: { slug }, props: { document, destination, canonical } };
+  });
 }
-const { doc } = Astro.props;
-const document = getLegalDocument(doc.slug);
-const sections = doc.sections;
-const guarantee = "https://stripe.com/legal/bacs-direct-debit-guarantee";
-const downloads = "/legal-editions/" + edition.version + "/" + doc.slug;
-const privacyAnchor = (index: number) => doc.slug === "privacy-notice"
-  ? ({3:"delivery-customers",5:"document-reading",13:"work-location",14:"website-enquiries"} as Record<number, string>)[index]
-  : undefined;
-const contents = sections.map((section,i) => [`s${i+1}`, section.heading] as const);
+
+const { document, destination, canonical } = Astro.props;
+const contents = document.sections.map(s => [s.id, s.heading] as const);
 ---
-<BaseLayout title={doc.title + " | EDD Hub"} description={document.summary} path={`/legal/${doc.slug}/`}>
+<BaseLayout title={document.title + " | EDD Hub"} description={document.summary} path={canonical}>
   <main>
-    <LegalDocumentPage document={document} documentCode={`EDD-LEGAL-${doc.id}`} contents={contents}>
-      {["takeaway-terms", "takeaway-declaration", "payment-billing"].includes(doc.slug) &&
-        <aside aria-label="When the new pricing starts">
-          <h2>When the new pricing starts</h2>
-          <p>The 2% service fee applies from the first full billing week after you separately accept the updated weekly agreement.
-            Earlier weeks and issued invoices keep their original prices. Setting up a Direct Debit
-            and authorising a card are separate choices. Check your account for the available methods.</p>
-          <p><a href="/pricing/#weekly-fee">See an example invoice</a></p>
-        </aside>}
-      {doc.slug==="data-rights-deletion" && <p><a href="/legal/account-deletion/">How to request account deletion in the app and check completion</a></p>}
-      {doc.slug==="cookie-notice" && <aside id="website-storage" aria-label="Website cookie settings">
-        <h2>Website cookie choices</h2>
-        <p>Open Cookie settings in the footer to stop saving and clear your calculator figures. You can still use the calculator without saving anything. <a href="#s4">What this website stores</a></p>
-      </aside>}
-      {doc.slug==="privacy-notice" && <aside aria-label="Website and app privacy">
-        <h2>Find your notice</h2>
-        <ul>
-          <li><a href="#delivery-customers">A takeaway is arranging my delivery</a></li>
-          <li><a href="#document-reading">I use Document reading in the app</a></li>
-          <li><a href="#work-location">I use location sharing as a driver</a></li>
-          <li><a href="#website-enquiries">I sent a website enquiry or joined a waiting list</a></li>
-        </ul>
-        <h2>Website practice slips</h2>
-        <p>The practice scanner reads images in this browser. The photo and details stay on your device. Use fictional details and clear the example when finished. The app has separate controls for Document reading.</p>
-        <h2 id="website-chat" class="scroll-mt-24">Website chat with EDD</h2>
-        <p>EDD matches your question to prepared answers. Please leave out names, addresses, payments and order details. Our team may review chats. Cloudflare uses the connection IP address to limit repeated requests. We store website enquiries in Supabase, separately from chat. <a href="#website-enquiries">What we keep and why</a></p>
-      </aside>}
-      {doc.slug==="order-slips" && <aside><h2>Website practice scans</h2><p>Use a fictional slip to practise. Practice images and results stay in your browser and do not create a run. The app has a separate Document reading setting.</p></aside>}
-      <p>
-        <a href={downloads + ".pdf"}>Download edition {edition.version} (PDF)</a>
-        {" · "}<a href={downloads + ".html"}>Open the standalone document</a>
+    <LegalDocumentPage document={document} contents={contents}>
+      {destination && <div>
+        <a href={destination}>Go to the relevant clause</a>
+        {Astro.params.slug === "acceptable-use" && <a href="/legal/takeaway-terms/#declaration">Takeaway account rules</a>}
+        <script is:inline define:vars={{ destination }}>window.location.replace(destination);</script>
+      </div>}
+      <p class="flex flex-wrap gap-4">
+        <a href={"/legal-editions/" + edition.version + "/" + document.slug + ".pdf"}>Download PDF</a>
+        {document.slug === "privacy-notice" && <a href="/legal/account-deletion/">Request account deletion</a>}
+        {["driver-terms", "takeaway-terms"].includes(document.slug) && <a href="/legal/payment-billing/">Payment terms</a>}
+        <a href="/legal/">All documents</a>
       </p>
-      <details>
-        <summary>Earlier documents</summary>
-        <p><a href={"/legal-editions/2.1/" + doc.slug + ".pdf"}>Edition 2.1 (PDF, historical)</a></p>
-        <p><a href={"/legal-editions/2.0/" + doc.slug + ".pdf"}>Original edition 2.0 (PDF, historical)</a></p>
-        {["privacy-notice", "order-slips"].includes(doc.slug) &&
-          <p><a href="/legal-updates/2026-12-08/document-reading.html">8 December 2026 document reading supplement</a>
-            {" · "}<a href="/legal-updates/2026-12-08/document-reading.pdf">Download supplement (PDF)</a></p>}
-      </details>
-      {sections.map((section,i) => (
-        <section id={`s${i+1}`} class="scroll-mt-24">
-          <h2 id={privacyAnchor(i+1)} class="scroll-mt-24">{i+1}. {section.heading}</h2>
-          {section.body.map(part => typeof part === "string" ? <p>{part.split(guarantee).map((segment, index) => (
-            <>{index > 0 && <a href={guarantee}>{guarantee}</a>}{segment}</>
-          ))}</p> :
-            <div class="overflow-x-auto"><table><thead><tr>{part.table[0].map(cell => <th scope="col">{cell}</th>)}</tr></thead>
-              <tbody>{part.table.slice(1).map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody></table></div>)}
+      {document.sections.map((section, index) => (
+        <section id={section.id} aria-labelledby={"s" + (index + 1)} class="scroll-mt-32">
+          {section.id === "website-enquiries" && <span id="website-chat" class="block scroll-mt-32"></span>}
+          <h2 class="scroll-mt-32" id={"s" + (index + 1)}>{section.heading}</h2>
+          {section.body.map(paragraph => <p>{paragraph}</p>)}
+          {"table" in section && section.table && (
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead><tr>{section.table[0].map(cell => <th class="p-2" scope="col">{cell}</th>)}</tr></thead>
+                <tbody>{section.table.slice(1).map(row => <tr>{row.map(cell => <td class="border-t p-2">{cell}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          )}
+          {section.id === "cookies" && <span id="website-storage"></span>}
+          {"link" in section && section.link && <a href={section.link.href}>{section.link.label}</a>}
         </section>
       ))}
     </LegalDocumentPage>
