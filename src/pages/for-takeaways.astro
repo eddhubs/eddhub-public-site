@@ -1,4 +1,5 @@
 ---
+import { introductions, headings } from "../data/search";
 import RoleMotto from "../components/RoleMotto.astro";
 import AreaLink from "../components/AreaLink.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -51,10 +52,8 @@ import { seo, slipNote } from "../data/site";
     <section class="detail butter">
       <div class="wrap two">
         <div>
-          <h2>Keep delivery costs <em>under your control.</em></h2>
-          <p class="summary">
-            Set your own rates and check the driver pay before you send. Keep your regular drivers and use EDD when you need backup.
-          </p>
+          <h2 set:html={headings.takeaway} />
+          <p class="summary" set:html={introductions.takeaway} />
           <a class="text-link mt-4" href="/how-it-works/">
             Follow a run <Mark name="arrow" size={18} />
           </a>

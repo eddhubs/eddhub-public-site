@@ -1,5 +1,3 @@
-import { motto, roleMotto } from "./motto.ts";
-
 export const site = {
   name: "EDD Hub",
   longName: "Emergency Delivery Driver Hub",
@@ -23,81 +21,81 @@ export const slipNote = "With Document reading and Automatic driver pay enabled 
 
 export const seo = {
   home: {
-    title: motto + " | EDD Hub",
+    title: "Takeaway delivery drivers in Perth, Scotland | EDD Hub",
     description:
-      "Drivers get a say in their pay. Takeaways could save on deliveries. Join the Perth pilot or register interest and invite EDD Hub to your town.",
+      "Need a driver for a busy night or looking for local delivery work? EDD Hub connects Perth takeaways with independent drivers who can see the pay and bid.",
     path: "/"
   },
   takeaways: {
-    title: roleMotto.takeaway + " | EDD Hub takeaway deliveries",
+    title: "Find a backup delivery driver in Perth | EDD Hub",
     description:
-      "Keep delivery costs under your control with Snap and Send. Check each run before sending. EDD handles weekly payments automatically.",
+      "Request a local delivery driver for your Perth takeaway or restaurant. Set the pay for one order or bundle up to four drops. Driver availability varies.",
     path: "/for-takeaways"
   },
   drivers: {
-    title: roleMotto.driver + " | Drive with EDD Hub",
+    title: "Self-employed food delivery work in Perth | EDD Hub",
     description:
-      "Don’t just reject. Have a say! Check the pay and route first. Accept, pass or bid for more.",
+      "Apply as a delivery driver in Perth, Scotland. Choose when to go online, see the route and pay, then accept, pass or bid for more. Work depends on demand.",
     path: "/for-drivers"
   },
   howItWorks: {
-    title: "How EDD Hub works | Takeaway delivery coordination",
+    title: "How takeaway delivery requests and driver bids work | EDD Hub",
     description:
-      "See how EDD Hub helps takeaways send delivery runs to approved local drivers and follow progress clearly.",
+      "Try a practice delivery. Send a takeaway order, check the driver’s offer and see how pickup, counter-offers and confirmation work in Perth.",
     path: "/how-it-works"
   },
   pricing: {
-    title: "Pricing | EDD Hub delivery support plans",
+    title: "Takeaway delivery costs and run fees | EDD Hub",
     description:
-      "Compare run fees with and without a subscription. Try the delivery cost calculator and see how a weekly bill adds up.",
+      "Compare takeaway delivery costs with and without a subscription. Try the calculator with your orders, driver pay and delivery fees for single runs and bundles.",
     path: "/pricing"
   },
   locations: {
-    title: "Bring EDD Hub to your town | " + motto,
+    title: "Delivery drivers and takeaways in Scotland | EDD Hub",
     description:
-      "Register as a takeaway or driver and invite someone nearby. When enough local takeaways and drivers join the list, we’ll invest in launching EDD Hub in your area.",
+      "Apply for the Perth pilot or register interest in your town. See how independent food delivery drivers and takeaways can bring EDD Hub to more of Scotland.",
     path: "/locations"
   },
   perth: {
-    title: "Perth pilot for takeaways and drivers | EDD Hub",
+    title: "Perth delivery pilot for drivers and takeaways | EDD Hub",
     description:
-      "Join the EDD Hub pilot in Perth. Register a takeaway or apply as a driver. Outside Perth? Invite EDD Hub to your town.",
+      "Join the EDD Hub pilot in Perth, Scotland. Apply for self-employed takeaway delivery work or register your restaurant to request extra drivers at busy times.",
     path: "/locations/perth"
   },
   dundee: {
-    title: "Dundee delivery support waiting list | EDD Hub",
+    title: "Dundee delivery driver and takeaway waiting list | EDD Hub",
     description:
-      "Join the Dundee waiting list for future EDD Hub overflow delivery support for takeaways and independent drivers.",
+      "Register interest in Dundee as an independent delivery driver or takeaway. EDD Hub is piloting in Perth. Dundee has no confirmed launch date.",
     path: "/locations/dundee"
   },
   fife: {
-    title: "Fife delivery support waiting list | EDD Hub",
+    title: "Fife delivery driver and takeaway waiting list | EDD Hub",
     description:
-      "Join the Fife waiting list for future EDD Hub overflow delivery support for takeaways and independent drivers.",
+      "Join the interest list for your town in Fife as a delivery driver or takeaway. The current EDD Hub pilot is in Perth, Scotland.",
     path: "/locations/fife"
   },
   about: {
-    title: "About EDD Hub | Why EDD Hub exists",
+    title: "About EDD Hub | Takeaway delivery support in Perth",
     description:
-      "EDD Hub was created to help local takeaway operations handle delivery pressure without becoming a customer marketplace.",
+      "Learn why we started Emergency Delivery Driver Hub in Perth and how local takeaways can find independent drivers when orders build up.",
     path: "/about"
   },
   safety: {
-    title: "Safety and trust | EDD Hub",
+    title: "Delivery driver checks and safer pickups | EDD Hub",
     description:
-      "Learn how EDD Hub supports clearer delivery coordination with driver review, job references, status timelines, and issue reporting.",
+      "See how EDD Hub reviews drivers and helps takeaways check the right driver, match orders and follow each delivery run.",
     path: "/safety-and-trust"
   },
   faqs: {
-    title: "FAQs | EDD Hub",
+    title: "Delivery driver pay and takeaway questions | EDD Hub",
     description:
-      "How EDD Hub calculates driver pay, collects weekly payments, pays drivers and charges takeaways per run.",
+      "Find answers about evening delivery work in Perth, vehicle checks, getting paid, booking a driver for one order and the fees a takeaway pays.",
     path: "/faqs"
   },
   contact: {
-    title: "Contact EDD Hub",
+    title: "Contact EDD Hub in Perth | Drivers and takeaways",
     description:
-      "Send a question to the EDD Hub team in Perth about driving, your takeaway, a partnership or a press enquiry.",
+      "Ask EDD Hub about applying to drive, registering a takeaway or bringing delivery support to your town. For active runs, use support in the app.",
     path: "/contact"
   },
   legal: {

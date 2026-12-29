@@ -1,4 +1,5 @@
 ---
+import { introductions } from "../data/search";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import InterestForm from "./InterestForm.astro";
 import Underline from "./Underline.astro";
@@ -46,7 +47,7 @@ const meta = town === "Dundee" ? seo.dundee : town === "Fife" ? seo.fife : seo.l
           </div>
           <div>
             <h3><Mark name="pin" /> Who goes next?</h3>
-            <p>We look for takeaways that need deliveries and drivers who want those runs in the same place. Share the invite to help your town get there. Launch dates, work and earnings aren’t guaranteed.</p>
+            <p set:html={introductions.locations} />
           </div>
         </div>
         <nav aria-label="Areas" class="towns">

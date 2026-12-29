@@ -1,4 +1,5 @@
 ---
+import { introductions } from "../data/search";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SceneHero from "../components/SceneHero.astro";
 import Underline from "../components/Underline.astro";
@@ -15,7 +16,7 @@ import { seo } from "../data/site";
   <main>
     <SceneHero>
       <Fragment slot="headline">From slip<br /><i>to</i> <Underline>street.</Underline></Fragment>
-      <p><strong>One order. Two sides.</strong> Scan the slip as a takeaway or try the driver’s side and see what happens when you bid.</p>
+      <p set:html={introductions.how} />
       <Fragment slot="actions">
         <a class="pill red" href="#how-it-works" data-try-role="takeaway"><Mark name="camera" size={19} /> Try a slip</a>
         <a class="pill outline" href="#how-it-works" data-try-role="driver"><Mark name="helmet" size={19} /> Try a bid</a>

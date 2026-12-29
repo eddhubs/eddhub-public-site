@@ -4,6 +4,7 @@ import AskEdd from "../components/AskEdd.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { canonicalUrl, site } from "../data/site";
+import { website } from "../data/search";
 import "../styles/global.css";
 
 interface Props {
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const { title, description, path, ogImage, ogSize = [1000, 1000], ogAlt = "EDD Hub", chatInHeader = path === "/contact" } = Astro.props;
-const canonical = canonicalUrl(path);
+const canonical = canonicalUrl(path.endsWith("/") ? path : path + "/");
 const socialImage = canonicalUrl(ogImage ?? "/images/brand/edd-logo-full.png");
 const structuredData = {
   "@context": "https://schema.org",
@@ -41,6 +42,7 @@ const structuredData = {
 <!doctype html>
 <html lang="en-GB">
   <head>
+    <meta name="edd-search" content="perth-v1" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
@@ -67,6 +69,7 @@ const structuredData = {
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={ogAlt} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    {path === "/" && <script is:inline type="application/ld+json" set:html={JSON.stringify(website)} />}
   </head>
   <body>
     <a class="skip-link" href="#main-content">

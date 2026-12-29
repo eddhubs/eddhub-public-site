@@ -1,0 +1,26 @@
+{
+  "name": "eddhub-perth-search",
+  "main": "./search.mjs",
+  "compatibility_date": "2026-04-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "services": [{ "binding": "SITE", "service": "eddhub-public-site" }],
+  "routes": [
+    { "pattern": "eddhub.co.uk/", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/for-drivers*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/for-takeaways*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/locations*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/pricing*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/how-it-works*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/faqs*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/about*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/safety-and-trust*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/contact*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/legal/", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/sitemap.xml*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/perth-driver-launch-bonus*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "eddhub.co.uk/driver-launch-bonus*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "www.eddhub.co.uk/perth-driver-launch-bonus*", "zone_name": "eddhub.co.uk" },
+    { "pattern": "www.eddhub.co.uk/driver-launch-bonus*", "zone_name": "eddhub.co.uk" }
+  ]
+}

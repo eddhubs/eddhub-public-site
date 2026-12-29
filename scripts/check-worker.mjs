@@ -47,7 +47,7 @@ const send = (path, data, key = "") =>
     body: JSON.stringify(data),
   });
 try {
-  // Abandoned URLs must never lead to Drivers, another landing page or artwork.
+  // Printed campaign links now lead to Drivers. The old offer and art stay retired.
   for (const slug of ["driver-launch-bonus", "perth-driver-launch-bonus"]) {
     const pages = [
       "", "/", ".html", "/index.html", "/terms", "/terms/", "/terms.html", "/terms/index.html",
@@ -59,6 +59,12 @@ try {
         for (const method of ["GET", "HEAD"]) {
           const url = origin + path + query;
           const res = await mf.dispatchFetch(url, { method, redirect: "manual" });
+          if (!path.startsWith("/media/")) {
+            assert.equal(res.status, 301, method + " " + url);
+            assert.equal(res.headers.get("location"), "https://eddhub.co.uk/for-drivers/");
+            assert.equal(await res.text(), "");
+            continue;
+          }
           assert.equal(res.status, 410, method + " " + url);
           assert.equal(res.headers.get("location"), null);
           assert.equal(res.headers.get("x-robots-tag"), "noindex");
@@ -68,7 +74,7 @@ try {
       }
     }
   }
-  console.log("Both sets of retired URLs return plain 410 responses without redirects.");
+  console.log("Both campaign paths redirect to Drivers. Withdrawn artwork stays gone.");
   for (const path of ["/for-drivers/", "/locations/perth/"]) {
     const response = await mf.dispatchFetch(origin + path, { redirect: "manual" });
     assert.equal(response.status, 200, path);

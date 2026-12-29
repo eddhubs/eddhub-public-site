@@ -1,4 +1,5 @@
 ---
+import { introductions } from "../data/search";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SceneSign from "../components/SceneSign.astro";
 import AreaLink from "../components/AreaLink.astro";
@@ -29,10 +30,7 @@ import { seo } from "../data/site";
               </svg>
             </em>
           </h1>
-          <p>
-            Low driver offers. High delivery fees. <strong>Let’s change both.</strong>{" "}
-            Drivers can accept, pass or bid for more. Takeaways set the price for each run.
-          </p>
+          <p set:html={introductions.home} />
           <div class="actions">
             <a class="pill outline" href="/for-drivers/">
               <Mark name="helmet" />

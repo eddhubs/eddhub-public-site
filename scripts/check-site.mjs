@@ -292,6 +292,8 @@ try {
   await click("[data-next=bid]");
   await click(".close-offer");
   await page.locator(".offer-demo .scene-sign").waitFor();
+  // Let the native toggle handler finish resetting the closed demo before reopening.
+  await page.locator(".offer-demo:not([open]) [data-stage=start]:not([hidden])").waitFor({state: "attached"});
   await page.locator(".offer-demo > summary").press("Enter");
   await page.locator("[data-stage=start]").waitFor();
   await goto("/how-it-works/");
@@ -428,10 +430,15 @@ try {
   assert.equal(submitted.length, 5);
   await page.unroute(base + "/api/website-enquiry");
 
-  // Retired links must not redirect, even with printed tracking parameters.
+  // Both generations of printed links resolve to the current Drivers page.
   for (const slug of ["perth-driver-launch-bonus", "driver-launch-bonus"]) {
     for (const path of ["/" + slug, "/" + slug + "/", "/" + slug + "/terms/", "/media/campaigns/" + slug + ".jpg"]) {
       const retired = await fetch(base + path + "?source=flyer", { redirect: "manual" });
+      if (!path.startsWith("/media/")) {
+        assert.equal(retired.status, 301);
+        assert.equal(retired.headers.get("location"), "https://eddhub.co.uk/for-drivers/");
+        continue;
+      }
       assert.equal(retired.status, 410);
       assert.equal(retired.headers.get("location"), null);
       assert.equal(await retired.text(), "Gone");
@@ -493,7 +500,7 @@ try {
   await contains(".hook", /You set the £/);
   assert.equal(await page.locator(".pound[aria-hidden=true]").innerText(), "£");
   assert.equal(await page.locator(".hook .sr-only").innerText(), "price");
-  await contains(".butter h2", /Keep delivery costs\s+under your control/);
+  await contains(".butter h2", /Backup drivers for\s+Perth takeaways/);
   await click(".area-link");
   await page.waitForLoadState();
   assert.ok(await interest.locator("[value=takeaway]").isChecked());
@@ -607,10 +614,11 @@ try {
       for (const attr of ['property="og:image:alt"', 'name="twitter:image:alt"'])
         assert.ok((await page.locator("meta[" + attr + "]").getAttribute("content")).startsWith(line));
     }
-    if (path === "/" || path === "/locations/") assert.ok((await page.title()).includes(line));
+    if (path === "/" || path === "/locations/") assert.match(await page.title(), /Scotland/);
     if (path === "/for-drivers/" || path === "/for-takeaways/") {
       const phrase = path === "/for-drivers/" ? "Make more." : "Keep more.";
-      assert.ok((await page.title()).startsWith(phrase));
+      assert.match(await page.title(), /delivery .*Perth.*EDD Hub/i);
+      assert.match(await page.locator(".detail.butter .summary").innerText(), /delivery driver/i);
       assert.equal(await page.locator(".pitch .role-motto").innerText(), path === "/for-drivers/" ? phrase : "keep more.");
       assert.ok(await page.locator(".pitch .role-motto").isVisible());
       const hookText = (await page.locator(".pitch .hook").innerText()).replace(/\s+/g, " ").trim();

@@ -7,6 +7,7 @@ import SceneSign from "../components/SceneSign.astro";
 import ContactScene from "../components/ContactScene.astro";
 import Mark from "../components/Mark.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { localQuestions } from "../data/search";
 import { faqs } from "../data/faqs";
 import { seo } from "../data/site";
 ---
@@ -28,7 +29,7 @@ import { seo } from "../data/site";
     <section id="answers" class="detail">
       <div class="wrap questions">
         <h2>Frequently asked <em>questions</em></h2>
-        <FAQBlock items={faqs} />
+        <FAQBlock items={[...faqs, ...localQuestions]} />
       </div>
     </section>
     <AreaBanner />
