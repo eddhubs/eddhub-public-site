@@ -14,6 +14,8 @@ const bundle = await build({
 const sitemap = readFileSync("dist/client/sitemap.xml", "utf8");
 const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
 assert.equal(new Set(urls).size, urls.length);
+assert.ok(!urls.some(url => url.endsWith("/legal/cookie-notice/")));
+assert.ok(urls.includes(site.domain + "/legal/privacy-notice/"));
 const read = path => readFileSync("dist/client" + path + "index.html", "utf8");
 for (const url of urls) {
   assert.ok(url.startsWith(site.domain + "/") && url.endsWith("/"), url);

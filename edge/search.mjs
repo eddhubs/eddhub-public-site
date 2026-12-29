@@ -79,7 +79,11 @@ export default {
     for (const name of ["content-length", "etag", "last-modified", "accept-ranges", "content-md5"]) result.headers.delete(name);
     if (request.method === "HEAD") return new Response(null, { headers: result.headers });
     if (sitemap) {
-      const xml = (await result.text()).replace(/(<loc>https:\/\/eddhub\.co\.uk\/[a-z0-9/-]*[a-z0-9-])<\/loc>/g, "$1/</loc>");
+      // Edition 3 folds these older paths into consolidated documents.
+      // Keep aliases working without presenting them as independent URLs.
+      const xml = (await result.text())
+        .replace(/^ *<url><loc>https:\/\/eddhub\.co\.uk\/legal\/(?:cookie-notice|acceptable-use|complaints-disputes|data-rights-deletion|driver-declaration|takeaway-declaration|order-slips|driver-safety)\/?<\/loc><\/url>\r?\n?/gm, "")
+        .replace(/(<loc>https:\/\/eddhub\.co\.uk\/[a-z0-9/-]*[a-z0-9-])<\/loc>/g, "$1/</loc>");
       result.headers.delete("content-encoding");
       return new Response(xml, { headers: result.headers });
     }

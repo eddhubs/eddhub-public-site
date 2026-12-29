@@ -1,0 +1,16 @@
+{
+  "ref": "edd_www_public_pages",
+  "description": "EDD Hub public pages on the canonical domain",
+  "action": "redirect",
+  "expression": "(http.host eq \"www.eddhub.co.uk\" and http.request.method in {\"GET\" \"HEAD\"} and http.request.uri.path in {\"/\" \"/for-takeaways/\" \"/for-drivers/\" \"/how-it-works/\" \"/pricing/\" \"/locations/\" \"/locations/perth/\" \"/locations/dundee/\" \"/locations/fife/\" \"/about/\" \"/safety-and-trust/\" \"/faqs/\" \"/contact/\" \"/legal/\" \"/legal/driver-terms/\" \"/legal/takeaway-terms/\" \"/legal/privacy-notice/\" \"/legal/account-deletion/\" \"/legal/payment-billing/\" \"/sitemap.xml\"})",
+  "action_parameters": {
+    "from_value": {
+      "status_code": 301,
+      "preserve_query_string": true,
+      "target_url": {
+        "expression": "concat(\"https://eddhub.co.uk\", http.request.uri.path)"
+      }
+    }
+  },
+  "enabled": true
+}
